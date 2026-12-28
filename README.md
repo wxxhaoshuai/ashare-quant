@@ -2,7 +2,17 @@
 
 ## 从 GitHub 开始
 
-这个私有仓库保存选股、回测、风险控制、模拟撮合、看板模板、Windows 打包脚本、测试及小型验证样本。Mac 和 Windows 各自保管行情、模型、报告和模拟账本。克隆代码不会带来持仓，也不会启动模拟服务。
+本项目采用 [MIT 许可证](LICENSE) 开源，包含 A 股因子研究、选股、回测、风险控制、模拟撮合、看板模板、Windows 打包脚本、测试及小型验证样本。第三方依赖和数据各自适用原有的许可或使用条款。
+
+使用 Python 3.12 可以直接运行以下离线测试。测试使用样例报价和临时账本，无需 API 密钥，也不会启动模拟服务。
+
+```sh
+git clone https://github.com/wxxhaoshuai/ashare-quant.git
+cd ashare-quant
+python3 -B -S -m unittest -q test_forward_execution test_forward_quotes test_forward_watch
+```
+
+完整研究和看板需要另外准备依赖及本地数据。仓库不包含本机的行情库、模型权重、生成报告、账户账本或 Windows 可执行包。请将个人配置和凭据保留在本机。
 
 - 维护代码和复核版本可参阅 [版本管理说明](VERSIONING.md)。
 - 仅需运行 Windows 副本时，请用配套的独立运行包，解压后双击 `Start.cmd`。不要用 Git 覆盖运行包内的文件。

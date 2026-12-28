@@ -17,7 +17,7 @@
 
 ## 在新目录验证源码
 
-有仓库读取权限时，可用以下命令下载。macOS 上使用 Python 3.12。以下测试用临时账本及样例报价，不联网，不需要已有模拟账户。
+可直接通过 HTTPS 克隆公开仓库，无需登录 GitHub。macOS 上使用 Python 3.12。以下测试用临时账本及样例报价，不联网，不需要已有模拟账户。
 
 ```sh
 git clone https://github.com/wxxhaoshuai/ashare-quant.git
