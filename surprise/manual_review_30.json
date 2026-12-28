@@ -1,0 +1,275 @@
+{
+  "exam": "98096935f91dc39b",
+  "answers": {
+    "1218061152": {
+      "kind": "forecast",
+      "code": "002594",
+      "period_end": "2023-09-30",
+      "unit": "万元",
+      "low": "2050000",
+      "high": "2250000",
+      "reason_quote": "公司新能源汽车销量持续创下历史新高"
+    },
+    "1219028933": {
+      "kind": "forecast",
+      "code": "002594",
+      "period_end": "2023-12-31",
+      "unit": "万元",
+      "low": "2900000",
+      "high": "3100000",
+      "reason_quote": "新能源汽车行业继续保持高速增长态势"
+    },
+    "1219042525": {
+      "kind": "forecast",
+      "code": "000725",
+      "period_end": "2023-12-31",
+      "unit": "万元",
+      "low": "230000",
+      "high": "250000",
+      "reason_quote": "报告期内公司业绩受行业影响虽有所下滑"
+    },
+    "1219044850": {
+      "kind": "forecast",
+      "code": "600115",
+      "period_end": "2023-12-31",
+      "unit": "亿元",
+      "low": "-83",
+      "high": "-68",
+      "reason_quote": "国际客运市场仍面临诸多挑战"
+    },
+    "1219412012": {
+      "kind": "other",
+      "code": "002594",
+      "period_end": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "reason_quote": null
+    },
+    "1219579155": {
+      "kind": "forecast",
+      "code": "000725",
+      "period_end": "2024-03-31",
+      "unit": "万元",
+      "low": "80000",
+      "high": "100000",
+      "reason_quote": "行业景气度于春节后显著回暖"
+    },
+    "1219837821": {
+      "kind": "correction",
+      "code": "688052",
+      "period_end": "2023-12-31",
+      "unit": null,
+      "low": null,
+      "high": null,
+      "reason_quote": null
+    },
+    "1219842178": {
+      "kind": "correction",
+      "code": "300495",
+      "period_end": "2023-12-31",
+      "unit": null,
+      "low": null,
+      "high": null,
+      "reason_quote": null
+    },
+    "1219968306": {
+      "kind": "correction",
+      "code": "002586",
+      "period_end": "2023-12-31",
+      "unit": null,
+      "low": null,
+      "high": null,
+      "reason_quote": null
+    },
+    "1220626278": {
+      "kind": "forecast",
+      "code": "000725",
+      "period_end": "2024-06-30",
+      "unit": "万元",
+      "low": "210000",
+      "high": "230000",
+      "reason_quote": "半导体显示行业景气度上升"
+    },
+    "1220689427": {
+      "kind": "other",
+      "code": "002594",
+      "period_end": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "reason_quote": null
+    },
+    "1220779562": {
+      "kind": "other",
+      "code": "002594",
+      "period_end": null,
+      "unit": null,
+      "low": null,
+      "high": null,
+      "reason_quote": null
+    },
+    "1222365748": {
+      "kind": "forecast",
+      "code": "601111",
+      "period_end": "2024-12-31",
+      "unit": "亿元",
+      "low": "-2.40",
+      "high": "-1.60",
+      "reason_quote": "严格成本管控推动降本节支"
+    },
+    "1222380038": {
+      "kind": "forecast",
+      "code": "000725",
+      "period_end": "2024-12-31",
+      "unit": "万元",
+      "low": "520000",
+      "high": "550000",
+      "reason_quote": "公司继续保持半导体显示领域领先优势"
+    },
+    "1222428924": {
+      "kind": "forecast",
+      "code": "601156",
+      "period_end": "2024-12-31",
+      "unit": "亿元",
+      "low": "25",
+      "high": "29",
+      "reason_quote": "国际航空物流需求持续增长"
+    },
+    "1222431996": {
+      "kind": "forecast",
+      "code": "600115",
+      "period_end": "2024-12-31",
+      "unit": "亿元",
+      "low": "-43",
+      "high": "-33",
+      "reason_quote": "公商务出行需求不足、油价及汇率波动"
+    },
+    "1219042957": {
+      "kind": "forecast",
+      "code": "002714",
+      "period_end": "2023-12-31",
+      "unit": "亿元",
+      "low": "-47",
+      "high": "-39",
+      "reason_quote": "生猪价格较去年大幅下降"
+    },
+    "1221522034": {
+      "kind": "forecast",
+      "code": "002475",
+      "period_end": "2024-12-31",
+      "unit": "万元",
+      "low": "1314318.80",
+      "high": "1369082.09",
+      "reason_quote": "持续扩大对现有业务的拓展"
+    },
+    "1222271118": {
+      "kind": "forecast",
+      "code": "002714",
+      "period_end": "2024-12-31",
+      "unit": "亿元",
+      "low": "170",
+      "high": "180",
+      "reason_quote": "生猪养殖成本较去年同期下降"
+    },
+    "1222297684": {
+      "kind": "forecast",
+      "code": "601919",
+      "period_end": "2024-12-31",
+      "unit": "亿元",
+      "low": "490.82",
+      "high": "490.82",
+      "reason_quote": "集装箱航运市场货量整体呈现温和增长态势"
+    },
+    "1222447732": {
+      "kind": "forecast",
+      "code": "000002",
+      "period_end": "2024-12-31",
+      "unit": "万元",
+      "low": "-4500000",
+      "high": "-4500000",
+      "reason_quote": "房地产开发项目结算规模和毛利率显著下降"
+    },
+    "1224960456": {
+      "kind": "forecast",
+      "code": "000002",
+      "period_end": "2025-12-31",
+      "unit": "万元",
+      "low": "-8200000",
+      "high": "-8200000",
+      "reason_quote": "房地产开发项目结算规模显著下降"
+    },
+    "1225415802": {
+      "kind": "forecast",
+      "code": "000725",
+      "period_end": "2026-06-30",
+      "unit": "万元",
+      "low": "500000",
+      "high": "550000",
+      "reason_quote": "显示行业需求仍保持韧性"
+    },
+    "1225645371": {
+      "kind": "forecast",
+      "code": "002475",
+      "period_end": "2026-12-31",
+      "unit": "万元",
+      "low": "1908973.53",
+      "high": "1991972.37",
+      "reason_quote": "体现出较强的抗风险能力与经营韧性"
+    },
+    "1222223817": {
+      "kind": "forecast",
+      "code": "300498",
+      "period_end": "2024-12-31",
+      "unit": "万元",
+      "low": "900000",
+      "high": "950000",
+      "reason_quote": "公司养殖成本同比大幅下降"
+    },
+    "1222333878": {
+      "kind": "forecast",
+      "code": "688256",
+      "period_end": "2024-12-31",
+      "unit": "万元",
+      "low": "-48400",
+      "high": "-39600",
+      "reason_quote": "报告期内收入规模较上年同期显著增长"
+    },
+    "1222389014": {
+      "kind": "forecast",
+      "code": "601899",
+      "period_end": "2024-12-31",
+      "unit": "亿元",
+      "low": "320",
+      "high": "320",
+      "reason_quote": "公司主营金属矿产品量价齐升"
+    },
+    "1222419599": {
+      "kind": "forecast",
+      "code": "601088",
+      "period_end": "2024-12-31",
+      "unit": "亿元",
+      "low": "570",
+      "high": "600",
+      "reason_quote": "本集团积极应对煤炭价格下降等不利影响"
+    },
+    "1222419650": {
+      "kind": "forecast",
+      "code": "002466",
+      "period_end": "2024-12-31",
+      "unit": "万元",
+      "low": "-820000",
+      "high": "-710000",
+      "reason_quote": "公司锂产品销售价格及毛利较上年同期大幅下降"
+    },
+    "1222432140": {
+      "kind": "forecast",
+      "code": "600029",
+      "period_end": "2024-12-31",
+      "unit": "亿元",
+      "low": "-18.7",
+      "high": "-12.5",
+      "reason_quote": "全球供应链不畅导致飞机航材等价格大幅上涨"
+    }
+  }
+}

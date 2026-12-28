@@ -1,0 +1,387 @@
+[
+  {
+    "code": "sh.600989",
+    "date": "2021-05-20",
+    "cash": "0.32091",
+    "reason": "无限售股差异化分配",
+    "source": "https://epaper.cs.com.cn/zgzqb/images/2021-05/12/B038/zqB03812.pdf"
+  },
+  {
+    "code": "sh.600989",
+    "date": "2022-05-12",
+    "cash": "0.3210",
+    "reason": "无限售股差异化分配",
+    "source": "https://pdf.dfcfw.com/pdf/H2_AN202205041563491509_1.pdf"
+  },
+  {
+    "code": "sh.600989",
+    "date": "2022-12-27",
+    "cash": "0.1841",
+    "reason": "无限售股差异化分配",
+    "source": "https://static.sse.com.cn/stock/disclosure/announcement/c/202307/600989_20230717_YBWN.pdf"
+  },
+  {
+    "code": "sh.600519",
+    "date": "2022-12-27",
+    "cash": "21.91",
+    "reason": "特别分红",
+    "source": "https://ggjd.cnstock.com/company/scp_ggjd/tjd_ggkx/202212/4996097.htm"
+  },
+  {
+    "code": "sh.600519",
+    "date": "2023-12-20",
+    "cash": "19.106",
+    "reason": "特别分红",
+    "source": "https://www.cnfin.com/gs-lb/detail/20231213/3982154_1.html"
+  },
+  {
+    "code": "sh.600482",
+    "date": "2024-11-22",
+    "cash": "0.03138",
+    "reason": "补中期分红",
+    "source": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2024/2024-11/2024-11-15/10593157.PDF"
+  },
+  {
+    "code": "sh.600600",
+    "date": "2023-07-14",
+    "cash": "1.80",
+    "reason": "含特别红利",
+    "source": "https://paper.cnstock.com/html/2023-07/07/content_1791590.htm"
+  },
+  {
+    "code": "sh.601601",
+    "date": "2021-06-30",
+    "cash": "1.30",
+    "reason": "含周年特别分红",
+    "source": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2021/2021-6/2021-06-22/7332939.PDF"
+  },
+  {
+    "code": "sh.601808",
+    "date": "2022-06-17",
+    "cash": "0.15",
+    "reason": "含特殊现金红利",
+    "source": "https://www.hkexnews.hk/listedco/listconews/sehk/2022/0610/2022061000728_c.pdf"
+  },
+  {
+    "code": "sh.600900",
+    "date": "2023-07-21",
+    "cash": "0.8533",
+    "reason": "核实实际股利与价格参考调整差异",
+    "source": "https://static.cninfo.com.cn/finalpage/2023-07-17/1217309077.PDF"
+  },
+  {
+    "code": "sh.600030",
+    "date": "2022-01-27",
+    "cash": "rights",
+    "reason": "不参与配股",
+    "source": "https://epaper.cs.com.cn/zgzqb/html/2022-01/27/nw.D110000zgzqb_20220127_6-A11.htm"
+  },
+  {
+    "code": "sh.600958",
+    "date": "2022-04-29",
+    "cash": "rights",
+    "reason": "不参与配股",
+    "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=8000938&stockid=600958"
+  },
+  {
+    "code": "sh.601108",
+    "date": "2022-04-12",
+    "cash": "rights",
+    "reason": "不参与配股",
+    "source": "https://static.cninfo.com.cn/finalpage/2022-04-12/1212886504.PDF"
+  },
+  {
+    "code": "sh.601236",
+    "date": "2021-08-04",
+    "cash": "rights",
+    "reason": "不参与配股",
+    "source": "https://epaper.cs.com.cn/zgzqb/html/2021-08/04/nw.D110000zgzqb_20210804_8-B013.htm"
+  },
+  {
+    "code": "sh.601377",
+    "date": "2022-08-25",
+    "cash": "rights",
+    "reason": "不参与配股",
+    "source": "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2022-08-12/601377_20220812_4_xE85m8rS.pdf"
+  },
+  {
+    "code": "sh.601555",
+    "date": "2021-12-23",
+    "cash": "rights",
+    "reason": "不参与配股",
+    "source": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESH_STOCK/2021/2021-12/2021-12-18/7727640.PDF"
+  },
+  {
+    "code": "sh.601916",
+    "date": "2023-06-27",
+    "cash": "rights",
+    "reason": "不参与配股",
+    "source": "https://paper.cnstock.com/html/2023-06/27/content_1786818.htm"
+  },
+  {
+    "code": "sz.300750",
+    "date": "2024-04-30",
+    "cash": "5.028",
+    "reason": "含特别分红，按实际每十股50.28元计",
+    "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2024-04-23/288e9708-e287-4502-a4f5-91884119c5ac.PDF"
+  },
+  {
+    "code": "sh.601985",
+    "date": "2024-12-02",
+    "cash": "0.02",
+    "reason": "补中期分配",
+    "source": "https://static.cninfo.com.cn/finalpage/2024-11-25/1221831318.PDF"
+  },
+  {
+    "code": "sz.000538",
+    "date": "2024-11-25",
+    "cash": "1.213",
+    "reason": "补特别分红",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-04-01/1222975578.PDF"
+  },
+  {
+    "code": "sz.000651",
+    "date": "2021-08-23",
+    "cash": "3",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2021-08-14/1210747699.PDF"
+  },
+  {
+    "code": "sz.000333",
+    "date": "2023-06-01",
+    "cash": "2.5",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2023-06-21/1217107606.PDF"
+  },
+  {
+    "code": "sh.601225",
+    "date": "2021-07-09",
+    "cash": "0.8",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://pdf.dfcfw.com/pdf/H2_AN202107021501367098_1.pdf?1625253816000.pdf="
+  },
+  {
+    "code": "sh.601318",
+    "date": "2023-06-14",
+    "cash": "1.5",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2023-06-07/1217002481.PDF"
+  },
+  {
+    "code": "sh.603833",
+    "date": "2024-07-09",
+    "cash": "2.76",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-05-08/1223490145.PDF"
+  },
+  {
+    "code": "sz.000157",
+    "date": "2023-07-21",
+    "cash": "0.32",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2023-07-14/1217291719.PDF"
+  },
+  {
+    "code": "sz.000333",
+    "date": "2021-06-02",
+    "cash": "1.6005847",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2022-06-09/1213648076.PDF"
+  },
+  {
+    "code": "sz.000333",
+    "date": "2022-06-02",
+    "cash": "1.7008943",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2022-06-09/1213648076.PDF"
+  },
+  {
+    "code": "sz.000333",
+    "date": "2024-05-15",
+    "cash": "3",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://www.midea.com.cn/content/dam/mideacn-aem/%E6%8A%95%E8%B5%84%E8%80%85%E5%85%B3%E7%B3%BB/%E6%8A%95%E8%B5%84%E8%80%85%E5%85%B3%E7%B3%BB%E6%96%87%E4%BB%B6%E6%80%BB%E8%A7%88/2024%E6%96%87%E4%BB%B6/%E7%BE%8E%E7%9A%84%E9%9B%86%E5%9B%A2-2024%E5%B9%B4%E5%B9%B4%E5%BA%A6%E6%8A%A5%E5%91%8A.PDF.coredownload.inline.pdf"
+  },
+  {
+    "code": "sz.000538",
+    "date": "2021-06-07",
+    "cash": "3.9",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2021-05-28/1210115217.PDF"
+  },
+  {
+    "code": "sz.000651",
+    "date": "2022-08-05",
+    "cash": "2",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2022-07-29/f1bcbfd5-1827-4754-813a-4daab09c217f.PDF"
+  },
+  {
+    "code": "sz.000651",
+    "date": "2024-08-28",
+    "cash": "2.38",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2024-08-22/1220939473.PDF"
+  },
+  {
+    "code": "sz.000661",
+    "date": "2024-04-18",
+    "cash": "4.5",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://epaper.cs.com.cn/zgzqb/html/2024-04/12/nw.D110000zgzqb_20240412_4-B028.htm"
+  },
+  {
+    "code": "sz.000651",
+    "date": "2022-04-08",
+    "cash": "1",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://epaper.cs.com.cn/zgzqb/images/2022-03/31/B031/zqB03131.pdf"
+  },
+  {
+    "code": "sz.002001",
+    "date": "2022-05-25",
+    "cash": "0.7",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2023-04-21/1216489597.PDF"
+  },
+  {
+    "code": "sz.002142",
+    "date": "2021-12-02",
+    "cash": "rights",
+    "reason": "不参与配股",
+    "source": "https://static.cninfo.com.cn/finalpage/2021-11-19/1211627067.PDF"
+  },
+  {
+    "code": "sz.002271",
+    "date": "2024-05-22",
+    "cash": "0.6",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2024-05-15/1220050803.PDF"
+  },
+  {
+    "code": "sz.002304",
+    "date": "2021-07-09",
+    "cash": "3",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://file.finance.sina.com.cn/211.154.219.97%3A9494/MRGG/CNSESZ_STOCK/2021/2021-7/2021-07-03/7359683.PDF"
+  },
+  {
+    "code": "sz.002410",
+    "date": "2023-05-15",
+    "cash": "0.4",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2024-03-26/1219402662.PDF"
+  },
+  {
+    "code": "sz.002624",
+    "date": "2022-05-26",
+    "cash": "1.2",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://notice.10jqka.com.cn/api/pdf/1cadc5c4cec5083c.pdf"
+  },
+  {
+    "code": "sz.002821",
+    "date": "2024-06-28",
+    "cash": "1.8",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2024-06-24/1220426001.PDF"
+  },
+  {
+    "code": "sh.600188",
+    "date": "2021-07-23",
+    "cash": "1",
+    "reason": "补特别红利",
+    "source": "https://static.sse.com.cn/bond/bridge2/disclosure/announcement/c/202208/020952_20220801_75R4.pdf"
+  },
+  {
+    "code": "sh.600188",
+    "date": "2022-07-14",
+    "cash": "2",
+    "reason": "补特别红利",
+    "source": "https://static.cninfo.com.cn/finalpage/2022-07-08/1213984600.PDF"
+  },
+  {
+    "code": "sh.600188",
+    "date": "2023-07-17",
+    "cash": "4.30",
+    "reason": "补特别红利，保留每股送0.5股",
+    "source": "https://static.cninfo.com.cn/finalpage/2023-07-10/1217254673.PDF"
+  },
+  {
+    "code": "sh.600732",
+    "date": "2023-06-16",
+    "cash": "0.55",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://paper.cnstock.com/html/2023-06/12/content_1779807.htm"
+  },
+  {
+    "code": "sh.601898",
+    "date": "2024-08-20",
+    "cash": "0.555",
+    "reason": "补特别分红",
+    "source": "https://pdf.dfcfw.com/pdf/H3_AP202408171639323250_1.pdf"
+  },
+  {
+    "code": "sh.603296",
+    "date": "2024-06-11",
+    "cash": "1.2",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://pdf.dfcfw.com/pdf/H2_AN202406031635278219_1.pdf"
+  },
+  {
+    "code": "sh.688065",
+    "date": "2022-07-20",
+    "cash": "0.45",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://pdf.dfcfw.com/pdf/H2_AN202207131576114119_1.pdf?1657743410000.pdf="
+  },
+  {
+    "code": "sz.002568",
+    "date": "2021-06-08",
+    "cash": "0.5",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2021-09-25/1211147274.PDF"
+  },
+  {
+    "code": "sz.002568",
+    "date": "2022-06-16",
+    "cash": "0.5",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2022-06-09/1213647656.PDF"
+  },
+  {
+    "code": "sz.300274",
+    "date": "2024-06-13",
+    "cash": "0.965",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2024-06-05/1220273086.PDF"
+  },
+  {
+    "code": "sz.300308",
+    "date": "2024-06-06",
+    "cash": "0.45",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2024-05-30/1220213405.PDF"
+  },
+  {
+    "code": "sz.300751",
+    "date": "2023-05-25",
+    "cash": "1.5",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2024-05-10/1220034617.PDF"
+  },
+  {
+    "code": "sz.300896",
+    "date": "2024-04-29",
+    "cash": "2.323",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://static.cninfo.com.cn/finalpage/2024-04-19/1219697497.PDF"
+  },
+  {
+    "code": "sz.300919",
+    "date": "2024-05-29",
+    "cash": "1.16",
+    "reason": "核对分派公告，保留流通股实际股利",
+    "source": "https://epaper.cs.com.cn/zgzqb/html/2024-05/23/nw.D110000zgzqb_20240523_5-B075.htm"
+  }
+]

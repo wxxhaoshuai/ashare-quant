@@ -1,0 +1,52 @@
+{
+  "version": "weekly-csi300-1",
+  "market": "A股，沪深300历史样本",
+  "cutoff": "20:00:00+08:00",
+  "train_start": "2015-03-16",
+  "validation": ["2021-01-01", "2022-12-31"],
+  "development_test": ["2023-01-01", "2024-12-31"],
+  "reserved": ["2025-01-01", "2026-12-11"],
+  "capital_cny": 1000000,
+  "max_weight": 0.98,
+  "positions": 20,
+  "max_names_per_industry": 4,
+  "min_daily_amount_20": 50000000,
+  "max_order_adv": 0.002,
+  "min_history": 120,
+  "min_active_60": 58,
+  "commission_bps": 3,
+  "commission_floor_cny": 5,
+  "slippage_bps": 5,
+  "dividend_reserve": 0.20,
+  "cost_scenarios": [1, 2],
+  "funding": "基准情形按开盘先卖后买的近似撮合，另测仅用调仓前现有现金买入的情形，两者都不融资，不在盘中补单。",
+  "benchmark": "H00300",
+  "strategies": {
+    "equal": "同资金、同费用、同流动性筛选的动态等权对照，整手向下取整，未投入部分留现金",
+    "momentum": "过去60个交易日含权动量，按分数选20只",
+    "alpha": "每周重新训练的158个价量特征与LightGBM，按预测分数选20只",
+    "buffered": "同一模型，原持仓排在前60名则优先保留，偏离目标不足1个百分点不调整",
+    "defensive": "过去60日低波动百分位占60%，过去120日剔除最近20日的动量百分位占40%。前60名持仓优先保留，偏离目标不足1个百分点不调整。沪深300价格指数低于120日均线时仓位减半"
+  },
+  "keep_rank": 60,
+  "no_trade_band": 0.01,
+  "model": {
+    "train_weeks": 312,
+    "rounds": 48,
+    "learning_rate": 0.055,
+    "num_leaves": 15,
+    "min_data_in_leaf": 350,
+    "lambda_l2": 5.0,
+    "max_bin": 31,
+    "feature_fraction": 0.8,
+    "seed": 20261214
+  },
+  "gate": {
+    "require_positive_net_and_excess_each_period": true,
+    "require_positive_double_cost_each_period": true,
+    "require_positive_prefunded_each_period": true,
+    "max_drawdown": 0.25,
+    "min_invested_signal_weeks": 0.95,
+    "rule": "每个两年区间分别满足正净收益、跑赢全收益基准、双倍交易成本下仍为正、最大回撤不超过25%、至少95%调仓周形成完整20只目标，且无未决账务。仅在开发段全通过时，按两段较低年化超额最高者选出一个候选，冻结后只检验一次保留期。失败则继续研究，禁止据此实盘。"
+  }
+}

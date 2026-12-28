@@ -1,0 +1,622 @@
+{
+  "AP202310281605631891": {
+    "amount": "-5260.58",
+    "issuer": "600115",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "601818cf5fe6187f891e8c4a5e1ca73f5d04a7e68d53890c23a9809e0e216c36",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202310311606049213": {
+    "amount": "-940",
+    "issuer": "002714",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "2c48133866df4d6855261fb87215d1fdc3b564980fe47b2eb3e2cf2dc88ae641",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202310311607038115": {
+    "amount": "-3551.20",
+    "issuer": "600115",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "cbd186fe5b9e3f453af799f9ee16ab20366ced2f1407e3d7c879488168f26296",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202311011607628014": {
+    "amount": "4169.73",
+    "issuer": "002714",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "73b47a1732c6c760586e2e7e0a23e38f0b659dfd721e7b2825e6cb407f9dff9c",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202311021607911217": {
+    "amount": "5272",
+    "issuer": "002714",
+    "method": "表格",
+    "page": 4,
+    "reason": null,
+    "sha256": "b7a6aa2d4f3aafac100389482df1818b501cdae74030729618db5be234d06a49",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202311021607911250": {
+    "amount": "3035",
+    "issuer": "002714",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "b8cae84464c52f6b524b194a780a439ee598bbfa17e25409e2741ee8d95dee7a",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202311031608354055": {
+    "amount": "750.86",
+    "issuer": "002714",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "1e1f3116fb38b191dde2956c7863fa08f6e96fcf588b2f2283025bd2fb9b1eb1",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202311071609233982": {
+    "amount": null,
+    "issuer": "600115",
+    "method": "冲突",
+    "page": 1,
+    "reason": "表格与正文盈亏相反",
+    "sha256": "c22031c9ba8a7c1546442f9f543161f50b7b72a152a8c0ffea460b316cd51618",
+    "unit": null,
+    "year": "2023"
+  },
+  "AP202311161611014910": {
+    "amount": "31754",
+    "issuer": "002594",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "b104d34796fb9bbcdca973d3736417b766db15f93c5d58f820286500f73ad5e7",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202311301613102869": {
+    "amount": "2231",
+    "issuer": "000725",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "4789cbd2693f0ea27bdaf895d9ef26fe07eea5fe7e5764cc2428e9e2931aef73",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202312281615147044": {
+    "amount": "32751",
+    "issuer": "002594",
+    "method": "表格",
+    "page": 3,
+    "reason": null,
+    "sha256": "c259e271d893bdcf6e416f23842349ab40425262828a85b194df32e52a24d011",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202401021615914961": {
+    "amount": "32302",
+    "issuer": "002594",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "03ba3e728a485e4bb113cb39614cf52cb4dfb62c29b370fb8d4520d40f51fc2d",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202401021615926946": {
+    "amount": "33449",
+    "issuer": "002594",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "99d2f337e720119df875b07fa1f277c68aebafbd5d5a6d73f2fc272b1de48494",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202401031616217981": {
+    "amount": "33371.40",
+    "issuer": "002594",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "abf2ae5139c71353870c1a4d589b9785adbe230b298f0c9320ddb6489b409f61",
+    "unit": "百万元",
+    "year": "2023"
+  },
+  "AP202408281639518475": {
+    "amount": "13571",
+    "issuer": "002475",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "593484a452df2fecd5e505d332538a1e4002821bbf1c60d55c8449639d5b2e08",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202408281639529385": {
+    "amount": "13688",
+    "issuer": "002475",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "a0f8ef3c4efd4f43ad803d47f32c6f592de0f51a02a50337d16d229d2888351f",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202409011639681913": {
+    "amount": "13852.19",
+    "issuer": "002475",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "6da9c33908d384fb39ac8a09a3f4219c2f8587abc79c868516c8ea16c25d4423",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202409181639912072": {
+    "amount": "13764",
+    "issuer": "002475",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "17780957acde0474c2a53bcc254ad6ba5d5afe1e62a2157829075e0aa1f438c2",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202409181639924444": {
+    "amount": "13439",
+    "issuer": "002475",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "231908e0cf471e90290e015feb98dd347d5878faa06bb6a536d2afc070d75a27",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410211640394993": {
+    "amount": "32780",
+    "issuer": "601899",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "2230f614ece26ededc6a48a2eb575a3b732796af196180ae8bd6e43c1c668328",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410231640427474": {
+    "amount": "33604.78",
+    "issuer": "601899",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "a9c16d379771e79135ab0a8f59141fb98722715737f22b45f146913792812a01",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410241640449138": {
+    "amount": "7587",
+    "issuer": "300498",
+    "method": "表格",
+    "page": 4,
+    "reason": null,
+    "sha256": "3a649c0ca0e0e951d42a4659bc717b54aca2fdb1663982c6664efa233fef8dbf",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410241640449441": {
+    "amount": "33518",
+    "issuer": "601899",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "2a51ae16b919ff54c2ca25ecd03b2786b2c548aec3f8600ebac4056ee6b8182d",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410241640455653": {
+    "amount": "32241",
+    "issuer": "601899",
+    "method": "表格",
+    "page": 3,
+    "reason": null,
+    "sha256": "964b4224699e4ac612bef93861af437db0a01a6ba84cc280b8f99c95de182d02",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410251640520683": {
+    "amount": "9463",
+    "issuer": "300498",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "0b243f4fcbae8aecf05ddb5c15ae790522d5c2494cf6b6e9ee08df2a1d6ccc8f",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410261640524683": {
+    "amount": "59055",
+    "issuer": "601088",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "75f9870815bb33d445de1426649466cd848638a4c7b5dddf6a71c2d46e7bcdee",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410271640526272": {
+    "amount": "60520",
+    "issuer": "601088",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "952bfec20230c1a85b680eb218605498387ebdbd3b7d441e90162ab53ed80b74",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410271640528713": {
+    "amount": "61169",
+    "issuer": "601088",
+    "method": "表格",
+    "page": 4,
+    "reason": null,
+    "sha256": "1097feac077478c553b676ddad0d6987d3b80b98efd7f0327f291c0f92842d4d",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410271640528999": {
+    "amount": "9683.58",
+    "issuer": "300498",
+    "method": "图表复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "1a1af4c0b2bccf0f79a8faa61556133d59c0c4d83668a1ffeee5d9d1c8bb2816",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410281640533529": {
+    "amount": "9890",
+    "issuer": "300498",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "944733d421c2c7535af57774178eb42ab716e11be934e08e99da5ade7396a34d",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410281640535030": {
+    "amount": null,
+    "issuer": "601088",
+    "method": "冲突",
+    "page": 3,
+    "reason": "利润表中相关行标为股东权益，科目有歧义",
+    "sha256": "d52301f1b29efeb3034da381085c6d624aaf54da838258bcdaea43cc8c54c7bc",
+    "unit": null,
+    "year": "2024"
+  },
+  "AP202410281640541492": {
+    "amount": "7918",
+    "issuer": "300498",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "f1634fd3e0174409caa853330d204f9d990520de4c0b6765da9ae69fc2177124",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410291640557545": {
+    "amount": "31427",
+    "issuer": "601899",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "9a6bd1226e9ff6f9bc0af4ec9571b2e21e1567930b9dcbe57bc028866e2eb357",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410291640567078": {
+    "amount": "944",
+    "issuer": "600702",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "be5b39c9d36c94b3415a711d7b61d855ab0b7c9848461fc542af969fd861bab2",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410291640579110": {
+    "amount": "925",
+    "issuer": "600702",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "7f827f742f0b917a7a2ffe398c452a388b4ffc030d3478aee1e2b7f1c37ad2eb",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410291640580609": {
+    "amount": "1071",
+    "issuer": "600702",
+    "method": "表格",
+    "page": 3,
+    "reason": null,
+    "sha256": "01ccdbd66e3728d1a854e84add9384c44b91c5a3ab258ac3f41a1971d840eb9a",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410301640588141": {
+    "amount": "425",
+    "issuer": "600029",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "2ca78fbc3d5e85d3056dd344492ce64b13f6454f0cb009da83a824800420be1b",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410301640595973": {
+    "amount": "410",
+    "issuer": "600029",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "0b118c47a4fe19a847b44caa81cb383b15ab403a3f984bfc9649ef6d87705222",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410301640601401": {
+    "amount": "994",
+    "issuer": "600702",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "dd9ae032b824289f7c315aa07d43f3bb4c0eb93fc01efbc6fcc0901bc1c94fb0",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410301640615450": {
+    "amount": "1217",
+    "issuer": "600702",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "d5231b2206090c465824ef7d997f28864180992a0627b0f645a9fbc758080b32",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410311640634400": {
+    "amount": "60018",
+    "issuer": "601088",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "e4c4d99ca803e6c60c741fcb4ef65f4750f8fc563a217f222c9fda1cf5a48299",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410311640647416": {
+    "amount": "18831",
+    "issuer": "002714",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "00a00099658e60a5878756bd2d931e6cdb0252e9ac7d384ae4d0f073c4326d2e",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202410311640651424": {
+    "amount": "16609",
+    "issuer": "002714",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "24ccf82dd08f9beb91433347e505fbe86b25d9d5106be5e3692407d8bc1aaf3a",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411011640657484": {
+    "amount": "-14073",
+    "issuer": "000002",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "b2f55929370da546a2ce9afd226d8c99abcc23a756c576748d18b1b6c25030e7",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411011640657508": {
+    "amount": "-673",
+    "issuer": "601111",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "13647f78db0b470cd4f619e2bf73e7f6b5a1a0b5bc6104b7b449b13d3c4e40fd",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411011640660063": {
+    "amount": "49238",
+    "issuer": "601919",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "cfdde8896a62df4275f8d9eee8a5aca80fd12a079231944696c8cdc70557a544",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411011640662205": {
+    "amount": "18075",
+    "issuer": "002714",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "b7d413220100a97f60afc358b99a4ae21dfd757543a41d433e9280ec2e3c098e",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411011640663692": {
+    "amount": "46596",
+    "issuer": "601919",
+    "method": "表格",
+    "page": 4,
+    "reason": null,
+    "sha256": "9410cf192b7581f7b681c23bd91d0e8dfa688a09e9e696dc8fa609e4997ad8f9",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411011640676592": {
+    "amount": "1.58",
+    "issuer": "600115",
+    "method": "正文",
+    "page": 4,
+    "reason": null,
+    "sha256": "01c0df5767614174c1e6f1e76477827507f1892c87952af4e0437e357ceb3f0d",
+    "unit": "亿元",
+    "year": "2024"
+  },
+  "AP202411011640676598": {
+    "amount": "5.5",
+    "issuer": "601111",
+    "method": "正文",
+    "page": 4,
+    "reason": null,
+    "sha256": "2ae608b5677eba5458c522a49c49f807f63a2fe02ee4cb8af2f9f5fb52d17ebc",
+    "unit": "亿元",
+    "year": "2024"
+  },
+  "AP202411021640683746": {
+    "amount": "4554",
+    "issuer": "000725",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "b7b0a218133d291ad61662e27e7d7bd581ba26048828e7819fe96d0b43509b1c",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411021640684897": {
+    "amount": "-257",
+    "issuer": "688256",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "cda1a493f0d9bbeb7cf818e1cc0a652e6dc632446b903d2b467ce08e216c14de",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411031640687512": {
+    "amount": "18941.97",
+    "issuer": "002714",
+    "method": "图表复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "bfa0bd4454d9b8f4c5bb165289a70604a0c1c75bdfc53fb75f5ba2c024690c05",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411031640688705": {
+    "amount": "15260",
+    "issuer": "002714",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "a2f7f33b6254170c75b8c0a129acb2c0c972332e6c4a47651d3ce78741ed6f57",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411041640696224": {
+    "amount": "341",
+    "issuer": "600029",
+    "method": "表格",
+    "page": 2,
+    "reason": null,
+    "sha256": "c51d85a91d54bf0e1c569f27cdeb2273f40555a25881d05e2d0e54d733f2da0a",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411041640700996": {
+    "amount": "-5846",
+    "issuer": "002466",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "aa34d111ddb5652b310eab8953e0b36a1777a125c31be85750cf72e3c1124249",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411051640715999": {
+    "amount": "4730",
+    "issuer": "000725",
+    "method": "表格",
+    "page": 3,
+    "reason": null,
+    "sha256": "8396ba70ab83ff346da17a250a4440dd9e29107178f6e718223a22b7f00c9c51",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411051640729736": {
+    "amount": "-540.53",
+    "issuer": "688256",
+    "method": "图表复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "5124b9d0d8ad5f6ff392f116e11087f56651f941bc6e5be512f2c7d8699fec52",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202411221641027350": {
+    "amount": "3049",
+    "issuer": "601156",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "faaee5b25bb28a2a4285303aabcc6a82499be0b0373947bf7146b687c475e2fd",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202412131641288782": {
+    "amount": "-4862",
+    "issuer": "002466",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "9b001ae635d6c1c9e56c3ac567dc8b767dea51aca65a54196427454257c36195",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202501071641845644": {
+    "amount": "-19690",
+    "issuer": "000002",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "380be7317364a0e68267bd8eaecd4b20db9e2665dc82f838620ceca7c92ec367",
+    "unit": "百万元",
+    "year": "2024"
+  },
+  "AP202608281828580214": {
+    "amount": "21810",
+    "issuer": "002475",
+    "method": "表格",
+    "page": 1,
+    "reason": null,
+    "sha256": "5c571bbe1179c03da360aab7667e4aafa8a682cdaba37fe3ad867f74c27ed4e0",
+    "unit": "百万元",
+    "year": "2026"
+  }
+}

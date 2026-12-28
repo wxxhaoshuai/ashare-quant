@@ -1,0 +1,17 @@
+[
+  {
+    "old": "sh.600837", "new": "sh.601211", "ratio": "0.62",
+    "effective": "2025-03-04", "tradeable": "2025-03-17",
+    "sources": ["https://static.cninfo.com.cn/finalpage/2025-03-01/1222675575.PDF", "https://static.cninfo.com.cn/finalpage/2025-03-14/1222789432.PDF"]
+  },
+  {
+    "old": "sh.601989", "new": "sh.600150", "ratio": "0.1339",
+    "effective": "2025-09-05", "tradeable": "2025-09-16",
+    "sources": ["https://paper.cnstock.com/html/2025-09/12/content_2120240.htm", "https://static.cninfo.com.cn/finalpage/2025-09-12/1224653312.PDF"]
+  },
+  {
+    "old": "sh.601059", "new": "sh.601995", "ratio": "0.5210",
+    "effective": "2026-10-19", "tradeable": "2026-10-29",
+    "sources": ["https://static.cninfo.com.cn/finalpage/2026-10-13/1225601913.PDF", "https://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2026-10-27/601995_20261027_ME1Z.pdf"]
+  }
+]

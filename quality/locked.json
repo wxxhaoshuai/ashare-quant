@@ -1,0 +1,24 @@
+{
+  "checks": {
+    "protocol": "b62ba05d38a2ef8d6c1fcfafaa89f30b9030ce4c8f83fbbebbc182ad9a7c9e19",
+    "sets": {
+      "analyst": {
+        "blank": [],
+        "count": 14,
+        "inputs": "f1173f4bc205406aef7012f74a6df587bf79c92669c072a1257e58977dc1c953",
+        "packet": "6f77470f2dffde99fb98837ccf49f55d815853f76a74904b64f446c49f45f5b2"
+      },
+      "statistical": {
+        "blank": [
+          "240",
+          "515"
+        ],
+        "count": 540,
+        "inputs": "8963243378c2b077d679898a18dd413aa3dd00408ddb406fa1d6ea4bb0b6dba2",
+        "packet": "3f951dbf71ffb3d9849db08ce0d014bab09a14613fdd17e3b62b07632f4230af"
+      }
+    }
+  },
+  "source": "32d5899706ba95a63fcb91b1f96ae72623be1443c2b02db3d0a1307db62b1f9c",
+  "time": "2026-12-15T18:04:28+08:00"
+}

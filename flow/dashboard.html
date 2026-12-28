@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>资金行为与 AI 多因子选股 · 沪深 300 研究</title>
+<style>/*BASE_STYLES*/
+:root{--deep:#102e3c;--teal:#076c60;--muted:#506979;--line:#dbe5e8;--mint:#e4f6ef}
+body{letter-spacing:.005em;background:#f2f6f7}
+header{border:0}.intro{padding:16px 0 20px}.intro p{max-width:820px}
+h1{font-size:clamp(24px,2.4vw,31px)}
+nav{padding:11px 0}.brand svg{height:22px;width:32px}
+.tabs{display:flex;gap:23px;flex-wrap:wrap}.tabs button{color:#c2d6dd;background:none;border:none;border-radius:0;border-bottom:3px solid transparent;padding:8px 2px 10px;font-weight:600}
+.tabs button[aria-pressed=true],.tabs button:hover{color:white;background:none;border-color:#76d9bd}
+.pill{border-radius:999px;padding:4px 11px;font-size:12px;color:#bfeae0;background:#204656}
+.tools{margin:15px 0 11px;gap:8px;display:flex;flex-wrap:wrap;align-items:center}
+.tools input{flex:1;min-width:140px}button,input,select{min-height:35px;font-size:13px}
+.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}
+.aside{position:sticky;top:12px}.card{padding:21px 22px}
+.caption{font-size:12px;color:var(--muted);line-height:1.6;margin-top:7px}
+.note{margin-top:13px}.pick{cursor:pointer}.pick button{min-height:29px}
+.pick td,.pick th{padding:8px 10px}.pick small{display:block;font-size:11px;letter-spacing:.04em}
+.rowlist{max-height:568px}.listhead{margin:13px 0 9px}
+.meter{display:flex;gap:4px;align-items:center;justify-content:flex-end}
+.meter i{display:inline-flex;width:19px;height:21px;border-radius:4px;align-items:center;justify-content:center;font:600 12px ui-monospace,monospace}
+.meter i.a{background:#c1eadc;color:#07584d}.meter i.b{background:#fcddd3;color:#9a4230}.meter i.c{background:#e7edef;color:#546f7d}
+.flex{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;align-items:end;padding-top:8px}
+.col{min-width:0;text-align:center}.col label,.col small{display:block;font-size:11px}
+.track{height:69px;position:relative;margin:6px auto;width:84%;background:#f0f5f7;border-radius:4px}
+.track i{position:absolute;bottom:0;background:#368579;left:14%;right:14%;border-radius:4px 4px 0 0}
+.track u{position:absolute;left:3%;right:3%;border-top:2px dashed #8a4b15}
+.big{font-size:24px;line-height:1.25;font-weight:620}
+.pulse{display:grid;gap:7px;margin:12px 0 8px}.compare{display:grid;grid-template-columns:95px minmax(70px,1fr) 69px;gap:11px;align-items:center;font-size:13px}
+.compare .base{position:relative;height:13px;border-radius:4px;background:#f0f4f6}.base:after{content:"";background:#9aadb4;position:absolute;left:50%;top:-3px;bottom:-3px;width:1px}
+.base span{position:absolute;top:0;height:100%;border-radius:3px}
+.compare>b{text-align:right;font-weight:560}.tight{padding:9px 12px;font-size:13px}.soft{background:#f3f7f8;border-radius:10px;padding:13px 16px;margin-top:13px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin:13px 0}.facts dd{font-size:15px;font-weight:580}
+.barLegend{display:inline-flex;gap:6px;align-items:center}.barLegend:before{content:"";width:11px;height:8px;background:var(--swatch);border-radius:2px}
+#curve{width:100%;min-height:180px;touch-action:pan-y;cursor:crosshair}
+#tick{width:100%;margin:6px 0}.light{color:#c7dce2}.jump{white-space:nowrap}.extras{margin:0 0 0 auto}
+.scroll{max-height:430px}td,th{padding:9px 11px}.compact td,.compact th{padding:7px 9px}
+.picked th{box-shadow:none}.share{font-weight:600}.leftwrap{white-space:normal;min-width:178px;text-align:left}
+.trend{width:100%;height:80px}.flag{display:inline-block;font-size:12px;padding:2px 7px;border-radius:5px}
+.grab{color:var(--muted);font-size:12px;align-self:center}
+h3{margin-top:10px}.soft p{font-size:13px}.card:first-child h3:first-child{margin-top:0}
+details a{overflow-wrap:anywhere}
+#indicators td:first-child{font-weight:600}
+#empty{padding:24px}.chic{background:#f1f6f7;border-radius:9px;padding:9px 12px}
+#detail{scroll-margin-top:15px}.tip{font-size:13px;color:#66512b}.methods li{margin-bottom:8px}
+div.scroller table thead th:first-child,div.scroller table tbody tr td:first-child{position:sticky;left:0;z-index:1}
+div.scroller table thead th:first-child{z-index:2}
+div.scroller table tbody tr:not(.picked) td:first-child{background:#fff}
+#list tr:focus-within td{background:#e9f7f6}
+footer{border-top:1px solid var(--line);margin-top:18px;gap:8px 16px}
+@media(max-width:1080px){.grid{grid-template-columns:1fr}.aside{position:relative;top:0}.rowlist{max-height:432px}}
+@media(min-width:1081px){.widehide{display:none}}
+@media(max-width:680px){.card{padding:15px 13px}.tabs{gap:0;justify-content:space-between}.tabs button{font-size:13px;padding:8px 0}.rowlist{max-height:330px}.brand{font-size:12px}.intro{padding:15px 0 9px}.tools{gap:6px}.tools select{max-width:100%}.pill{font-size:11px}.pick td,.pick th,.compact td,.compact th{padding:7px 8px}.tools>button{padding:5px 10px}.compare{grid-template-columns:85px minmax(48px,1fr) 66px;gap:7px}.track{height:56px}.slots{gap:3px}.strip b{font-size:22px}.col label,.col small{font-size:10px}.col b{font-size:12px}.card h2{font-size:18px}.grid{gap:12px}#curve{min-height:0}.pick button{font-size:13px}.tag{font-size:12px}.extras{margin-left:0}nav .line{font-size:12px}.gap{margin-top:12px}footer{font-size:12px}.caption{font-size:12px}}
+@media(max-width:374px){.tabs button{font-size:12px}.intro p{font-size:12px}.strip span{font-size:12px}nav .line{gap:9px}.strip b{font-size:20px}.compare{font-size:12px}.card{padding:12px 10px}.col label{letter-spacing:-.05em}.grid{gap:9px}}
+#exChart{width:100%;display:block;cursor:crosshair;margin:5px auto;touch-action:pan-y}
+#exTick{width:100%}.comparefee{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.comparefee>div{background:var(--soft);border-radius:10px;padding:11px 13px}
+.comparefee b{font-size:21px;display:block;line-height:1.45}.comparefee small{font-size:12px;display:block}
+.note a{font-size:inherit}#accountStrip b span{font-size:inherit}
+#exLedger details{margin:9px 0}#exStats th:first-child,#exStats td:first-child{max-width:275px;white-space:normal;text-align:left}
+#exStats table{min-width:685px}
+#exStats td:first-child{min-width:160px}
+#exEstimator p{max-width:1000px}.compact .rowsub{line-height:1.35}
+.swing{display:flex;align-items:center;gap:8px}.swing>i{height:7px;background:#2f7a6c;border-radius:3px;display:inline-block}
+@media(max-width:680px){
+ .comparefee{grid-template-columns:1fr 1fr;gap:7px}
+ .comparefee>div:last-child{grid-column:span 2;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+ .comparefee b{font-size:19px}.comparefee>div{padding:10px}
+ #exStats th:first-child,#exStats td:first-child{max-width:131px;min-width:124px}
+ #exStats table{min-width:642px}#exStats td{font-size:12px}
+ #exChart{margin-top:10px}#exCursor{font-size:12px}
+ #exLedger td:first-child{min-width:96px;white-space:normal}
+ .tabs button{font-size:12.5px}.intro{padding:11px 0 9px}
+ header .intro .pill{display:none}nav{padding:8px 0}
+ .grid{gap:12px}
+ #directoryTitle{font-size:17px}.tools input{width:100%;flex:1 1 130px}.intro p{font-size:12px}
+ .tools select{min-width:0}
+ }
+@media(max-width:345px){.tabs button{font-size:11.5px}.brand{font-size:11px}}
+</style></head>
+<body>
+<header><div class="wrap">
+<nav><span class="brand"><svg viewBox="0 0 32 22" fill="none" aria-hidden="true"><path d="M1 12H7L11 3L16 20L21 6L24 12H31" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>沪深 300 研究 · 第六期</span>
+<div class="line"><a href="index.html">研究首页</a><a href="quality.html">公告检验</a><a href="rotation.html">行业轮动</a></div></nav>
+<div class="intro spread"><div><h1>资金行为与 AI 多因子选股</h1><p id="subtitle"></p></div><span class="pill">历史观察 · 未接实盘</span></div>
+<div class="tabs" aria-label="切换研究视图" id="tabs"><button data-view="flow">资金观察</button><button data-view="score">AI 评分</button><button data-view="exchange" id="exchangeTab" hidden>融资检验</button><button data-view="backtest">回测对照</button><button data-view="factors">因子清单</button></div>
+</div></header>
+<main>
+<noscript>请启用浏览器内置的 JavaScript 来查看本地数据，或打开 <a href="flow.md">文字报告</a>。</noscript>
+<div id="explore">
+<div id="strip" class="strip"></div>
+<div id="takeaway" class="note"></div>
+<div id="roster" class="caption" style="margin:10px 0"></div>
+<div class="grid gap">
+<div class="card" id="directory">
+<div class="spread"><h2 id="directoryTitle"></h2><a class="small jump" href="flow_stocks.csv" download>导出全部 298 只</a></div>
+<div id="filters" class="tools">
+<input id="query" type="search" aria-label="按代码、简称或行业搜索" placeholder="搜代码、简称或行业">
+<select id="set" aria-label="筛选观察组"><option value="both">两项同时偏强</option><option value="all">全部合格股票</option><option value="top20">原综合评分前 20</option><option id="fundTop" hidden disabled value="fundtop">融资修正后前 20</option><option value="pressure">量价持续偏强</option><option value="credit">融资占比持续偏高</option><option value="opposite">量价偏强、融资偏低</option><option value="weak">量价持续偏弱</option><option value="balance">余额持续增加</option><option value="alert">余额核对异常</option><option value="removed">随后调出指数</option></select>
+<select id="order" aria-label="排序方式"><option value="buy_share">融资占比从高到低</option><option value="score">AI 评分从高到低</option><option value="funded_score" id="fundOrder" hidden disabled>融资修正分从高到低</option><option value="turn_20">换手率从低到高</option><option value="name">按证券代码</option></select>
+<button id="clear">重置</button>
+</div>
+<div class="spread listhead"><small id="count" role="status"></small><small>点股票看明细 <span class="widehide">· 表格可横滑</span></small></div>
+<div class="scroller rowlist" id="rows"><table class="compact"><thead id="heading"></thead><tbody id="list"></tbody></table>
+<p id="empty" hidden>没有符合条件的股票。可换一个筛选条件，或点击重置。</p></div>
+<p class="caption" id="listNote"></p>
+<div id="context" class="soft"></div>
+</div>
+<div class="card aside" id="detail"><div id="detailBody"></div></div>
+</div>
+<div class="card gap" id="explain"></div>
+</div>
+<div id="exchange" hidden>
+<div class="strip" id="exchangeStrip"></div>
+<div id="exchangeNote" class="note"></div>
+<div class="card gap">
+<div class="spread"><h2>融资买入活跃，能让选股表现更好吗？</h2>
+<a class="small" href="flow_exchange_accounts.csv" download>导出融资对照</a></div>
+<p class="sub">将同一批股票放到不同规则中比较。前两组模型分数保持原样。最后一组用已到期的真实融资记录，学习怎样调整综合模型的分数。</p>
+<div class="tools">
+<select id="exMode" aria-label="融资检验成本"><option value="standard">标准成本</option><option value="double">双倍成本</option><option value="prefunded">预留现金</option></select>
+<select id="exPair" aria-label="融资检验对象"><option value="learned">综合模型 · 学习融资权重</option><option value="combined">综合模型 · 只选融资偏高股票</option><option value="price">原价量 · 只选融资偏高股票</option></select>
+</div>
+<div id="exAccount"></div>
+<div id="exLegend" class="line gap small"></div><svg id="exChart" role="img" aria-label="两组累计净收益走势"></svg>
+<input type="range" id="exTick" min="0" step="1" aria-label="查看融资账户日期"><div id="exCursor" class="spread small"></div>
+<div id="exLedger"></div>
+</div>
+<div class="card gap"><div class="spread"><h2>同一周的股票，未来 20 日差多少？</h2><a href="flow_exchange_weekly.csv" class="small">逐周差额</a></div>
+<div id="exStats"></div>
+</div>
+<div class="card gap"><div class="spread"><h2>融资权重是怎样学出来的？</h2><a class="small" href="flow_exchange_coefficients.csv">每次权重</a></div>
+<div id="exEstimator"></div>
+</div>
+<div class="card gap"><h2>从交易所原件到候选股票</h2>
+<div id="exCoverage"></div>
+</div>
+</div>
+<div id="research" hidden>
+<div class="card">
+<div class="spread"><h2>同样的资金和规则，哪组表现更好？</h2><span class="chip">独立模拟 · 每段 100 万元起步</span></div>
+<div class="tools">
+<select id="period" aria-label="回测时期"><option value="dev">2017—2024 年</option><option value="recent">2025 年初至 2026-12-11</option></select>
+<select id="mode" aria-label="成本情形"><option value="standard">标准成本</option><option value="double">双倍成本</option><option value="prefunded">预留现金</option></select>
+<select id="arm" aria-label="查看模型"></select>
+<a class="small extras" href="flow_accounts.csv">下载全部账户</a>
+</div>
+<div class="strip" id="accountStrip"></div><div id="verdict" class="note"></div>
+<div id="legend" class="line gap small"></div><svg id="curve" role="img" aria-label="所选账户、对照组及沪深 300 全收益净值曲线"></svg><input type="range" id="tick" aria-label="按交易日查净值" min="0" step="1"><div class="spread small" id="cursor"></div>
+</div>
+<div class="card gap"><h2>去掉一类信息，收益如何变化</h2>
+<p class="sub">点选任意一组查看曲线。排名相关性衡量预测的排序能力，越高表示与后续 20 日涨跌排序越接近。实际收益还受仓位、调仓和交易成本影响。</p>
+<div class="scroller gap"><table class="compact"><thead id="abhead"></thead><tbody id="ablation"></tbody></table></div>
+<div id="impact" class="sub"></div><div id="windows"></div></div>
+<div class="card gap" id="study"></div><div class="card gap" id="method"></div>
+</div>
+<div id="library" hidden>
+<div class="card"><div class="spread"><h2>模型实际用了哪些因子？</h2><a href="factor_inputs.csv">下载原始清单</a></div>
+<div id="families" class="gap"></div></div>
+<div class="card gap"><h2>把二期的 173 个输入逐项拿出来检查</h2>
+<p class="sub">按当周排名与随后 20 日收益排名比较。负号表示低值一组往往更靠前。这里是已经观察过的历史数据，未扣成本。</p>
+<div class="tools"><input type="search" id="factorQuery" placeholder="例如 换手、CORD、成交量" aria-label="查找因子"><select id="factorSet" aria-label="筛选历史输入"><option value="hit">三种分块均保留的线索</option><option value="all">全部 173 项输入</option><option value="Alpha158">原价量 158 项</option><option value="扩展项">二期额外 15 项</option><option value="组合评分">二期 7 个组合评分</option></select><small id="factorCount"></small></div>
+<div class="scroller scroll"><table class="compact" id="indicators"><thead><tr><th>代号</th><th class="left">含义</th><th>平均秩相关</th><th>前四年</th><th>后四年</th><th>去行业均值</th><th>低减高 · 百分点</th></tr></thead><tbody id="factorRows"></tbody></table></div>
+<div class="note">一次检查很多项，容易碰巧遇到亮眼的数字。我们用连续 8、13、26 周分块，各重抽 5,000 次，同时考察 173 项里最大的标准化波动。8 个输入在三种分块下的近似同时区间均未跨零。它们来自 3 类相近指标，尚未验证为独立、可交易的收益。</div>
+<div class="tools"><a href="factor_review.md">口径和数值</a><a href="factor_ic.csv">逐周秩相关</a><a href="growth.html">原始多因子对照</a></div></div>
+</div>
+<footer><span>历史行情与公开披露 · 无实时连接 · 不生成实盘委托</span><div class="line"><a href="flow.md">阅读摘要</a><a href="flow_stocks.csv">观察名单</a><a href="flow_windows.csv">两年窗口</a><a href="flow_fits.csv">训练记录</a></div></footer>
+</main>
+<script type="application/json" id="data">/*DATASET*/</script>
+<script>/*APP*/</script>
+</body></html>

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>行业轮动 · 沪深 300 研究</title>
+<style>__STYLE__
+.board{display:grid;grid-template-columns:1.46fr 1fr;gap:20px;align-items:start}
+.board>div,.detail{min-width:0}
+.detail{border-radius:11px;border:1px solid var(--line);background:#fcfdfd;padding:19px}
+.detail h3{font-size:20px;line-height:1.5}
+#board{max-height:488px}
+#board th{padding:10px 9px}
+#board td{padding:9px}
+#board tr,#starts tr{cursor:pointer}
+#board .name{text-overflow:ellipsis;max-width:244px;overflow:hidden}
+.rank{display:inline-block;text-align:center;font-size:13px;min-width:24px;font-weight:600;color:var(--muted)}
+.rank.top{color:#076954;background:#d8f1e7;border-radius:6px;padding:2px}
+#board .bar{display:inline-block;vertical-align:middle;width:60px;background:#e4eef0;height:7px;border-radius:9px;overflow:hidden;margin-right:7px}
+.bar i{height:100%;display:block;background:#2e9985;border-radius:9px}
+#board .pts{display:inline-block;min-width:31px}
+.controls {gap:9px}
+#dates{display:flex;align-items:center;gap:12px}
+#dates input{flex:1;margin:0}
+#dates small{font:12px ui-monospace,monospace}
+.keygrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:17px 0}
+.keygrid b{font-size:clamp(17px,1.65vw,22px);font-weight:600;white-space:nowrap;display:block}
+.keygrid small{font-size:12px}
+#track svg,#equity svg{width:100%}
+#track{margin-top:8px;min-height:110px}
+.gridline{stroke:#e1e9ed;stroke-width:1}
+svg text{fill:var(--muted);font-family:inherit;font-size:12px}
+.alloc{display:grid;grid-template-columns:8em 1fr 5em;gap:10px;align-items:center;font-size:13px;margin-top:8px}
+.alloc strong{text-align:right}
+.alloc>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.alloc i{background:#dfe9ed;display:block;height:8px;border-radius:8px;overflow:hidden}
+.alloc i b{height:100%;display:block;background:#148473}
+.alloc i b.base{background:#6082b8}
+.sectionLabel{color:#597383;font-weight:540;font-size:13px}
+#linked{padding:13px 15px;border-radius:9px;background:var(--soft)}
+#linked h3{font-size:14px}
+.legend{font-size:13px;gap:15px;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:1px}
+#equity{margin:14px 0 4px;position:relative;touch-action:pan-y}
+#equity svg{min-height:215px;cursor:crosshair;overflow:visible}
+#dateInfo{font-size:13px;text-align:center;background:var(--soft);border-radius:7px;padding:7px}
+#starts{max-height:336px}
+#startDetail{padding:14px;min-height:70px;margin-top:12px}
+#startDetail b{font-weight:630}
+.results{display:grid;grid-template-columns:1.08fr 1fr;gap:21px;align-items:start}
+.results>*{min-width:0}
+#pairGrid td{font-size:13px}
+#pairGrid td:last-child{font-weight:600}
+#pairGrid td,#pairGrid th{padding:8px 11px}
+@media(max-width:1060px){.board,.results{grid-template-columns:1fr}.board .detail{padding:15px}#track{max-width:680px}.keygrid b{font-size:20px}}
+@media(max-width:680px){.board,.results{gap:12px}.detail h3{font-size:18px}.keygrid b{font-size:17px}.keygrid small{font-size:11px}.keygrid{gap:4px}.board .detail{padding:12px}#board .name{max-width:138px;white-space:normal;min-width:115px}#board .bar{width:31px;margin-right:3px}#board th:nth-child(6),#board td:nth-child(6){display:none}#board .name{min-width:82px;white-space:normal}#board .name button{white-space:normal;overflow-wrap:anywhere}#board td,#board th{padding:8px 5px}#board{max-height:345px}#dates small{font-size:11px}#dates{gap:6px}#equity svg{min-height:160px}.controls select{font-size:14px}#pairGrid td,#pairGrid th{padding:7px 6px}.legend{gap:10px;font-size:12px}.alloc{grid-template-columns:7em 1fr 4em}}
+@media(max-width:400px){#board .bar{display:none}#board td,#board th{font-size:12px}#board .name button{font-size:12px}}@media(max-width:350px){#board th:nth-child(5),#board td:nth-child(5){display:none}}
+#map{max-height:496px}
+#map table{text-align:center;border-spacing:3px}
+#map th,#map td{padding:0;min-width:46px;border:0;font-size:12px;border-radius:4px}
+#map th{padding:7px 3px}
+#map td:first-child,#map th:first-child{position:sticky;left:0;background:#fff;z-index:1;min-width:148px;max-width:168px;font-size:13px;text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:0 9px}
+#map th:first-child{z-index:2;background:var(--soft)}
+#map .focusrow td:first-child{background:var(--mint);color:var(--teal);font-weight:600}
+#map td button{font-size:13px;width:100%;padding:6px 0;border-radius:4px;border:0;box-shadow:none}
+#map button:focus-visible,#map button:hover{outline:2px solid #203c54;outline-offset:-2px}
+.level1{background:#087968;color:white;font-weight:630}
+.level2{background:#bde5da;color:#124e46}
+.level3{background:#e4efed;color:#3b5e60}
+.level4{background:#fae8cf;color:#805531}
+@media(max-width:650px){#map th,#map td{min-width:40px}#map td:first-child,#map th:first-child{min-width:98px;max-width:107px;font-size:12px;padding:0 4px}}
+</style></head>
+<body><header><div class="wrap">
+<nav><div class="brand"><svg width="24" height="23" viewBox="0 0 24 23" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M2 17l6-8 5 4 9-11M14 2h8v8M2 21h20"/></svg>沪深 300 研究　/　四期</div>
+<div class="line"><a href="index.html">总览</a><a href="growth.html">两年目标</a><a href="regime.html">市场环境</a><a href="notices.html">公告阅读 ↗</a></div></nav>
+<div class="intro spread"><div><h1>行业轮动</h1><p>查看哪些行业走强，比较加入行业评分后，原策略的收益和回撤发生了什么变化。</p></div><span class="tag">研究观察 · 未接实盘</span></div>
+</div></header>
+<main>
+<section class="card">
+<div class="spread"><div><div class="kicker">01　/　每周观察</div><h2 id="asof">行业强度排名</h2></div>
+<div class="controls"><button id="back" aria-label="上一周">←</button><select id="week" aria-label="收盘周"></select><button id="next" aria-label="下一周">→</button>
+<button id="now">最近完整周</button><a class="button primary" href="#study">看回测 ↓</a></div></div>
+<div id="dates" class="gap"><small id="first"></small><input type="range" id="slider" step="1" min="0" aria-label="按周回看"/><small id="last"></small></div>
+<div class="spread" style="margin-top:10px"><div id="caption" class="line"></div><span id="blocked" class="small"></span></div>
+<div class="board gap">
+<div><div class="spread" style="margin-bottom:10px"><strong id="count"></strong><span class="small">选择行业查看变化</span></div>
+<div class="scroller" id="board" tabindex="0"><table><thead><tr><th>排名</th><th class="left">行业</th><th>周变化</th><th>强度分</th><th>近 20 日</th><th>均线上方</th></tr></thead><tbody id="ranks"></tbody></table></div>
+<p class="small" style="margin-top:10px">强度分为 0 至 100，越高表示相对越强。周变化指排名升降。均线上方为收盘价高于近 60 个交易日平均价的家数。</p>
+</div>
+<aside class="detail" id="detail" aria-live="polite"></aside>
+</div>
+<details id="movement"><summary>展开多行业排名变化图</summary>
+<div class="spread gap"><div><h3>各行业最近几周排第几</h3><p class="small">按所选周排序。数字越小排名越靠前。选择单元格，查看当周的行业和模拟持仓。</p></div>
+<div class="controls"><select id="span" aria-label="图表周数"><option value="13">近 13 周</option><option value="26">近 26 周</option><option value="52">近 52 周</option></select><button id="toggleSectors" aria-pressed="false">显示全部行业</button></div></div>
+<div class="legend" id="mapLegend" style="margin:12px 0"><span><i style="background:#087968;height:10px"></i>前 3 名</span><span><i style="background:#bde5da;height:10px"></i>第 4 至 7 名</span><span><i style="background:#e4efed;height:10px"></i>第 8 至 12 名</span><span><i style="background:#fae8cf;height:10px"></i>第 13 名及以后</span><span>—　未入围</span></div>
+<div class="scroller" id="map" tabindex="0"></div>
+<p id="mapNote" class="small" style="margin-top:9px"></p>
+</details>
+<details><summary>行业怎么打分，怎样影响选股</summary>
+<p id="method"></p><p id="peer"></p><p>20 日与 40 日均为交易日。每个行业先按涨跌幅取中位数，再与其他行业逐一比较。超过对方记一分，平局各半。排名并列时只按行业代码排序显示。</p>
+<p>每周收盘后形成信号，下一交易日开盘模拟执行。少于 5 只合格股票的行业按中性处理。行业分类使用信号日前的季度资料，历史发布时点未逐条验证。环境标签供参考，本实验没有启用市场环境控仓，也没有使用公告信息。</p>
+</details>
+</section>
+<section class="card" id="study">
+<div class="spread"><div><div class="kicker">02　/　成对模拟 · 2017 至 2024</div><h2>加入轮动后，收益和风险怎样变化</h2></div>
+<div class="controls"><select id="arm" aria-label="选股策略"></select><select id="scenario" aria-label="成本和可用资金"></select></div></div>
+<p class="sub">每个账户本金 100 万元，计入模拟交易费用。只改变选股排名，沿用原策略仓位和回撤规则。</p>
+<div class="strip gap" id="metrics"></div>
+<div class="results gap">
+<div>
+<div class="spread"><h3>连续账户净值</h3><div class="legend"><span><i style="background:#077d69"></i>轮动</span><span><i style="background:#5075b3"></i>原策略</span><span><i style="background:#9baab5"></i>沪深 300 全收益</span></div></div>
+<div id="equity" tabindex="0" role="group" aria-label="净值曲线，可用左右键查看不同日期"></div>
+<div id="dateInfo"></div>
+<p class="small gap">起点为 1。连续账户不在翻倍时退出，也不重置最高净值。下方两年账户另行计算。</p>
+</div>
+<div><div class="scroller" id="pairGrid"></div><p id="risk" class="callout gap"></p></div>
+</div>
+<p class="note gap" id="comparison"></p>
+<details id="check"><summary>回撤怎么核实，为什么不能保证 25%</summary>
+<p>高点到后来低点的跌幅叫回撤。每个交易日检查开盘成交前、扣费后和收盘，仍可能遗漏盘中波动。日线上界假设组合内股票的极端高低价能同时出现，通常偏保守。</p>
+<p id="bound"></p><p id="audit"></p>
+</details>
+</section>
+<section class="card" id="trials">
+<div class="spread"><div><div class="kicker">03　/　两年目标</div><h2>如果从不同月份开始</h2></div>
+<select id="filter" aria-label="筛选模拟起点"><option value="fixed">4 个不重叠的固定起点</option><option value="all">全部 73 个滚动起点</option><option value="hit">轮动后达标</option><option value="loss">轮动后亏损</option><option value="change">达标结果有变化</option></select></div>
+<p class="sub">期末至少 200 万元，且开收盘最大回撤不超过 25% 才算达标。每月都重新从现金开始。每周检查翻倍，触发后在下一次调仓尝试退出。</p>
+<div class="scroller gap" id="starts" tabindex="0"><table><thead><tr><th>开始月份</th><th>原策略收益</th><th>轮动后收益</th><th>轮动回撤</th><th>日线上界</th><th>原策略达标</th><th>轮动达标</th></tr></thead><tbody id="trialRows"></tbody></table></div>
+<div class="callout" id="startDetail" aria-live="polite"></div>
+<p class="small gap" id="overlap"></p>
+</section>
+<footer><span>所有策略均为历史研究，未启用自动交易。</span><div class="line"><a href="rotation.md">研究说明</a><a href="rotation_weeks.csv" download>周排名</a><a href="rotation_weights.csv" download>行业仓位</a><a href="rotation_accounts.csv" download>账户明细</a><a href="rotation_latest.json" download>最近快照</a></div></footer>
+</main>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),D=JSON.parse($('payload').textContent),H=D.history.length,W=[...D.history,...D.observations];
+const pct=(x,n=2)=>(x*100).toFixed(n)+'%', signed=x=>(x>0?'+':'')+pct(x), esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),short=s=>s.slice(3), money=n=>(n/1e6).toFixed(2)+' 万',badge=(s,c='')=>`<span class="chip ${c}">${esc(s)}</span>`;
+let index=W.length-1,selected=null,book,eqIndex=D.dates.length-1,coord,paths;
+for(const [id,items] of [['arm',D.arms],['scenario',D.scenarios]])Object.keys(items).sort((a,b)=>['peaks_leader','peaks_price','standard','double','prefunded'].indexOf(a)-['peaks_leader','peaks_price','standard','double','prefunded'].indexOf(b)).forEach(k=>$(id).add(new Option(items[k],k)));
+$('first').textContent=W[0].signal;$('last').textContent=W.at(-1).signal;
+$('slider').max=W.length-1;
+W.forEach((w,i)=>$('week').add(new Option(w.signal+(i<H?'　回测':'　观察'),i)));
+$('method').textContent=D.plan.selection;$('peer').textContent=D.plan.stocks;
+function track(name){
+ const line=W.slice(Math.max(0,index-12),index+1),points=line.map(w=>w.rows.find(r=>r.name===name)?.rank??null);
+ const l=32, h=110, right=369, yt=13, max=Math.max(5,...points.filter(x=>x!==null)), end=5*Math.ceil(max/5),x=i=>l+(right-l)*i/Math.max(1,line.length-1),y=v=>yt+(v-1)/(end-1)*(h-yt);
+ let path='',parts='',start=true;
+ points.forEach((r,i)=>{if(!r){start=true;return}path+=(start?'M':'L')+x(i)+' '+y(r)+' ';start=false;parts+=`<circle cx="${x(i)}" cy="${y(r)}" r="${i===points.length-1?4:2.8}" fill="#00796a"><title>${line[i].signal}　第 ${r} 名</title></circle>`});
+ return `<svg viewBox="0 0 380 139" role="img" aria-label="最近 ${line.length} 个观察周的行业名次"><g>${[1,Math.ceil(end/2),end].map(v=>`<line class="gridline" x1="${l}" x2="${right}" y1="${y(v)}" y2="${y(v)}"/><text x="20" text-anchor="end" y="${y(v)+4}">${v}</text>`).join('')}</g><path d="${path}" fill="none" stroke="#00796a" stroke-width="2.4" stroke-linejoin="round"/>${parts}<text x="${l}" y="133">${line[0].signal}</text>${line.length>1?`<text text-anchor="end" x="${right}" y="133">${line.at(-1).signal}</text>`:''}</svg>`
+}
+function allocated(row){
+ if(index>=H)return `<strong>仅观察行业强弱</strong><p class="small">本周没有模拟调仓。切换到 2017 至 2024 年的周次，查看两个组合实际持有的行业。</p><button id="history" style="margin-top:10px">查看历史调仓</button>${index===W.length-1?`<a class="textlink" style="display:inline-block;margin:10px 0 0 12px;font-size:14px" href="notices.html#${esc(row.name.slice(0,3))}">同行公告样例 ↗</a>`:''}`;
+ const a=book.original.weekly[index],b=book.rotation.weekly[index],p=(w,k)=>k?(w.amounts[k]||0)/w.nav:w.market/w.nav;
+ const bar=(k,x,c)=>`<div class="alloc"><span>${k}</span><i><b class="${c}" style="width:${pct(x)}"></b></i><strong>${pct(x,1)}</strong></div>`;
+ return `<h3>${b.day} 执行后收盘仓位</h3><small>${D.arms[$('arm').value]} · ${D.scenarios[$('scenario').value]}</small>${bar('原策略 · 该行业',p(a,row.name),'base')}${bar('轮动后 · 该行业',p(b,row.name),'')}${bar('轮动后 · 全部股票',p(b),'')}<p class="small" style="margin-top:10px">模拟持仓占账户净值的比例。选到的股票来自多个行业，得分高的行业也可能没有持仓。</p>`
+}
+const mapSheet=$('map');
+function drawMap(){
+ if(!$('movement').open)return;
+ const size=Number($('span').value),first=Math.max(0,index-size+1), data=W.slice(first,index+1);
+ const all=$('toggleSectors').getAttribute('aria-pressed')==='true';
+ let names=W[index].rows.map(r=>r.name);
+ if(all){
+   for (let w of data)for (let r of w.rows)if(!names.includes(r.name))names.push(r.name);
+ }else{
+   names=names.slice(0,8);if(selected&&!names.includes(selected))names.push(selected);
+ }
+ const active=new Map(W[index].rows.map(r=>[r.name,r.rank]));
+ const columns=data.map(w=>new Map(w.rows.map(r=>[r.name,r.rank])));
+ mapSheet.innerHTML=`<table aria-label="行业历史排名"><thead><tr><th>行业 / 周收盘日</th>${data.map(w=>`<th title="${w.signal}">${w.signal.slice(5).replace('-','/')}</th>`).join('')}</tr></thead><tbody>${names.map(name=>`<tr class="${name===selected?'focusrow':''}"><td title="${esc(name)}">${esc(short(name))}</td>${columns.map((col,k)=>{
+  let v=col.get(name);if(!v)return '<td>—</td>';
+  const des=data[k].signal+' '+short(name)+' 第 '+v+' 名';
+  return `<td><button class="level${v<=3?1:v<=7?2:v<=12?3:4}" data-index="${first+k}" data-code="${name.slice(0,3)}" aria-label="${esc(des)}" title="${esc(des)}">${v}</button></td>`
+ }).join('')}</tr>`).join('')}</tbody></table>`;
+ mapSheet.scrollLeft=mapSheet.scrollWidth;
+ $('mapNote').textContent=`${data[0].signal} 至 ${data.at(-1).signal} · ${data.length} 个周收盘日。${all?'包括区间内曾入围的所有行业。':'显示所选周的前八行和当前关注的行业。'}${active.has(selected)?short(selected)+' 在这段时间进入前三名 '+columns.filter(c=>c.get(selected)<=3).length+' 次。':''}`;
+}
+$('movement').ontoggle=drawMap;
+$('span').onchange=drawMap;
+$('toggleSectors').onclick=()=>{const b=$('toggleSectors'),show=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(show));b.textContent=show?'只看前列行业':'显示全部行业';drawMap()};
+mapSheet.onclick=e=>{
+ const target=e.target.closest('button');if(!target)return;
+ const i=+target.dataset.index,row=W[i].rows.find(r=>r.name.slice(0,3)===target.dataset.code);
+ if(!row)return;
+ selected=row.name;showWeek(i,true);$('detail').scrollIntoView({block:'center'});
+};
+
+function detail(row){
+ selected=row.name;drawMap();
+ for(const tr of $('ranks').rows)tr.classList.toggle('picked',Number(tr.dataset.n)===W[index].rows.indexOf(row));
+ const w=W[index],change=row.previous===null?'无上周名次':row.previous===row.rank?'排名持平':(row.previous>row.rank?'上升 ':'下降 ')+Math.abs(row.previous-row.rank)+' 名';
+ $('detail').innerHTML=`<div class="spread"><span class="kicker">${esc(row.name.slice(0,3))}　/　第 ${row.rank} 名</span>${badge(change,'info')}</div>
+ <h3>${esc(short(row.name))}</h3>
+ <div class="keygrid">${[['近 20 日中位数',signed(row.recent)],['此前 40 日',signed(row.earlier)],['高于均线',row.above+' / '+row.n]].map(([label,val])=>`<div><small>${label}</small><b>${val}</b></div>`).join('')}</div>
+ <div class="spread"><strong>近 ${Math.min(index+1,13)} 周排名</strong><small>越靠上越强 · 缺席时断开</small></div>
+ <div id="track">${track(row.name)}</div><div id="linked" style="margin-top:10px">${allocated(row)}</div>`;
+ if($('history'))$('history').onclick=()=>showWeek(H-1);
+}
+function showWeek(n,keep=false){
+ index=Math.min(Math.max(0,n),W.length-1);
+ const w=W[index];$('slider').value=index;$('week').value=index;
+ $('back').disabled=index===0;$('next').disabled=index===W.length-1;$('now').disabled=$('next').disabled;
+ $('asof').textContent=w.signal+' · 行业强度排名';
+ $('caption').innerHTML=badge(w.execute?'历史调仓':'仅观察',w.execute?'info':'good')+(D.states[w.signal]?badge('市场环境 · '+D.states[w.signal],D.states[w.signal].includes('急跌')?'warn':''):'')+`<small>分类快照 ${w.industry_date}　·　合格股票 ${w.eligible} 只，参与排名 ${w.covered} 只</small>`;
+ $('blocked').textContent=index===W.length-1&&D.blocked.length?D.blocked.at(-1).day+' 未更新 · '+D.blocked.at(-1).reasons[0]:'';
+ $('count').textContent=w.industry_count+' 个行业中，'+w.rows.length+' 个满足至少 5 只股票';
+ $('ranks').innerHTML=w.rows.map((r,i)=>{
+ let delta=r.previous===null?null:r.previous-r.rank;
+ return `<tr data-n="${i}"><td><span class="rank ${r.rank<=3?'top':''}">${r.rank}</span></td><td class="left name"><button class="flat" title="${esc(r.name)}">${esc(short(r.name))}</button></td><td class="${delta>0?'up':delta<0?'down':'muted'}">${delta===null?'—':delta===0?'·':(delta>0?'↑ ':'↓ ')+Math.abs(delta)}</td>
+ <td><span class="bar"><i style="width:${pct(r.score)}"></i></span><span class="pts">${(r.score*100).toFixed(1)}</span></td><td class="${r.recent>=0?'up':'down'}">${signed(r.recent)}</td><td>${r.above}/${r.n}</td></tr>`}).join('');
+ $('board').scrollTop=0;detail((keep&&w.rows.find(r=>r.name===selected))||w.rows[0]);
+ const pick=$('ranks').querySelector('tr.picked');
+ if(pick){const h=pick.getBoundingClientRect(),b=$('board').getBoundingClientRect();if(h.bottom>b.bottom)$('board').scrollTop=h.bottom-b.bottom+4;}
+}
+$('ranks').onclick=e=>{const tr=e.target.closest('tr');if(tr)detail(W[index].rows[Number(tr.dataset.n)])};
+$('week').onchange=e=>showWeek(+e.target.value);$('slider').oninput=e=>showWeek(+e.target.value);
+$('back').onclick=()=>showWeek(index-1,true);$('next').onclick=()=>showWeek(index+1,true);$('now').onclick=()=>showWeek(W.length-1);
+function plot(){
+ const width=Math.max(250,Math.floor($('equity').clientWidth)),height=width<440?188:244,l=32,r=width-8,last=D.dates.length-1;
+ paths=[book.rotation.path,book.original.path,D.benchmark].map(series=>series.map(x=>x/series[0]));
+ const max=Math.ceil(Math.max(...paths.flat())*2)/2, min=Math.max(0,Math.floor(Math.min(...paths.flat())*2)/2);
+ const x=i=>l+i*(r-l)/last,y=v=>10+(max-v)*(height-38)/(max-min);
+ let g='';
+ for(let v=min;v<=max;v+=.5){g+=`<text x="23" text-anchor="end" y="${y(v)+4}">${v.toFixed(1)}</text><line class="gridline" x1="${l}" x2="${r}" y1="${y(v)}" y2="${y(v)}"/>`}
+ for(let i=0;i<=8;i+=width<450?4:2)g+=`<text x="${x(Math.round(i*last/8))}" text-anchor="${i===0?'start':i===8?'end':'middle'}" y="${height-6}">${i===0?'2017 初':2016+i}</text>`;
+ const colors=['#007d6c','#5478b4','#98aab8'];
+ for(let k of [2,1,0]){
+ const p=paths[k].map((v,i)=>(i?'L':'M')+x(i).toFixed(2)+' '+y(v).toFixed(2)).join(' ');
+ g+=`<path fill="none" stroke="${colors[k]}" stroke-width="${k===0?1.95:1.5}" stroke-linejoin="round" d="${p}"/>`
+ }
+ coord={x,y,r,l,width,last,colors};
+ $('equity').innerHTML=`<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="三条净值曲线">${g}<g id="cursor"></g></svg>`;
+ point(eqIndex);
+}
+function point(i){
+ const {l,r,x,y,last,colors}=coord;eqIndex=i=Math.max(0,Math.min(i,last));
+ $('dateInfo').textContent=D.dates[i]+'　'+['轮动','原策略','全收益'].map((n,j)=>n+' '+paths[j][i].toFixed(3)).join('　');
+ $('cursor').innerHTML=`<line x1="${x(i)}" x2="${x(i)}" y1="6" y2="90%" stroke="#7897a3" stroke-dasharray="3 3"/>`+paths.map((p,j)=>`<circle cx="${x(i)}" cy="${y(p[i])}" r="3.5" fill="${colors[j]}" stroke="white"/>`).join('');
+}
+$('equity').onpointermove=e=>{if(coord){const b=$('equity').getBoundingClientRect();point(Math.round(((e.clientX-b.left)/b.width*coord.width-coord.l)/(coord.r-coord.l)*coord.last))}};
+$('equity').onkeydown=e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();point(e.key==='Home'?0:e.key==='End'?coord.last:eqIndex+(e.key==='ArrowLeft'?-1:1))}};
+window.addEventListener('resize',()=>{if(coord)plot()});
+function trial(n){
+ const r=book.rotation.trials[n];if(!r)return;
+ for(const tr of $('trialRows').rows)tr.classList.toggle('picked',Number(tr.dataset.n)===n);
+ $('startDetail').innerHTML=`<strong>${r.first} 至 ${r.last}</strong>　轮动后期末 ${money(1e8*(1+r.total))}元。${r.exit_day?'于 '+r.exit_day+' 触发开盘退出。':'未触发周度翻倍退出。'}${r.cash_goal?'期末现金达到目标。':''} ${r.conservative?'按日线上界检验也达标。':'按日线上界检验未达标。'}`;
+}
+function trialTable(){
+ const s=$('filter').value,y=book.original.trials;
+ const list=book.rotation.trials.map((r,i)=>[r,i]).filter(([r,i])=>({fixed:r.fixed,all:true,hit:r.qualified,loss:r.total<0,change:r.qualified!==y[i].qualified})[s]);
+ $('trialRows').innerHTML=list.map(([r,i])=>`<tr data-n="${i}"><td><button class="flat">${r.key}</button></td><td>${signed(y[i].total)}</td><td>${signed(r.total)}</td><td>${pct(r.dd)}</td><td>${pct(r.upper)}</td><td>${y[i].qualified?'达到':'—'}</td><td>${r.qualified?badge('达到','good'):'—'}</td></tr>`).join('');
+ $('starts').scrollTop=0;
+ if(list.length)trial(list[0][1]);else $('startDetail').textContent='当前组合没有符合筛选条件的起点。';
+}
+$('filter').onchange=trialTable;$('trialRows').onclick=e=>{const t=e.target.closest('tr');if(t)trial(+t.dataset.n)};
+function update(){
+ const arm=$('arm').value,sc=$('scenario').value;book=D.result[arm][sc];
+ const a=book.original,b=book.rotation,p=book.paired;
+ const tile=(label,fn)=>`<div><small>${label} · 轮动</small><b>${fn(b)}</b><span>原策略 ${fn(a)}</span></div>`;
+ $('metrics').innerHTML=tile('年化收益',z=>pct(z.full.cagr))+tile('开收盘最大回撤',z=>pct(z.full.risk.drawdown))+tile('两年达标',z=>z.summary.hits.length+' / 73')+tile('两年收益中位数',z=>pct(z.summary.median));
+ const rows=[['八年期末净值',v=>money(v.full.end_fen)+'元'],['累计交易成本',v=>money(v.full.cost_fen)+'元'],['日均股票仓位',v=>pct(v.full.average_weight,1)],['前三行业平均仓位¹',v=>pct(v.leaders,1)],['日线回撤上界',v=>pct(v.full.risk.upper,3)],['两年亏损起点',v=>v.summary.losses+' / 73'],['两年末现金达标',v=>v.summary.cash_hits+' / 73'],['固定起点达标',v=>v.summary.fixed_hits+' / 4']];
+ $('pairGrid').innerHTML='<table><thead><tr><th>模拟指标</th><th>原策略</th><th>加入轮动</th></tr></thead><tbody>'+rows.map(([t,f])=>`<tr><td>${t}</td><td>${f(a)}</td><td>${f(b)}</td></tr>`).join('')+'</tbody></table>';
+ const limit=b.refined??b.full.risk.upper,dd=b.full.risk.drawdown;
+ $('risk').className='callout gap '+(dd>.25?'alert':limit>.25?'warn':'good');
+ $('risk').textContent='轮动组合回撤范围 '+pct(dd,3)+' 至 '+pct(limit,3)+'。'+(b.refined?'已核对关键高点的 5 分钟价格。':'')+(dd>.25?'已超过 25% 门槛。':limit>.25?'尚无法排除盘中超过 25%。':'模拟上界未超过 25%，未来仍有风险。');
+ $('comparison').textContent=`同一批 73 个起点中，轮动后有 ${p.better} 个收益更高，${p.smaller_drop} 个回撤更小，${p.both} 个同时改善。新增 ${p.gained} 个达标起点，失去 ${p.lost} 个。¹ 前三行业含并列，按每次调仓收盘占净值比例取平均。`;
+ const t=D.trough;
+ $('bound').textContent=t?`标准成本下的强势股轮动组合，仅用 2021-02-18 的 5 分钟价格收窄高点。另查 ${t.days.join('、')} 的 ${t.pairs} 组持仓行情，${t.price_conflicts} 组的最高、最低或收盘价与日线不符，${t.volume_conflicts} 组成交量不符，未用来收窄低点。`:'当前没有低点分钟核对记录。';
+ $('audit').textContent=`核对 ${D.audit.accounts} 个模拟账户和 ${D.audit.orders.toLocaleString()} 条委托，最大账本差额 ${D.audit.max_difference_fen} 分。实验只用了已查看过的开发历史，未接入真实资金。`;
+ $('overlap').textContent=`73 个窗口互相重叠，不能把达标次数换算成未来成功概率。轮动后达标的 ${b.summary.hits.length} 个起点中，最多能挑出 ${b.summary.disjoint.length} 个互不重叠的窗口。`;
+ plot();trialTable();showWeek(index,true);
+}
+$('arm').onchange=update;$('scenario').onchange=update;update();
+</script></body></html>

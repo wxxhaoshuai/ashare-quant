@@ -1,0 +1,230 @@
+[
+  {
+    "code": "sh.600089",
+    "date": "2017-06-09",
+    "cash": "rights",
+    "reason": "特变电工配股除权，模拟不认购配股，保留对应价格损益",
+    "source": "https://static.cninfo.com.cn/finalpage/2017-06-01/1203577247.PDF"
+  },
+  {
+    "code": "sh.600219",
+    "date": "2018-11-01",
+    "cash": "rights",
+    "reason": "南山铝业配股除权，模拟不认购。配股说明书列明日期，发行完成情况见后续公开披露",
+    "source": "https://static.cninfo.com.cn/finalpage/2018-10-19/1205513864.PDF",
+    "crosscheck": "https://paper.cnstock.com/html/2024-02/29/content_1881472.htm"
+  },
+  {
+    "code": "sh.600256",
+    "date": "2018-03-28",
+    "cash": "rights",
+    "reason": "广汇能源配股除权，模拟不认购",
+    "source": "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600256"
+  },
+  {
+    "code": "sh.600346",
+    "date": "2019-06-27",
+    "cash": "0.30",
+    "reason": "恒力股份每10股转4股派3元，回购股不参与分配。保留原每股比例及成交参考价",
+    "source": "https://stock.quote.stockstar.com/info/notice_600346_14.shtml",
+    "crosscheck": "https://dataclouds.cninfo.com.cn/shgonggao/2023/2023-04-28/c2b4676ae4dd11ed8f13fa163e26e5de.pdf"
+  },
+  {
+    "code": "sh.600900",
+    "date": "2017-07-14",
+    "cash": "0.725",
+    "reason": "长江电力按其他股东每股0.725元计，特定认购股份的0.65元不适用",
+    "source": "https://epaper.cs.com.cn/zgzqb/html/2017-07/10/nw.D110000zgzqb_20170710_6-B001.htm"
+  },
+  {
+    "code": "sh.600919",
+    "date": "2020-12-17",
+    "cash": "rights",
+    "reason": "江苏银行配股除权，模拟不认购",
+    "source": "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600919&tabActive=1"
+  },
+  {
+    "code": "sh.600989",
+    "date": "2019-09-27",
+    "cash": "0.32091",
+    "reason": "宝丰能源流通股每股0.32091元，限售股每股0.27545元",
+    "source": "https://epaper.cs.com.cn/zgzqb/html/2019-09/23/nw.D110000zgzqb_20190923_3-B008.htm"
+  },
+  {
+    "code": "sh.600999",
+    "date": "2020-07-20",
+    "cash": "rights",
+    "reason": "招商证券A股配股发行完成，模拟不认购",
+    "source": "https://static.cninfo.com.cn/finalpage/2020-07-20/1208046671.PDF"
+  },
+  {
+    "code": "sh.601012",
+    "date": "2019-04-17",
+    "cash": "rights",
+    "reason": "隆基股份配股除权，模拟不认购",
+    "source": "https://www.sse.com.cn/aboutus/publication/factbook/documents/c/10170562/files/da4f403a0b7443fa9b2ba2e002d38f10.pdf",
+    "crosscheck": "https://static.cninfo.com.cn/finalpage/2019-04-03/1205988167.PDF"
+  },
+  {
+    "code": "sh.601088",
+    "date": "2017-07-10",
+    "cash": "2.970",
+    "reason": "中国神华末期股息0.46元加特别股息2.51元，合计2.97元",
+    "source": "https://static.cninfo.com.cn/finalpage/2017-07-03/1203675941.PDF"
+  },
+  {
+    "code": "sh.601162",
+    "date": "2020-03-19",
+    "cash": "rights",
+    "reason": "天风证券配股除权，模拟不认购",
+    "source": "https://www.sse.com.cn/aboutus/publication/yearly/documents/c/10061073/files/3434d1799d1145dc826c16c34bd097bf.pdf"
+  },
+  {
+    "code": "sh.601318",
+    "date": "2018-06-07",
+    "cash": "1.20",
+    "reason": "中国平安末期股息1.00元加30周年特别股息0.20元",
+    "source": "https://static.cninfo.com.cn/finalpage/2018-05-31/1205017466.PDF"
+  },
+  {
+    "code": "sh.601555",
+    "date": "2020-03-23",
+    "cash": "rights",
+    "reason": "东吴证券配股除权，模拟不认购",
+    "source": "https://static.cninfo.com.cn/finalpage/2020-03-23/1207391500.PDF"
+  },
+  {
+    "code": "sh.603858",
+    "date": "2019-08-19",
+    "cash": "1.614",
+    "reason": "步长制药差异化分配，每股转增0.3股及现金1.614元，保留送转及原始参考价",
+    "source": "https://epaper.cs.com.cn/zgzqb/html/2019-08/09/nw.D110000zgzqb_20190809_6-B004.htm"
+  },
+  {
+    "code": "sz.000157",
+    "date": "2019-08-05",
+    "cash": "0.25",
+    "reason": "中联重科扣除已回购股份，每10股派2.5元",
+    "source": "https://static.cninfo.com.cn/finalpage/2019-07-27/1206475799.PDF"
+  },
+  {
+    "code": "sz.000651",
+    "date": "2020-11-12",
+    "cash": "1.00",
+    "reason": "格力电器半年度分红每10股派10元，回购专户股份不参与",
+    "source": "https://epaper.cs.com.cn/zgzqb/html/2020-11/06/nw.D110000zgzqb_20201106_4-B039.htm"
+  },
+  {
+    "code": "sz.000728",
+    "date": "2020-10-22",
+    "cash": "rights",
+    "reason": "国元证券配股后复牌除权，模拟不认购",
+    "source": "https://static.cninfo.com.cn/finalpage/2021-03-30/1209477044.PDF"
+  },
+  {
+    "code": "sz.000977",
+    "date": "2017-07-27",
+    "cash": "rights",
+    "reason": "浪潮信息配股后复牌，模拟不认购",
+    "source": "https://epaper.cs.com.cn/zgzqb/html/2017-07/25/nw.D110000zgzqb_20170725_4-B086.htm?div=-1"
+  },
+  {
+    "code": "sz.000977",
+    "date": "2020-03-19",
+    "cash": "rights",
+    "reason": "浪潮信息配股后复牌，模拟不认购",
+    "source": "https://static.cninfo.com.cn/finalpage/2020-03-17/1207377799.PDF"
+  },
+  {
+    "code": "sz.001979",
+    "date": "2019-07-11",
+    "cash": "0.7898239",
+    "reason": "招商蛇口扣除回购股后每10股派7.898239元",
+    "source": "https://disc.static.szse.cn/download/disc/disk02/finalpage/2019-07-05/7ebc45bf-6f66-405e-aae5-d9e533dccc38.PDF"
+  },
+  {
+    "code": "sz.001979",
+    "date": "2020-07-23",
+    "cash": "0.83",
+    "reason": "招商蛇口按有权获派股东每10股派8.30元计",
+    "source": "https://epaper.cs.com.cn/zgzqb/html/2020-07/23/nw.D110000zgzqb_20200723_2-B021.htm"
+  },
+  {
+    "code": "sz.002050",
+    "date": "2019-05-10",
+    "cash": "0.25",
+    "reason": "三花智控扣除回购股后每10股转3股并派2.5元",
+    "source": "https://static.cninfo.com.cn/finalpage/2019-10-25/1207013149.PDF"
+  },
+  {
+    "code": "sz.002050",
+    "date": "2020-06-03",
+    "cash": "0.15",
+    "reason": "三花智控扣除回购股后每10股转3股并派1.5元",
+    "source": "https://static.cninfo.com.cn/finalpage/2021-03-27/1209462148.PDF"
+  },
+  {
+    "code": "sz.002074",
+    "date": "2017-11-27",
+    "cash": "rights",
+    "reason": "国轩高科配股后复牌除权，模拟不认购",
+    "source": "https://static.cninfo.com.cn/finalpage/2017-11-25/1204165417.PDF"
+  },
+  {
+    "code": "sz.002202",
+    "date": "2019-03-29",
+    "cash": "rights",
+    "reason": "金风科技A股配股除权，模拟不认购",
+    "source": "https://disc.static.szse.cn/download/disc/disk01/finalpage/2019-03-18/752e06b8-367b-4d04-b576-22681d4aa186.PDF",
+    "crosscheck": "https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0823/ltn20190823745_c.pdf"
+  },
+  {
+    "code": "sz.002466",
+    "date": "2017-12-26",
+    "cash": "rights",
+    "reason": "天齐锂业配股后复牌，模拟不认购",
+    "source": "https://static.cninfo.com.cn/finalpage/2017-12-19/1204236102.PDF"
+  },
+  {
+    "code": "sz.002466",
+    "date": "2019-12-26",
+    "cash": "rights",
+    "reason": "天齐锂业配股后复牌，模拟不认购",
+    "source": "https://static.cninfo.com.cn/finalpage/2019-12-26/1207194799.PDF"
+  },
+  {
+    "code": "sz.002601",
+    "date": "2018-10-25",
+    "cash": "0.6540279",
+    "reason": "龙蟒佰利实施金额按年报确认的每10股6.540279元，扣除公司回购股",
+    "source": "https://static.cninfo.com.cn/finalpage/2019-04-23/1206072287.PDF"
+  },
+  {
+    "code": "sz.002602",
+    "date": "2019-06-06",
+    "cash": "0.10",
+    "reason": "世纪华通扣除回购股后每10股转6股并派1元",
+    "source": "https://static.cninfo.com.cn/finalpage/2020-04-13/1207481882.PDF"
+  },
+  {
+    "code": "sz.002602",
+    "date": "2020-07-13",
+    "cash": "0",
+    "reason": "世纪华通扣除回购股后每10股转增2股，不派现金",
+    "source": "https://static.cninfo.com.cn/finalpage/2021-04-30/1209869455.PDF"
+  },
+  {
+    "code": "sz.002673",
+    "date": "2017-04-11",
+    "cash": "rights",
+    "reason": "西部证券配股除权，模拟不认购",
+    "source": "https://static.cninfo.com.cn/finalpage/2017-04-26/1203385225.PDF"
+  },
+  {
+    "code": "sz.300347",
+    "date": "2019-07-01",
+    "cash": "0.35",
+    "reason": "泰格医药扣除回购股后每10股派3.50元并转增5股",
+    "source": "https://static.cninfo.com.cn/finalpage/2020-04-17/1207515637.PDF"
+  }
+]

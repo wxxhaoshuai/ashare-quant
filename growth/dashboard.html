@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>两年翻倍检验 · 沪深 300 量化研究</title>
+<style>
+:root{--ink:#102f3d;--fg:#294653;--muted:#556e79;--teal:#006c61;--accent:#00a38c;--sea:#d9f2e9;--navy:#102f3d;--paper:#f3f6f5;--line:#dce5e5;--red:#a13c32;--pink:#f9eae6;--gold:#a26014;--pad:clamp(14px,3vw,36px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+h1,h2,h3,p,dl,dd,dt{margin:0}
+h1{font-size:clamp(28px,3.3vw,40px);line-height:1.35;font-weight:690;letter-spacing:.5px}
+h2{font-size:19px;line-height:1.45;font-weight:650}
+h3{font-size:16px;font-weight:630}
+small,.note{font-size:13px;color:var(--muted)}
+button,select,input{font:inherit;color:inherit}
+button,select,a,input{cursor:pointer;touch-action:manipulation}
+input[type="checkbox"],input[type="range"]{accent-color:var(--teal)}
+button,select{background:#fff;border:1px solid #c9d9d9;border-radius:7px;padding:7px 13px}
+select{height:41px;width:100%;min-width:0}
+button:hover,.button:hover{border-color:var(--teal);box-shadow:0 0 0 1px #046e6122}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #36b6a2;outline-offset:3px}
+.button{background:white;color:var(--teal);text-decoration:none;border:1px solid #c9d9d9;border-radius:7px;padding:8px 12px;font-size:13px;font-weight:560;display:inline-flex;align-items:center;justify-content:center}
+.bound,main{max-width:1240px;margin:auto;padding:0 var(--pad)}
+header{background:var(--navy);color:white}
+.top,.title,.toolbar,.sectionhead,.legend,.tools,.picker,.pairtitle,.cursor,.statusline{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.top{border-bottom:1px solid #36505c;min-height:52px;color:#c5d9de;font-size:13px;padding:11px 0}
+.top a{color:#d4ede9;text-decoration:none}
+.top a:hover{text-decoration:underline}
+.top span{letter-spacing:1px}
+.title{padding:24px 0 29px;gap:26px}
+.subtitle{color:#c7dbdf;margin-top:5px;font-size:15px}
+.goal{display:flex;gap:30px}
+.goal>div{border-left:1px solid #50666e;padding-left:23px}
+.goal small{color:#c4dada;display:block}
+.goal b{font-size:clamp(20px,2.15vw,26px);line-height:1.55;font-weight:620;color:#f8fffd}
+.goal b.accent{color:#8ee7d3}
+.toolbar{margin:20px 0 14px}
+#scenarios{display:flex;gap:4px;align-items:stretch;border:1px solid #d5e1df;background:#e5eeec;border-radius:10px;padding:3px}
+#scenarios button{background:none;border:1px solid transparent;padding:6px 16px;font-size:14px;font-weight:580;color:#385662;line-height:1.5}
+#scenarios button[aria-pressed="true"]{color:white;background:var(--teal);box-shadow:0 1px 3px #1c575229}
+#modeNote{font-size:13px;color:var(--muted);max-width:680px}
+.statusline{background:#e6f0ee;border:1px solid #cadeda;border-left:4px solid var(--teal);border-radius:9px;padding:14px 20px;margin-bottom:16px;gap:8px 15px}
+.statusline b{display:block;font-size:17px;margin-bottom:1px}
+.statusline p{font-size:13px;color:#405e64}
+.statusline[data-fail="true"]{background:#fff5e6;border-color:#eadcbe;border-left-color:#bd7926}
+.statusline[data-fail="true"] b{color:#734915}
+.statusline>a{font-weight:600;font-size:13px;white-space:nowrap}
+.card{border:1px solid var(--line);background:white;border-radius:13px;margin:0 0 17px;padding:22px 23px}
+.sectionhead{margin-bottom:14px;align-items:center}
+.sectionhead p,.card>p{margin-top:4px}
+.filter{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--fg)}
+.filter input{width:16px;height:16px;margin:0}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:right;white-space:nowrap;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid #e4ebea}
+th{font-size:12px;font-weight:570;color:var(--muted);background:#f3f7f6}
+th:first-child,td:first-child{text-align:left}
+td:first-child button{background:none;border:0;padding:2px 0;font-weight:600;text-align:left;color:#145e57}
+td:first-child button:hover{text-decoration:underline;box-shadow:none}
+td b{font-weight:650}
+tbody tr:hover{background:#f2f8f7}
+tbody tr.current{background:#e6f4f0;box-shadow:inset 3px 0 var(--teal)}
+tbody tr.current td:first-child button{color:#064b42}
+tfoot td{font-size:13px;background:#f5f7f8;font-weight:580}
+.pass{color:var(--teal)}
+.fail{color:var(--red)}
+.muted{color:var(--muted)}
+.chip{display:inline-block;font-size:12px;padding:1px 8px;background:var(--sea);color:#005e4b;border-radius:5px;white-space:nowrap;font-weight:580}
+.chip.out{background:var(--pink);color:var(--red)}
+.chip.neutral{background:#edf1f3;color:#375663}
+.scale{display:inline-block;width:clamp(95px,12vw,170px);position:relative;vertical-align:middle;height:20px}
+.scale:before,.scale:after{content:"";position:absolute;top:2px;height:16px;width:1px}
+.scale:before{background:#b3c2c4;left:var(--zero)}
+.scale:after{border-left:1px dashed #a26112;left:var(--target)}
+.scale i,.scale b{position:absolute;top:8px;left:var(--lo);width:calc(var(--hi) - var(--lo));height:4px;background:#9fbab6;border-radius:3px}
+.scale b{background:#007565;top:5px;width:10px;height:10px;border-radius:50%;left:var(--mid);transform:translateX(-50%);box-shadow:0 0 0 1px white}
+.tablefoot{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;margin-top:12px}
+.dot,.dash{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin:0 6px 1px 1px}
+.dash{border-right:1px dashed #a26112;border-radius:0;background:none;height:12px;width:3px;vertical-align:middle}
+#detail{scroll-margin-top:14px}
+.picker label{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:13px;white-space:nowrap}
+.picker select{font-size:14px;color:var(--ink);min-width:164px}
+.method{border-top:1px solid var(--line);padding-top:11px;line-height:1.8}
+#fixed{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:17px 0 20px}
+#fixed button{padding:12px 14px;text-align:left;min-width:0;position:relative;border-color:var(--line);border-radius:9px}
+#fixed button[aria-pressed="true"],.shortcut[aria-pressed="true"]{background:#edf8f5;border-color:var(--teal)}
+#fixed span{display:flex;justify-content:space-between;gap:3px;align-items:center;color:var(--muted);font-size:13px}
+#fixed b{font-size:23px;line-height:1.6;font-weight:620;display:block}
+.calendar{margin-top:12px;display:grid;grid-template-columns:54px repeat(12,minmax(0,1fr));gap:4px;align-items:center}
+.month{font-size:12px;color:var(--muted);text-align:center}
+.year{color:var(--fg);font-weight:600;font-size:13px}
+.calendar button{border:1px solid transparent;position:relative;min-width:0;padding:8px 0;line-height:1.4;font-size:13px;border-radius:5px;color:#0c594d;background:#dff2eb}
+.calendar button.rich{background:#a7decd;color:#004b41}
+.calendar button.loss{background:#f5e5de;color:#8a4032}
+.calendar button.hit{background:#066d5f;color:white;font-weight:bold}
+.calendar button.risky:after{content:"";position:absolute;top:1px;right:1px;border-style:solid;border-width:0 7px 7px 0;border-color:transparent #b44b2c transparent transparent}
+.calendar button[aria-pressed="true"]{outline:2px solid var(--ink);outline-offset:0;z-index:1}
+.calendar button:hover{border-color:var(--teal)}
+.legend{justify-content:flex-start;gap:11px 19px;color:var(--muted);font-size:12px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:11px;height:11px;background:#dff2eb;display:inline-block;border-radius:2px}
+.sw.loss{background:#f5e5de}.sw.rich{background:#a7decd}.sw.hit{background:#066d5f}
+.sw.risky{background:linear-gradient(45deg,transparent 48%,#b44b2c 49%)}
+#windowText{margin-top:13px;font-size:13px}
+#account{scroll-margin-top:12px}
+.shortcuts{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:17px}
+.shortcut{font-size:13px;padding:5px 11px;color:#295756}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);padding:16px 0;margin:12px 0 16px;background:#f5f8f7;border-radius:9px}
+.kpis div{border-left:1px solid var(--line);padding:0 18px}
+.kpis div:first-child{border:0}
+.kpis dt{font-size:13px;color:var(--muted)}
+.kpis dd{font-size:clamp(20px,2.2vw,27px);line-height:1.5;font-weight:620}
+.kpis small{font-size:12px;line-height:1.4;display:block}
+.line{width:18px;border-top:3px solid var(--teal)}
+.line.bench{border-color:#637c98}
+.line.reference{border-top:2px dashed var(--gold)}
+.line.risk{border-color:#b44d3c}
+#plot{width:100%;margin:7px 0 0}
+#plot svg{display:block;width:100%;overflow:visible;touch-action:pan-y;font-family:inherit;cursor:crosshair}
+#plot text{font-size:12px;fill:#536c77}
+.cursor{font-size:13px;border:1px solid #e1e9e7;border-radius:8px;background:#fafcfb;padding:10px 13px}
+#readout{display:flex;gap:4px 17px;flex-wrap:wrap;align-items:center;color:var(--muted)}
+#readout b{color:var(--ink)}
+.cursor input{flex:1;min-width:150px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0 14px;font-size:14px}
+.stats dt{font-size:12px;color:var(--muted)}
+.stats dd{font-weight:580;line-height:1.9}
+#interpret{background:#edf5f3;padding:11px 14px;border-radius:7px;color:#244f4d}
+#interpret.warn{background:#fff4e3;color:#754d1a}
+.tools{justify-content:flex-start;gap:8px;margin-top:15px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+.pairs article{border:1px solid var(--line);padding:14px 16px;border-radius:9px}
+.pairs p{font-size:13px;color:var(--muted);margin-top:5px}
+.pairs strong{font-weight:650;font-size:23px;color:var(--teal)}
+#budgetGrid{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0 8px}
+#budgetGrid article{padding:15px;border:1px solid var(--line);border-radius:10px}
+#budgetGrid dl{margin-top:9px}
+#budgetGrid dl>div{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid #edf1ef}
+#budgetGrid dt{font-size:13px;color:var(--muted)}
+#budgetGrid dd{font-size:14px;font-weight:620;text-align:right}
+#budgetGrid dd span{color:var(--muted);font-weight:400;font-size:13px}
+#budgetGrid p{margin-top:8px;overflow-wrap:anywhere}
+#sellStress{margin-top:13px;padding:10px 14px;border-left:3px solid #adc9c8;background:#f5f8f9}
+#riskCheck,#exitBound{margin:8px 0 14px;color:#365863;font-size:13px}
+#riskCheck.warn,#exitBound.warn{color:#913827}
+.jump{display:flex;gap:9px 18px;flex-wrap:wrap}
+#exitStudy{border-top:3px solid #477d7b;scroll-margin-top:10px}
+#exitStudy .picker{justify-content:flex-start}
+#exitStudy .picker label{min-width:0}
+#exitStudy .picker select{min-width:138px}
+#exitStudy h3{margin:16px 0 9px}
+#exitContext{background:#eef4f3;padding:11px 15px;border-radius:8px;margin-bottom:12px}
+#exitContext.breach{background:#fcf1e1;color:#754d1a}
+#exitPeriods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:10px 0 15px}
+#exitPeriods>div{padding:10px 12px;border-radius:8px;background:#f3f6f6}
+#exitPeriods .success{background:var(--sea);color:var(--teal)}
+#exitPeriods b{display:block;font-size:17px}
+#exitPeriods dt,#exitPeriods small{font-size:12px;white-space:nowrap}
+#exitPlot svg{display:block;cursor:crosshair;touch-action:pan-y;max-width:100%}
+#exitPlot text{font:12px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;fill:#536c77}
+#exitReadout{display:flex;flex-wrap:wrap;gap:2px 14px}
+.line.off{border-color:#7387a1}.line.attempt{border-color:#006c61}
+#exitSignal{margin:10px 0}
+#exitPeriodGrid{margin:14px 0 20px;color:var(--teal)}
+#exitPeriodGrid summary{color:var(--teal);font-size:14px}
+#exitSamples{scroll-margin-top:12px}
+#exitJump{margin:8px 0;gap:7px}
+#exitCase[hidden],#exitOldLegend[hidden],#exitJump button[hidden]{display:none}
+#exitBound a{white-space:nowrap;margin-left:5px}
+#exitStats .uncertain{color:#8b5719}
+#exitLabel{margin:3px 0 9px}
+#shared{border:1px solid #d9e7e4;background:#fbfdfd;margin:14px 0 19px;border-radius:9px;padding:12px 14px}
+#shared summary{font-size:14px;color:var(--teal)}
+#shared .note{margin:8px 0;font-size:13px}
+#shared .legend{margin-top:11px}
+#sharedPlot svg{display:block;font:11px -apple-system,"PingFang SC",sans-serif;fill:#506a79;width:100%}
+#sharedAxis{display:flex;gap:5px;flex-wrap:wrap;justify-content:space-between;font-size:12px;color:#405f68}
+#sharedRange{width:100%;margin:9px 0 0}
+@media(min-width:661px) and (max-width:920px){
+ .calendar .month{display:none}
+ .calendar .year{grid-column:1/-1;margin-top:3px}
+ .card .calendar{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ .card .calendar button{padding:4px 1px;min-height:42px;font-size:13px}
+ .card .calendar button:before{content:attr(data-month);display:block;font-size:10px;opacity:.87}
+}
+@media(max-width:735px){#exitPeriods{grid-template-columns:1fr 1fr}#exitStudy .picker{width:100%}#exitPeriods>div{padding:9px 8px}#exitPeriods small{font-size:11px}}
+@media(max-width:990px){#budgetGrid{grid-template-columns:1fr}#budgetGrid article{padding:12px}#budgetGrid dl{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}}
+@media(max-width:670px){#budgetGrid dl{grid-template-columns:1fr}#budgetGrid dd span,#budgetGrid dt{font-size:12px}#budgetGrid dd{font-size:13px}}
+details summary{font-size:15px;font-weight:600;cursor:pointer}
+details p{font-size:14px;margin:9px 0;color:var(--fg)}
+footer{padding:0 0 28px;color:var(--muted);font-size:12px}
+[hidden]{display:none!important}
+@media(max-width:1050px){.rangeCol{display:none}.title{gap:18px}.goal{gap:19px}.goal>div{padding-left:16px}.tablewrap table{font-size:13px}th,td{padding:8px 6px}}
+@media(max-width:840px){.card{padding:18px}.goal{width:100%;gap:30px}.goal>div:first-child{padding-left:0;border:0}.tablewrap .narrow{display:none}.toolbar{gap:8px}.statusline{padding:13px 15px}.kpis div{padding:0 11px}.calendar{grid-template-columns:42px repeat(12,minmax(0,1fr));gap:3px}.calendar button{font-size:11px}.picker{gap:7px}#fixed .chip{display:none}#fixed b{font-size:19px}#fixed button{padding:10px}#fixed small{font-size:12px}}
+@media(max-width:660px){.top{font-size:12px;gap:5px}.top span{letter-spacing:0}.title{padding:17px 0 20px;gap:15px}.subtitle{font-size:13px}.goal{gap:15px;justify-content:space-between}.goal>div{padding-left:14px}.goal small{font-size:12px}.goal b{font-size:19px}.toolbar{margin-top:14px}#scenarios{width:100%}#scenarios button{flex:1;font-size:13px;padding:7px 1px;white-space:nowrap}
+.card{padding:16px 13px;border-radius:10px;margin-bottom:13px}.sectionhead,.picker{gap:9px}.sectionhead h2,h2{font-size:17px}.statusline b{font-size:16px}.statusline p,#modeNote{font-size:12px}.picker,.picker label{width:100%}.picker label{flex-direction:column;align-items:start;gap:4px}.picker select{min-width:0}.tablewrap .extra{display:none}.tablewrap table{font-size:12px}th,td{padding:9px 4px}th{font-size:11px}.chip{font-size:11px;padding:1px 5px}.filter{font-size:12px}.tablefoot span{font-size:12px}
+#fixed{grid-template-columns:repeat(2,1fr);gap:8px}#fixed .chip{display:inline-block}.month{display:none}.calendar{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.year{grid-column:1/-1;padding-top:3px}.calendar button{padding:5px 1px;min-height:49px;font-size:12px}.calendar button:before{content:attr(data-month);display:block;font-size:10px;opacity:.86}.kpis,.stats{grid-template-columns:1fr 1fr;gap:14px 4px}.kpis div:nth-child(3){border:0}.stats{gap:8px}.kpis dd{font-size:20px}.kpis dt{font-size:12px}.pairs{grid-template-columns:1fr}.legend{gap:6px 12px}.cursor{gap:5px}.cursor input{width:100%;min-width:100%;margin:4px 0}.button{font-size:12px}#plot text{font-size:11px}.tools{gap:6px}.kpis small{font-size:11px}#account .sectionhead{gap:6px}}
+@media(max-width:480px){.tablewrap .compact{display:none}.calendar{grid-template-columns:repeat(4,minmax(0,1fr))}.goal{gap:10px}.goal>div{padding-left:9px}#fixed span{font-size:12px}.top span{font-size:11px}.goal b{font-size:18px}}
+@media(max-width:360px){.goal{gap:5px}.goal b{font-size:16px}.goal small{font-size:11px}.tablewrap table{font-size:11px}th,td{padding:8px 2px}.goal>div{padding-left:6px}.card{padding:13px 10px}#fixed span .chip{display:none}.top span{max-width:160px}.kpis dd{font-size:18px}#scenarios button{font-size:12px}}
+@media print{header{background:white;color:var(--ink)}.subtitle,.goal b,.goal small,.goal b.accent,.top{color:var(--ink)}.card{break-inside:avoid}.tools,.shortcuts,.top a,input[type=range]{display:none}.bound,main{padding:0}.tablewrap{overflow:visible}th,td{font-size:11px}}
+</style>
+</head>
+<body>
+<header><div class="bound">
+<nav class="top"><a href="index.html" id="returnLink">← 返回一期看板</a><span>沪深 300 周度研究 · 二期</span><span>历史模拟　/　未接券商</span><!--REGIME_LINK--></nav>
+<div class="title">
+<div><h1>两年翻倍检验</h1><p class="subtitle">2017–2024 开发期　·　9 种策略　·　73 个入场月份</p></div>
+<div class="goal" aria-label="研究目标">
+<div><small>24 个月期末权益</small><b class="accent">100 → 200 万</b></div><div><small>所需复合年化</small><b>41.42%</b></div><div><small>最大回撤上限</small><b>25%</b></div>
+</div>
+</div>
+</div></header>
+<main>
+<div class="toolbar"><div id="scenarios" role="group" aria-label="交易成本与资金情形">
+<button data-mode="standard">标准成本</button><button data-mode="double">双倍成本</button><button data-mode="prefunded">只用已有现金</button>
+</div><p id="modeNote"></p></div>
+<section id="status" class="statusline" role="status"><div><b id="verdict"></b><p id="verdictNote"></p></div><div class="jump"><a href="#exitStudy" id="jumpExit">翻倍后退出 ↓</a><a href="#method">检验口径 ↓</a></div></section>
+<section class="card" id="all">
+<div class="sectionhead">
+<div><h2>不同起点，表现能否重复</h2><p class="note">每次从 100 万元现金起步。达标要求两年末权益翻倍，且期间回撤不超过 25%。</p></div>
+<label class="filter"><input type="checkbox" id="riskOnly">仅看八年开收盘回撤未超限的策略</label>
+</div>
+<div class="tablewrap"><table aria-label="全部策略和全收益基准">
+<thead><tr>
+<th>策略</th><th>达标次数</th><th class="compact">四段达标</th><th class="narrow">最差两年</th><th>两年中位</th><th class="extra">最好两年</th><th class="rangeCol">两年收益分布</th><th class="narrow">八年年化</th><th class="compact">收盘回撤</th><th>含开盘回撤</th>
+</tr></thead><tbody id="compare"></tbody><tfoot id="benchmark"></tfoot>
+</table></div>
+<div class="tablefoot note"><span>点击策略查看。次数按收盘判定。连续八年的开盘或收盘回撤超过 25% 即淘汰。</span><span class="rangeCol">横线为最差至最好　<i class="dot"></i>中位　<i class="dash"></i>翻倍目标</span></div>
+</section>
+<section class="card" id="detail">
+<div class="sectionhead"><div><h2 id="calendarTitle">每个月入场，两年后赚多少</h2><p class="note" id="distribution"></p></div>
+<div class="picker"><label>查看策略<select id="arm" aria-label="查看策略"></select></label></div></div>
+<p class="method" id="description"></p>
+<div id="fixed" role="group" aria-label="四段互不重叠的两年账户"></div>
+<p id="stress" class="note"></p>
+<div class="sectionhead"><h3>按入场月份查看两年收益</h3>
+<div class="legend" aria-label="收益图例">
+<span><i class="sw loss"></i>亏损</span><span><i class="sw"></i>0 到 50%</span><span><i class="sw rich"></i>50% 及以上</span><span><i class="sw hit"></i>达标</span><span><i class="sw risky"></i>回撤超限</span>
+</div></div>
+<div class="calendar" id="calendar" role="group" aria-label="73 个不同起点的两年收益"></div>
+<p class="note" id="windowText">每格是一个新账户的两年累计净收益。相邻起点共享约 23 个月行情，不能当作独立试验。最后一个完整起点是 2023 年 1 月。点击格子查看净值。</p>
+</section>
+<section class="card" id="account">
+<div class="sectionhead"><div><h2 id="accountTitle"></h2><p class="note" id="accountDates"></p></div><div class="picker"><label>账户起点<select id="window"></select></label></div></div>
+<div class="shortcuts"><button class="shortcut" data-pick="full">连续八年</button><button class="shortcut" data-pick="best">最好两年</button><button class="shortcut" data-pick="worst">最差两年</button><button class="shortcut" data-pick="median">中位两年</button><button class="shortcut" data-pick="last">最后一段</button></div>
+<p id="interpret" aria-live="polite"></p>
+<p id="riskCheck"></p>
+<dl class="kpis" id="kpis"></dl>
+<div class="legend"><span><i class="line"></i>策略权益</span><span><i class="line bench"></i>沪深 300 全收益</span><span id="targetLegend"><i class="line reference"></i>200 万目标</span><span><i class="line risk"></i>账户回撤</span></div>
+<div id="plot"></div>
+<div class="cursor"><div id="readout"></div><input type="range" id="day" aria-label="逐日查看策略权益和回撤" min="0" step="1"></div>
+<dl class="stats" id="stats"></dl>
+<p id="sellStress" class="note" hidden></p>
+<div class="tools"><button class="button" id="download">导出当前账户净值 CSV</button><a class="button" href="growth_windows.csv" download>全部两年账户 CSV</a><a class="button" href="growth_continuous.csv" download>连续账户 CSV</a><a class="button" href="growth.md" download>研究报告 Markdown</a></div>
+</section>
+<section class="card">
+<h2>新增数据和控仓分别带来了什么</h2><p class="note">每一组都用相同起点、资金和成交规则。下方是 73 个起点中，收益更高且回撤更低的次数。</p>
+<div class="pairs" id="pairs"></div>
+</section>
+<section class="card" id="budget" hidden>
+<div class="sectionhead"><div><h2>接近回撤上限时逐步减仓</h2><p class="note" id="budgetNote"></p></div><span class="chip neutral">事后追加 · 单独记账</span></div>
+<p>对原来目标仓位为 98% 的三组重新模拟。回撤 10% 时下次目标降到约 67%，回撤 20% 时降到 25%，回撤达到 25% 时目标为零。委托未必成交，仓位过低也可能错过反弹。</p>
+<div id="budgetGrid"></div>
+<p class="note" id="budgetAudit"></p>
+<div class="tools"><a class="button" href="growth_cushion.csv" download>减仓前后逐账户比较 CSV</a><a class="button" href="growth_open_risk.csv" download>开收盘回撤核验 CSV</a><a class="button" href="../growth/cushion.json">收盘减仓规则</a><a class="button" href="../growth/peaks.json">开收盘减仓规则</a></div>
+</section>
+<section id="exitStudy" class="card" hidden>
+<div class="sectionhead"><div><h2>翻倍后尝试卖出，收益留住了吗</h2><p class="note">只在正常周度信号日收盘检查。达到 200 万元后，下个交易日开盘尝试退出，余下时间不再买入。</p></div><span class="chip neutral">事后追加 · 两年账户</span></div>
+<div class="picker"><label>对照策略<select id="exitArm"></select></label><label>执行情形<select id="exitMode"></select></label></div>
+<dl class="kpis" id="exitStats"></dl>
+<p id="exitContext" aria-live="polite"></p>
+<p class="note" id="exitSample"></p>
+<p id="exitBound"></p>
+<p class="note" id="exitCaveat"></p>
+<details id="shared" hidden>
+<summary id="sharedTitle">这些达标账户共享了多少行情</summary>
+<p id="sharedReason" class="note"></p>
+<div class="legend"><span><i class="sw rich"></i>同日最低至最高</span><span><i class="line"></i>达标账户中位数</span><span><i class="line bench"></i>沪深 300 全收益</span></div>
+<div id="sharedPlot"></div>
+<div id="sharedAxis"></div>
+<input id="sharedRange" aria-label="按日期查看共同区间的收益" type="range" step="1" min="0">
+<p id="sharedEvidence" class="note"></p>
+<p class="note">这里只比较已达标的两年账户。起点重叠，持仓也可能相似。每天的中位数可能来自不同账户，不能直接交易。<a href="growth_overlap.json">核对明细</a></p>
+</details>
+<h3>四段不重叠账户</h3>
+<dl id="exitPeriods"></dl>
+<details id="exitPeriodGrid">
+<summary>展开全部 73 个起点的两年净收益</summary>
+<p class="note">每格按入场月显示尝试退出后的期末收益。深绿色表示两年末翻倍且开收盘回撤未超限，右上角标记表示回撤越线。相邻起点共享约 23 个月行情。</p>
+<div class="calendar" id="exitCalendar"></div>
+</details>
+<div id="exitCase">
+<div class="sectionhead" id="exitSamples"><h3 id="exitTitle">同一笔本金的两条路径</h3><div class="picker"><label>入场月<select id="exitKey"></select></label></div></div>
+<div class="shortcuts" id="exitJump"><button class="shortcut" data-exit-pick="first">首次触发</button><button class="shortcut" data-exit-pick="worst">最差两年</button><button class="shortcut" data-exit-pick="median">中位两年</button><button class="shortcut" data-exit-pick="last">最后一段</button></div>
+<p id="exitLabel" class="note"></p>
+<div class="legend"><span id="exitOldLegend"><i class="line off"></i>继续原策略</span><span><i class="line attempt"></i><span id="exitLegend">尝试退出</span></span><span><i class="line reference"></i>200 万目标</span></div>
+<div id="exitPlot"></div>
+<div class="cursor"><div id="exitReadout"></div><input type="range" id="exitDay" min="0" step="1" aria-label="比较两条路径的每日权益"></div>
+<dl class="stats" id="exitCosts"></dl>
+<p id="exitSignal" class="note"></p>
+</div>
+<div class="tools"><button class="button" id="exitExport">导出两条路径 CSV</button><a class="button" href="growth_goal_exit.csv" download>全部退出对照 CSV</a><a class="button" href="../growth/goal_exit.json">退出规则</a></div>
+</section>
+<details class="card" id="method">
+<summary>回测口径、数据局限与核验记录</summary>
+<p id="counts"></p>
+<p>每月最后一个交易日收盘后，从 100 万元空仓开始。等待正常的周度信号，下一交易日开盘尝试成交。收益计入佣金、印花税、过户费、滑点和股息税预留。期末按收盘持仓、现金及应收股息计价，未扣除假设全部清仓的费用。</p>
+<p>触及翻倍统计的是途中某天收盘达到 200 万元。两年达标要求期末也达到 200 万元，期间从最高收盘权益跌至此后低点的最大跌幅不超过 25%，含初始本金。未观测日内低点。连续账户从 2016 年末开始，八年内不重置高点。四段固定起点全部达标是附加的跨期复现检验。</p>
+<p id="riskRule"></p>
+<p>九组主试验按收盘判定。追加风险检查把每日开盘成交前、开盘扣费后和收盘连成一条路径。任何一次超过 25% 都不符合目标。把每日各股的最高价合计、最低价合计分别用于高点与低点，可在模拟成交假设下估计回撤的保守上界。个股极值未必同时发生，上界超过 25% 只表示无法排除越线。额外的开收盘减仓规则仅利用历史开盘高点影响后续周信号。</p>
+<p>以当时已公布的沪深 300 成分及前一季行业构建股票池。2017 年 2 月 17 日所在周存在调样核对缺口，不发新信号。模型每四个调仓周重新拟合，每周打分，只训练结果已知的样本。估值数据延迟 20 个交易日使用。免费历史快照没有完整修订记录，无法彻底排除事后修订。</p>
+<p>一期的保留期已使用，本次只读截至 2024 年底的开发历史。所有策略结果只供研究，无法推断未来翻倍概率。没有连接券商，也不会生成实盘交易。</p>
+<p><a href="../growth/plan.json">登记配置</a> · <a href="../growth/corrections.json">分红与配股复核来源</a> · <a href="growth_prices.json">年报估值核对</a> · <a href="../growth/README.md">本地复现说明</a></p>
+</details>
+<footer id="stamp"></footer>
+</main>
+<script>
+"use strict";
+const D=/*GROWTH*/null;
+
+
+const el=id=>document.getElementById(id);
+const plan=D.plan,specs=plan.strategies,windows=D.schedule;
+const policies={standard:"标准成本",double:"双倍成本",prefunded:"只用已有现金"};
+const notes={standard:"按开盘先卖后买模拟。佣金、印花税、过户费、滑点均计入账本。",double:"交易费用和模拟滑点全部加倍。因现金不同，成交和持仓也可能改变。",prefunded:"买单只使用调仓前现金并提前预留价款和费用。同一开盘的卖出收入不能补充买单。"};
+const keys=specs.map(s=>s.id),windowKeys=windows.map(w=>w.key);
+const asked=location.hash.slice(1).split('/');
+const exitAsked=asked[0]==="exit"&&D.exit_diagnostic;
+let arm=keys.includes(asked[0])?asked[0]:"base";
+let requestedMode=exitAsked?asked[2]:asked[1];
+let mode=plan.scenarios.includes(requestedMode)?requestedMode:"standard";
+let wi=Math.max(0,windowKeys.indexOf(asked[2]));
+let current=null, marker=null;
+const qFor=k=>D.results[k][mode];
+const specFor=k=>specs.find(s=>s.id===k);
+const pct=(v,dp=2,sign=true)=>(sign&&v>0?"+":v<0?"−":"")+(Math.abs(v)*100).toFixed(dp)+"%";
+const pp=v=>(v>0?"+":v<0?"−":"")+(Math.abs(v)*100).toFixed(2)+" 个百分点";
+const integer=n=>n.toLocaleString("zh-CN");
+const money=(n,dp=2)=>(n/100).toLocaleString("zh-CN",{minimumFractionDigits:dp,maximumFractionDigits:dp})+" 元";
+const wan=n=>(n/1e6).toFixed(2)+" 万";
+const category=(text,style="")=>'<span class="chip '+style+'">'+text+'</span>';
+const signed=v=>v<0?'fail':'';
+const choices=(e,value,items)=>{e.replaceChildren(...items.map(([v,t])=>new Option(t,v)));e.value=value};
+const head=(tag,body)=>"<"+tag+">"+body+"</"+tag+">";
+function toSection(id){el(id).scrollIntoView({block:"start",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth"})}
+function remember(){history.replaceState(null,"","#"+[arm,mode,windows[wi].key].join("/"))}
+function positions(q){
+ const data=q.rows?q.rows.slice(1):q.trials;
+ const low=data[windowKeys.indexOf(q.summary.worst)-1].total;
+ const high=data[windowKeys.indexOf(q.summary.best)-1].total;
+ return [low,q.summary.median,high]
+}
+const fullRisk=q=>q.rows[0].openRisk||q.rows[0];
+function visibleKeys(){return keys.filter(k=>!el("riskOnly").checked||fullRisk(qFor(k)).within)}
+function drawTable(){
+ const risk=el("riskOnly").checked;
+ const relevant=visibleKeys();
+ const all=keys.map(qFor),eligible=all.filter(a=>fullRisk(a).within);
+ const repeated=eligible.filter(a=>a.summary.replicated&&windows.every((t,i)=>!t.fixed||(a.rows[i].openRisk||a.rows[i]).within)).length;
+ const local=all.filter(a=>a.summary.hits>0).length;
+ const both=eligible.filter(q=>q.rows.slice(1).some(r=>r.doubled&&(r.openRisk||r).within)).length;
+ el("verdict").textContent=repeated?repeated+" 种策略通过四段复现和连续回撤检验":!both?"九种原方案均未兼顾两年翻倍和八年回撤上限":"暂无策略在四段都达标并守住八年回撤上限";
+ el("status").dataset.fail=String(!repeated);
+ el("verdictNote").textContent=policies[mode]+"下，"+local+" 种有过收盘达标记录，"+eligible.length+" 种连续回撤未超限。四段全过是附加检验。结果仅来自开发期历史。";
+ el("modeNote").textContent=notes[mode];
+ document.querySelectorAll("[data-mode]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===mode));
+ const returns=[...all,D.benchmark].flatMap(positions);
+ const a=Math.min(...returns,0)-.05,b=Math.max(...returns,1)+.05;
+ const scale=r=>(100*(r-a)/(b-a)).toFixed(3)+"%";
+ const row=k=>{
+   const isIndex=k==="index",q=isIndex?D.benchmark:qFor(k),s=q.summary;
+   const f=isIndex?q.full:q.rows[0], cls=s.full_within?"pass":"fail";
+   const [u,v,w]=positions(q),name=isIndex?"沪深 300 全收益":specFor(k).name;
+   const label=isIndex?name:'<button type="button" data-arm="'+k+'" aria-pressed="'+(k===arm)+'">'+name+'</button>';
+   const style="--zero:"+scale(0)+";--target:"+scale(1)+";--lo:"+scale(u)+";--mid:"+scale(v)+";--hi:"+scale(w);
+   return '<tr class="'+(k===arm?"current":"")+'"><td>'+label+'</td><td><b>'+s.hits+'</b><span class="muted"> / 73</span></td>'+
+   '<td class="compact">'+s.fixed_hits+' / 4</td><td class="narrow '+signed(u)+'">'+pct(u,1)+'</td>'+
+   '<td class="'+signed(v)+'">'+pct(v,1)+'</td><td class="extra">'+pct(w,1)+'</td>'+
+   '<td class="rangeCol"><span class="scale" aria-hidden="true" style="'+style+'"><i></i><b></b></span></td>'+
+   '<td class="narrow">'+pct(f.cagr,1)+'</td><td class="compact '+cls+'">'+pct(f.drawdown,2,false)+'</td>'+
+   '<td>'+(isIndex?"—":category(pct(fullRisk(q).drawdown,2,false),fullRisk(q).within?"":"out"))+'</td></tr>';
+ };
+ el("compare").innerHTML=relevant.length?relevant.map(row).join(""):'<tr><td colspan="10">当前情形下没有策略守住八年回撤上限。</td></tr>';
+ el("benchmark").innerHTML=row("index");
+ el("riskOnly").title=risk?"取消勾选可恢复全部 9 种方法":"仅影响表格，不更改后面的单个账户";
+}
+function drawCalendar(){
+ const q=qFor(arm),s=q.summary, spec=specFor(arm);
+ el("arm").value=arm;
+ el("calendarTitle").textContent=spec.name+" · 每个月入场的两年结果";
+ el("distribution").textContent="73 次模拟中，"+s.months_touched+" 次途中触及翻倍，"+s.finished+" 次期末翻倍，"+s.hits+" 次同时守住回撤上限，"+s.loss_count+" 次亏损。";
+ const policy=spec.risk==="base"?"沿用一期仓位规则":spec.risk==="full"?"目标股票仓位 98%":"使用趋势、波动率和账户回撤控制仓位";
+ el("description").textContent=plan.signals[spec.signal]+"。目标 "+spec.n+" 只，每个行业最多 "+spec.group+" 只，原持仓排在前 "+spec.keep+" 名优先保留。"+policy+"。";
+ let fixed="",grid='<span class="month">起点</span>';
+ for(let j=1;j<=12;j++)grid+='<span class="month">'+j+' 月</span>';
+ for(let i=1;i<windows.length;i++){
+  const t=windows[i],r=q.rows[i],year=t.key.slice(0,4),m=Number(t.key.slice(5));
+  if(t.fixed){
+    const text=r.hit?category("达标"):!r.within?category("超限","out"):category("未翻倍","neutral");
+    fixed+='<button data-window="'+i+'" aria-pressed="'+(wi===i)+'"><span>'+year+'–'+t.last.slice(2,4)+text+'</span>'+
+     '<b class="'+signed(r.total)+'">'+pct(r.total)+'</b><small>回撤 '+pct(r.drawdown,2,false)+'</small></button>';
+  }
+  if(m===1)grid+='<span class="year">'+year+'</span>';
+  const title=year+" 年 "+m+" 月开始，净收益 "+pct(r.total)+"，最大回撤 "+pct(r.drawdown,2,false)+(r.hit?"，达标":r.within?"，未翻倍":"，回撤超限");
+  const cl=(r.hit?"hit":r.total<0?"loss":r.total>=.5?"rich":"")+(r.within?"":" risky");
+  grid+='<button class="'+cl+'" data-window="'+i+'" data-month="'+m+'月" aria-label="'+title+'" title="'+title+'" aria-pressed="'+(wi===i)+'">'+pct(r.total,1)+'</button>';
+ }
+ el("fixed").innerHTML=fixed;
+ el("calendar").innerHTML=grid;
+ if(D.overlap){
+   const test=D.overlap[arm];
+   el("stress").textContent="按相同入场月份核对，三种执行情形按收盘都达标的有 "+test.common.length+" 个。三本连续账户的最大收盘回撤为 "+pct(test.full_max_dd,2,false)+"。"+(q.opening?"当前情形再计入开盘高低点，有 "+q.opening.hits.length+" 个两年起点达标。":"");
+   el("stress").style.margin="0 0 18px";
+ }
+}
+function shortcuts(q){
+ const ordered=q.rows.slice(1).map((r,i)=>[r.total,i+1]).sort((a,b)=>a[0]-b[0]);
+ return {full:0,best:windowKeys.indexOf(q.summary.best),worst:windowKeys.indexOf(q.summary.worst),
+    median:ordered[(ordered.length-1)/2][1],last:windows.length-1};
+}
+function unpack(row){
+ const b=atob(row.path),a=Uint8Array.from(b,v=>v.charCodeAt(0)),view=new DataView(a.buffer);
+ const n=a.length/4,eq=[],bench=[],days=[],dd=[];
+ let p=0;
+ for(let i=0;i<n;i++){
+    const v=view.getUint32(i*4,true);
+    eq.push(v);p=Math.max(p,v);dd.push(v/p-1);
+    bench.push(D.base[row.start+i]/D.base[row.start]*eq[0]);
+    days.push(D.dates[row.start+i]);
+ }
+ if(eq[n-1]!==row.end_fen||days[n-1]!==windows[wi].last||Math.abs(Math.min(...dd)+row.drawdown)>1e-10)throw new Error("账户图表与账本不一致");
+ return {eq,bench,days,dd,n}
+}
+function drawAccount(){
+ const q=qFor(arm),s=q.summary, r=q.rows[wi], t=windows[wi], b=wi?D.benchmark.trials[wi-1]:D.benchmark.full;
+ el("window").value=String(wi);
+ const picks=shortcuts(q);
+ document.querySelectorAll("[data-pick]").forEach(btn=>btn.setAttribute("aria-pressed",picks[btn.dataset.pick]===wi));
+ document.querySelectorAll("[data-window]").forEach(btn=>btn.setAttribute("aria-pressed",Number(btn.dataset.window)===wi));
+ el("accountTitle").textContent=specFor(arm).name+" · "+(wi?"两年账户":"连续八年账户");
+ el("accountDates").textContent=t.anchor+" 收盘起算，至 "+t.last+"　·　"+policies[mode];
+ let reason="";
+ if(wi){
+   reason=r.hit?"这个账户在两年末同时达标。":(r.doubled?"期末已翻倍，但回撤超限。":r.touch?"途中曾达到 200 万元，期末已回落。":"期末距 200 万元还差 "+money(200000000-r.end_fen)+"。");
+   if(!r.within)reason+="首次超过 25% 的日期为 "+r.breach+"。";
+   if(!s.full_within)reason+="这项策略的八年连续账户回撤超限，整体不合格。";
+ }else{
+   reason=(r.within?"连续账户收盘回撤未超限。":"连续账户在 "+r.breach+" 首次按收盘越线，整体不合格。")+"八年累计收益不能代替两年翻倍。四个固定起点中有 "+s.fixed_hits+" 个按收盘同时达标。";
+ }
+ const observed=r.openRisk||r;
+ if(r.within&&!observed.within)reason+="计入开盘后，这个账户回撤超限。";
+ if(wi&&s.full_within&&!fullRisk(q).within)reason+="连续账户计入开盘后越线，仍淘汰。";
+ el("interpret").textContent=wi?"按收盘计算，"+reason:reason;
+ el("interpret").classList.toggle("warn",!fullRisk(q).within||!observed.within);
+ el("riskCheck").classList.toggle("warn",!observed.within);
+ el("riskCheck").textContent=r.openRisk?"加入开盘快照，最大回撤 "+pct(observed.drawdown,2,false)+"，从 "+observed.peak.join(" ")+" 至 "+observed.trough.join(" ")+"。"+
+  (observed.first_breach?"首次越线在 "+observed.first_breach.join(" ")+"。":"")+"日线保守上界为 "+pct(observed.upper,3,false)+"，不同股票的极值可能错开。":"";
+ const test=D.exit_stress?.[arm],sale=el("sellStress");
+ sale.hidden=wi!==0||mode!=="standard"||!test;
+ if(!sale.hidden){
+   const x=test.primary, n=x.longest.weeks;
+   sale.textContent="卖单压力测试　原模拟器因成交额上限拒绝了 "+x.rejected+" 笔卖单。"+
+     (n>=2?"最长一次是 "+x.longest.code+" 连续 "+n+" 个调仓周。":"")+
+     "按前收盘信息拆小卖单重算后，年化 "+pct(test.cagr)+"，最大回撤 "+pct(test.drawdown,2,false)+"。此项单独计算，不改变原判定。";
+ }
+ el("targetLegend").hidden=!wi;
+ const kpi=(title,value,note,cl="")=>'<div><dt>'+title+'</dt><dd class="'+cl+'">'+value+'</dd><small>'+note+'</small></div>';
+ el("kpis").innerHTML=kpi("期末权益",wan(r.end_fen),"初始 100 万元")+
+    kpi(wi?"两年净收益":"八年净收益",pct(r.total),"年化 "+pct(r.cagr),signed(r.total))+
+    kpi("收盘最大回撤",pct(r.drawdown,2,false),r.within?"收盘未超 25%":"收盘超过 25%",r.within?"pass":"fail")+
+    kpi("沪深 300 全收益",pct(b.total),"相差 "+pp(r.total-b.total),signed(b.total));
+ const pair=(k,v)=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>';
+ el("stats").innerHTML=pair("交易成本和滑点",money(r.cost_fen))+pair("实际成交 / 申请",integer(r.fills)+" / "+integer(r.orders))+
+    pair("平均股票仓位",pct(r.average_weight,1,false))+pair("平均持仓数量",r.mean_positions.toFixed(1)+" 只")+
+    pair("高点至回撤低点",r.peak+" 至 "+r.trough)+pair("最大单只权重",pct(r.max_stock,1,false))+
+    pair("最大行业权重",pct(r.max_industry,1,false))+pair("股息净额（含应收）",money(r.gross_dividends-r.dividend_reserve));
+ current=unpack(r);
+ el("day").max=current.n-1;el("day").value=current.n-1;
+ drawPlot();
+ remember();
+}
+function drawPairs(){
+ el("pairs").innerHTML=D.pairs[mode].map(p=>'<article><div class="pairtitle"><h3>'+specFor(p.left).name+' → '+specFor(p.right).name+'</h3><div><strong>'+p.both+'</strong> / 73</div></div><p>收益更高 '+p.higher_return+' 次，回撤更低 '+p.lower_risk+' 次。两年净收益差的中位数为 '+pp(p.median_delta)+'，最大回撤差的中位数为 '+pp(p.median_risk_delta)+'。</p></article>').join("");
+}
+
+
+function drawBudget(){
+ el("budget").hidden=!D.budget;
+ if(!D.budget)return;
+ el("budgetNote").textContent=policies[mode]+"　·　箭头左侧是原策略，右侧是按收盘高点减仓。最后两行另列将开盘也计入高点的修正版。";
+ el("budgetGrid").innerHTML=D.budget.map(a=>{
+   const q=qFor(a.base), before=q.rows[0], after=a.modes[mode], f=after.full, s=after.summary;
+   const item=(title,first,last,cl="")=>'<div><dt>'+title+'</dt><dd class="'+cl+'"><span>'+first+' → </span>'+last+'</dd></div>';
+   const risk=x=>pct(x,2,false);
+   const check=after.risk||f;
+   return '<article><div class="pairtitle"><h3>'+specFor(a.base).name+'</h3>'+category(check.within?"开收盘未超":"开收盘超限",check.within?"":"out")+'</div><dl>'+
+     item("收盘回撤",risk(before.drawdown),risk(f.drawdown),f.within?"pass":"fail")+
+     item("含开盘回撤",risk(fullRisk(q).drawdown),risk(check.drawdown),check.within?"pass":"fail")+
+     item("连续年化",pct(before.cagr),pct(f.cagr))+
+     item("平均仓位",pct(before.average_weight,1,false),pct(f.average_weight,1,false))+
+     item("两年中位收益",pct(q.summary.median),pct(s.median),signed(s.median))+
+     item("两年达标",q.summary.hits,s.hits+" / 73")+
+     item("不重叠达标",q.summary.fixed_hits,s.fixed_hits+" / 4")+
+     (after.revised?'<div><dt>修正版含开盘回撤</dt><dd class="'+(after.revised.within?"pass":"fail")+'">'+risk(after.revised.drawdown)+'</dd></div><div><dt>修正版八年年化</dt><dd>'+pct(after.updated.cagr)+'</dd></div>':"")+
+     '</dl><p class="note">减仓后，三种执行情形下都达标的起始月份'+(a.common.length?"为 "+a.common.join("、"):"为零")+"。</p></article>";
+ }).join("");
+ const check=D.extra_checks;
+ el("budgetAudit").textContent="在查看部分结果后增加。连续回撤、年化和平均仓位取八年账户，达标次数按收盘计算。额外核对 "+integer(check.accounts+(D.updated_checks?.accounts||0))+" 本账，最大账差 "+Math.max(check.totals.max_difference_fen,D.updated_checks?.totals.max_difference_fen||0)+" 分。没有计入九组主试验。";
+}
+
+function drawPlot(){
+ if(!current)return;
+ const host=el("plot"),w=Math.max(230,Math.floor(host.getBoundingClientRect().width)),mobile=w<550;
+ const h=mobile?336:394, left=mobile?42:58,right=w-(mobile?8:14),top=21,
+ bottom=mobile?185:222, lowTop=bottom+38,lowBottom=h-33,span=right-left;
+ const {eq,bench,days,dd,n}=current;
+ const ymin=Math.min(...eq,...bench)/1e6, ymax=Math.max(...eq,...bench,wi?200e6:0)/1e6;
+ const stride=[5,10,20,25,40,50,75,100,150,200,250,500,1000].find(x=>(ymax-ymin)/x<=5)||2000;
+ const floor=Math.max(0,Math.floor((ymin-stride*.1)/stride)*stride),roof=Math.ceil((ymax+stride*.1)/stride)*stride;
+ const dlow=Math.max(.3,Math.ceil(-Math.min(...dd)*10+.2)/10);
+ const xx=i=>left+(i/(n-1))*span;
+ const yy=v=>bottom-(v/1e6-floor)/(roof-floor)*(bottom-top);
+ const dy=v=>lowTop+(-v/dlow)*(lowBottom-lowTop);
+ const line=(x,y,u,v,color,dashed="",width=1)=>'<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+width+'" stroke-dasharray="'+dashed+'"/>';
+ const txt=(x,y,text,anchor="end")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'">'+text+'</text>';
+ const curve=(series,y)=>series.map((v,i)=>(i?"L":"M")+xx(i).toFixed(2)+","+y(v).toFixed(2)).join("");
+ const stroke=(d,color,width)=>'<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" stroke-linejoin="round"/>';
+ const grid="#dfe7e6";
+ let html='<svg role="img" aria-label="上方为策略与基准的权益曲线，下方为相对账户历史高点的回撤" width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'">';
+ for(let v=floor;v<=roof;v+=stride){
+   const y=yy(v*1e6);
+   html+=line(left,y,right,y,grid)+txt(left-7,y+4,v+"万");
+ }
+ html+='<rect x="'+left+'" y="'+dy(-.25)+'" width="'+span+'" height="'+(lowBottom-dy(-.25))+'" fill="#fcedeb"/>';
+ for(let v=0;v*0.1<=dlow+.001;v++){
+   const y=dy(-v/10);html+=line(left,y,right,y,grid);
+   if(!v||v%2===1||dlow<=.4)html+=txt(left-7,y+4,(v?"−":"")+(v*10)+"%");
+ }
+ const ticks=mobile?3:6;
+ for(let j=0;j<ticks;j++){
+   const i=Math.round((n-1)*j/(ticks-1)),x=xx(i);
+   html+=txt(x,h-7,days[i].slice(0,7),j===0?"start":j===ticks-1?"end":"middle");
+ }
+ const path=curve(dd,dy);
+ if(wi)html+=line(left,yy(200e6),right,yy(200e6),"#a26014","6 4",1.5);
+ html+=stroke(curve(bench,yy),"#6b829b",1.55)+stroke(curve(eq,yy),"#006c61",2.2);
+ html+=txt(left,lowTop-11,"回撤 · 上限 25%","start")+
+ '<path d="'+path+" L"+right+","+lowTop+" L"+left+","+lowTop+' Z" fill="#cb7364" fill-opacity=".15"/>'+
+ line(left,dy(-.25),right,dy(-.25),"#bb523e","5 3",1.3)+stroke(path,"#b44d3c",1.4);
+ html+='<g id="marker" pointer-events="none">'+line(0,top,0,lowBottom,"#789692","3 3")+
+ '<circle id="markerStrategy" r="4" fill="#006c61" stroke="white"/><circle id="markerIndex" r="3.5" fill="#637c98" stroke="white"/><circle id="markerDD" r="3" fill="#b44d3c" stroke="white"/></g></svg>';
+ host.innerHTML=html;
+ marker={xx,yy,dy,left,right};
+ readDay(Number(el("day").value));
+}
+function readDay(i){
+ if(!current||!marker)return;
+ const {eq,bench,dd,days,n}=current;
+ i=Math.min(n-1,Math.max(0,i));
+ el("day").value=i;
+ el("marker").setAttribute("transform","translate("+marker.xx(i)+",0)");
+ el("markerStrategy").setAttribute("cy",marker.yy(eq[i]));
+ el("markerIndex").setAttribute("cy",marker.yy(bench[i]));
+ el("markerDD").setAttribute("cy",marker.dy(dd[i]));
+ el("readout").innerHTML="<b>"+days[i]+"</b><span>权益 <b>"+money(eq[i])+"</b></span><span>基准 "+wan(bench[i])+"</span><span>回撤 "+pct(dd[i],2,false)+"</span>";
+ el("day").setAttribute("aria-valuetext",days[i]+" 权益 "+money(eq[i])+" 回撤 "+pct(dd[i],2,false));
+}
+function pointer(e){
+ if(!current||!marker||e.pointerType==="touch"&&e.type==="pointermove"&&!e.buttons)return;
+ const x=e.clientX-el("plot").getBoundingClientRect().left;
+ readDay(Math.round((x-marker.left)/(marker.right-marker.left)*(current.n-1)));
+}
+function exportDaily(){
+ const title=specFor(arm).name,scenario=policies[mode];
+ const {eq,bench,days,dd}=current;
+ const rows=["日期,策略,执行口径,账户起点,权益_元,基准等价权益_元,策略累计净收益率,基准累计收益率,回撤_负数"];
+ for(let i=0;i<eq.length;i++){
+  rows.push([days[i],title,scenario,days[0],(eq[i]/100).toFixed(2),(bench[i]/100).toFixed(2),
+    (eq[i]/eq[0]-1).toFixed(10),(bench[i]/bench[0]-1).toFixed(10),dd[i].toFixed(10)].join(","));
+ }
+ saveCSV(rows,"growth-"+arm+"-"+mode+"-"+windows[wi].key+".csv");
+}
+function saveCSV(rows,filename){
+ const url=URL.createObjectURL(new Blob(["\ufeff"+rows.join("\r\n")+"\r\n"],{type:"text/csv;charset=utf-8"}));
+ const a=document.createElement("a");a.href=url;a.download=filename;
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+}
+/*EXITVIEW*/
+function render(){drawTable();drawCalendar();drawAccount();drawPairs();drawBudget();drawExit()}
+choices(el("arm"),arm,specs.map(s=>[s.id,s.name]));
+choices(el("window"),String(wi),windows.map((w,i)=>[String(i),i?w.key+" 至 "+w.last.slice(0,7):"2017–2024 连续账户"]));
+el("scenarios").addEventListener("click",e=>{
+ const b=e.target.closest("[data-mode]");if(!b)return;mode=b.dataset.mode;render();
+});
+el("riskOnly").addEventListener("change",drawTable);
+el("compare").addEventListener("click",e=>{
+ const target=e.target.closest("[data-arm]");if(!target)return;
+ arm=target.dataset.arm;render();toSection("detail");
+});
+el("arm").addEventListener("change",e=>{arm=e.target.value;render()});
+el("detail").addEventListener("click",e=>{
+ const b=e.target.closest("[data-window]");if(!b)return;
+ wi=Number(b.dataset.window);drawAccount();toSection("account");
+});
+el("window").addEventListener("change",e=>{wi=Number(e.target.value);drawAccount()});
+document.querySelector(".shortcuts").addEventListener("click",e=>{
+ const b=e.target.closest("[data-pick]");if(!b)return;
+ wi=shortcuts(qFor(arm))[b.dataset.pick];drawAccount();
+});
+el("day").addEventListener("input",e=>readDay(Number(e.target.value)));
+el("plot").addEventListener("pointermove",pointer);
+el("plot").addEventListener("pointerdown",pointer);
+el("download").addEventListener("click",exportDaily);
+document.querySelector('a[href="#method"]').addEventListener("click",e=>{
+ e.preventDefault();el("method").open=true;el("method").querySelector("summary").focus({preventScroll:true});toSection("method");
+});
+el("counts").textContent="历史数据覆盖 "+integer(D.inputs.quotes)+" 条日线和 "+D.inputs.weeks+" 个调仓周，按时间顺序拟合 "+D.inputs.fits+" 次，重新核算 "+integer(D.accounts)+" 本账户、"+integer(D.audit.orders)+" 笔委托，最大账差 "+D.audit.max_difference_fen+" 分。";
+el("riskRule").textContent=plan.risk_rule;
+el("stamp").textContent="A 股 · 本地历史研究　/　"+D.stamp+"　/　离线快照，刷新不会更新行情。";
+render();
+if(exitAsked)requestAnimationFrame(()=>{saveExit();el("exitStudy").scrollIntoView({block:"start"})});
+new ResizeObserver(()=>drawPlot()).observe(el("plot"));
+</script>
+</body></html>

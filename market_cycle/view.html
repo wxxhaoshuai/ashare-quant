@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>牛熊判断 · A 股行情观察</title>
+<style>
+:root{--bg:#f5f6f3;--ink:#142d34;--muted:#4f6668;--rule:#d9e2dd;--mint:#e5f2ed;--down:#006954;--up:#ac392c;--ochre:#966312;--navy:#2c536d;--paper:#fff;--r:16px;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure,dl,dd{margin:0}main,.bar{width:min(1190px,94%);margin:auto}a{color:var(--down);text-decoration-thickness:1px;text-underline-offset:4px}
+button,input,select{font:inherit;color:inherit}button,select{cursor:pointer;border:1px solid var(--rule);background:var(--paper);border-radius:8px;padding:.38rem .84rem}button:hover,select:hover{border-color:var(--down)}
+button:disabled{opacity:.42;cursor:default}button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #a76709;outline-offset:3px}
+.brand,.flex,.bar,nav,.control,.cardtop,.key,.pill,.mark{display:flex;align-items:center;gap:12px}.bar,.cardtop{justify-content:space-between}.bar{min-height:62px;border-bottom:1px solid var(--rule);padding:10px 0;flex-wrap:wrap}nav,.small,small,footer,summary{font-size:.88rem}
+.brand{font-weight:700;letter-spacing:.02em}.brand svg{width:29px;height:29px}.brand span{color:var(--muted);font-weight:500}
+nav a{text-decoration:none}nav{gap:20px;flex-wrap:wrap}main{padding:30px 0 40px}
+#title{font-size:clamp(1.8rem,3.2vw,2.65rem);letter-spacing:-.04em;line-height:1.25;margin:7px 0 10px}
+.overline{display:flex;gap:12px;align-items:center;font-size:.83rem;letter-spacing:.04em;color:var(--muted);flex-wrap:wrap}
+.dot{display:inline-block;height:7px;width:7px;border-radius:50%;background:#418b79;margin:0 6px 2px 0}
+.heading{display:flex;justify-content:space-between;gap:16px;align-items:flex-end}
+#lead{font-size:1.02rem;max-width:780px;color:#3f565c}
+.label,small,footer,.muted,.explain,dt{color:var(--muted)}
+.pill{display:inline-flex;border-radius:6px;font-size:.8rem;line-height:1.8;font-weight:650;white-space:nowrap;background:#edf0f0;padding:0 8px}
+.bear{color:var(--down);background:#e4f3ed}.bull{color:var(--up);background:#fbede8}.neg{color:var(--down)}.pos{color:var(--up)}
+#observer{margin-top:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pick{min-width:0;text-align:left;padding:16px 18px 13px;border-radius:13px}
+.pick[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--down);border-color:var(--down);background:#f7fffb}
+.pick strong{font-size:1.02rem}.moves{display:flex;align-items:baseline;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:10px}
+.price{font-size:1.55rem;font-weight:660;letter-spacing:-.035em}.rate{font-size:1.1rem;font-weight:650}
+.caption{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.82rem;gap:6px;padding-top:5px}
+.replay{display:flex;align-items:center;gap:12px;padding:14px 0 16px;color:var(--muted);font-size:.9rem}
+input[type=range]{flex:1;min-width:32px;accent-color:var(--down);cursor:pointer}
+.replay button{padding:5px 10px}#date{min-width:91px;font-weight:650;color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,2.13fr) minmax(315px,1fr);gap:16px}
+.panel{min-width:0;border:1px solid var(--rule);border-radius:var(--r);background:var(--paper);padding:21px 22px}
+h2{font-size:1.2rem;letter-spacing:-.01em}h3{font-size:1rem}
+.cardtop{flex-wrap:wrap}.key{gap:15px;font-size:.8rem;color:var(--muted);flex-wrap:wrap;padding-top:12px}
+.key i{width:19px;height:0;border-top:2.5px solid var(--navy);display:inline-block;margin:0 6px 4px 0}
+.key .avg{border-color:#a66f21}.key .limit{border-top:2px dashed var(--down)}
+#period{padding:5px;font-size:.85rem}#graph{display:block;width:100%;height:286px;touch-action:pan-y}
+#graph text{font-family:inherit;font-size:11px;fill:#51686c}
+#read{min-height:25px;font-size:.86rem;padding:3px 0;color:var(--muted)}
+#events{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule);margin-top:10px;padding-top:14px;gap:12px}
+#events button{text-align:left;background:transparent;border:none;border-left:2px solid var(--rule);border-radius:0;padding:0 0 0 12px}
+#events button:hover{border-color:var(--down)}#events b,#events small,#events span{display:block}#events small{font-size:.82rem}
+#events b{font-size:1.08rem;margin:1px 0}#events span{color:var(--muted);font-size:.85rem}
+#compare{background:#eef4f4;border-radius:10px;padding:12px 14px;margin-top:17px;font-size:.91rem;color:#29474b}
+.side{display:flex;flex-direction:column;gap:16px}.side .panel{flex:1}
+.reason{margin:9px 0;font-size:.94rem}.mark{justify-content:space-between;align-items:baseline;gap:16px}
+.mark strong{font-size:1.12rem}.mark span{white-space:nowrap;font-size:.84rem}
+dl{display:grid;grid-template-columns:1fr auto;font-size:.91rem;gap:6px 9px;margin:12px 0}
+dd{text-align:right;font-weight:600}hr{border:0;border-top:1px solid var(--rule);margin:13px 0}
+small{display:block;font-size:.84rem}
+#breadth{margin:9px 0;width:100%;height:8px;border-radius:4px;background:#ecf0ee;overflow:hidden}
+#breadth i{display:block;height:100%;background:var(--down)}
+.block{margin-top:16px}.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;text-align:right;width:100%;font-size:.93rem}
+th,td{padding:11px 8px;border-bottom:1px solid var(--rule);font-weight:500}
+td:first-child,th:first-child{text-align:left;padding-left:0}th{font-size:.84rem;color:var(--muted)}
+tr:last-child td{border-bottom:0}tr.active{background:#f3f9f7}
+details{margin-top:16px;border-block:1px solid var(--rule);padding:12px 0}
+summary{cursor:pointer;font-weight:620}details p{margin:.65em 0;max-width:960px;color:#375257;font-size:.91rem}
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-top:16px}
+[hidden]{display:none!important}
+@media(max-width:980px){.grid{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:repeat(2,1fr)}.pick{padding:12px;line-height:1.4}.price{font-size:1.28rem}.rate{font-size:1rem}.pick .cardtop{gap:4px}.heading{display:block}#observer{gap:8px}}
+@media(max-width:745px){#observer{grid-template-columns:repeat(2,minmax(0,1fr))}.pick{padding:12px}.side{display:flex}.bar{padding:12px 0}.replay{flex-wrap:wrap;gap:8px}.replay input{flex-basis:100%;order:5;margin:2px 0 0;height:20px}.replay .label{margin-right:auto}nav{gap:14px;font-size:.82rem}.panel{padding:16px}.caption{flex-wrap:wrap}.heading{margin-bottom:12px}main{padding-top:20px}#graph{height:238px}}
+@media(max-width:455px){main,.bar{width:93%}#title{font-size:1.7rem}.pick{padding:10px}.moves{gap:2px;margin-top:4px}.pick strong{font-size:.91rem}.price{font-size:1.17rem}.rate{font-size:.93rem}.pill{font-size:.75rem;padding:0 6px}#lead{font-size:.95rem}
+h2{font-size:1.1rem}.key{gap:8px}.key i{width:11px}#events{gap:5px}#events button{padding-left:5px}#events b{font-size:.94rem}#events small,#events span{font-size:.75rem}#read{font-size:.78rem;min-height:36px}.replay button{padding:4px 7px}.label{font-size:.8rem}.panel{padding:14px}.caption{font-size:.75rem}#observer{margin-top:14px}}
+@media(max-width:360px){.moves{display:block}.price,.rate{display:block}.replay .label{display:none}.replay{justify-content:space-between}.pick .pill{font-size:.72rem;padding:0 4px}.pick strong{font-size:.86rem}#events span{font-size:.71rem}#events button{padding-left:4px}.pick{padding:8px}.bar nav{gap:9px}}
+@media print{.bar,.replay,details,nav,#period{display:none!important}main{width:100%;padding:0}.grid{display:block}.side{display:grid;grid-template-columns:1fr 1fr;margin-top:12px}.panel{break-inside:avoid}body{background:white}}
+/*SECTOR_STYLE*/
+</style>
+</head>
+<body>
+<header class="bar"><div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#125949"/><path stroke="white" stroke-width="2" fill="none" d="M5 19l6-8 6 6 8-10M6 23h18"/></svg> A 股研究 <span>／ 牛熊判断</span></div>
+<nav><a href="adapt.html">行情与策略 ↗</a><a href="market_cycle_snapshot.csv" download>收盘快照</a><a href="market_cycle.csv" download>逐日数据</a><a href="#method">计算方法</a></nav></header>
+<main>
+<noscript>交互回看需要浏览器启用 JavaScript。可在页顶下载逐日数据。</noscript>
+<div class="groupbar" role="group" aria-label="指数范围">
+<button type="button" data-group="broad">宽基指数 <b>4</b></button>
+<button type="button" data-group="industry">行业板块 <b>77</b></button>
+<button type="button" data-group="board">市场板块 <b>5</b></button>
+</div>
+<section class="heading">
+<div><div class="overline"><span><i class="dot"></i><span id="stamp"></span></span><span>收盘价 · 只读观察</span></div>
+<h1 id="title"></h1><p id="lead"></p></div></section>
+<div class="replay"><span class="label">逐日回看</span><button type="button" id="back" aria-label="前一个交易日">←</button>
+<output id="date" for="scrub"></output><button type="button" id="next" aria-label="后一个交易日">→</button>
+<input type="range" step="1" id="scrub" aria-label="选择交易日" min="0"><button type="button" id="last">回到最新</button></div>
+<div id="observer" role="group" aria-label="选择查看的宽基指数"></div>
+<button type="button" id="shortcut"><b id="preview"></b><span>查看 77 条行业指数 →</span></button>
+<section id="filters" aria-label="行业筛选" hidden>
+<div class="pickerBar">
+<div class="levelBar" id="levels" role="group" aria-label="行业层级"></div>
+<div class="tools">
+<input type="search" id="sectorSearch" placeholder="搜索行业或代码" aria-label="搜索全部行业或代码" autocomplete="off" maxlength="40">
+<select id="statusFilter" aria-label="按牛熊筛选"><option value="">全部周期</option><option value="bull">牛市</option><option value="bear">熊市</option><option value="waiting">待确认</option></select>
+<select id="horizon" aria-label="排序指标"><option value="r20">近 20 日</option><option value="r1">当日涨跌</option><option value="r60">近 60 日</option><option value="dd244">距一年高点</option><option value="spread">20 日超额</option></select>
+<select id="sort" aria-label="升降顺序"><option value="desc">从高到低</option><option value="asc">从低到高</option></select>
+<button type="button" id="clear">重置</button>
+</div></div>
+</section>
+<section id="tileArea" hidden><div class="tileSub"><span id="listLabel" aria-live="polite"></span><span id="colorNote">底色看所选涨跌 · 标签看已确认周期</span></div>
+<div id="tiles" role="group" aria-label="选择板块指数"></div>
+<button type="button" id="expand" hidden></button>
+<div id="nothing" role="status" hidden>没有符合筛选条件的指数。可以更换关键词，或点“重置”。</div></section>
+<div class="grid" id="plotArea">
+<section class="panel">
+<div class="cardtop"><h2 id="chartTitle"></h2><div class="chartTools"><button type="button" id="toggleCompare" aria-pressed="false">对比中证全指</button><select id="period" aria-label="图表展示周期"><option value="244">近一年</option><option value="120">近半年</option><option value="61">近 60 日</option><option value="21">近 20 日</option><option value="0">全部记录</option></select></div></div>
+<p id="asset"></p>
+<div class="quoteRow"><strong id="selectedClose"></strong><span id="dailyLabel"></span><a id="quoteSource" rel="noreferrer" target="_blank">行情原件 ↗</a></div>
+<div class="key"><span><i></i><span id="key1">收盘</span></span><span><i class="avg"></i><span id="key2">200 日均线</span></span><span id="thresholdKey"><i class="limit"></i><span id="lineName"></span></span></div>
+<small id="compareKey" hidden>按图中首个收盘价计算累计涨跌幅，两条线都从 0% 开始。</small>
+<figure><svg role="img" id="graph"></svg><figcaption id="read"></figcaption></figure>
+<div id="events"></div>
+<p id="compare"></p>
+</section>
+<aside class="side">
+<section class="panel" aria-live="polite"><div class="cardtop"><h2 id="signalTitle"></h2><span id="phase"></span></div>
+<div id="decision"></div>
+</section>
+<section class="panel" id="tactical"></section>
+</aside>
+</div>
+<section class="panel block" id="ranking"><div class="cardtop"><h2 id="rankTitle">指数对照</h2><small id="asof"></small></div>
+<div class="scroll" tabindex="0" role="region" aria-label="指数对照，可左右滚动"><table>
+<thead><tr><th>指数</th><th>周期</th><th>收盘</th><th>当日</th><th>近 20 日</th><th>近 60 日</th><th>距一年高点</th><th>距 200 日线</th><th>确认日</th><th>距本轮起点</th><th>确认后反向变动</th></tr></thead>
+<tbody id="details"></tbody></table></div>
+<div class="boardLinks" id="rankHint"><small>点名称查看走势。反向变动是牛市确认后从高点回落、熊市确认后从低点回升的幅度。</small><button type="button" id="exportDay">导出所选日</button></div>
+<small id="retrospective"></small>
+</section>
+<details id="method"><summary>牛熊如何判断 · 原始行情与核验记录</summary>
+<p>这是本地研究规则。参考<a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/bear-market" rel="noreferrer" target="_blank">熊市</a>和<a href="https://www.investor.gov/introduction-investing/investing-basics/glossary/bull-market" rel="noreferrer" target="_blank">牛市</a>常用的 20% 幅度与至少两个月，按北京时间的交易日收盘逐日确认。两个月从高点或低点的日期算起，月末超出目标月份按最后一天算。满两个月的那天若休市，等下一次符合价格条件的收盘。</p>
+<p>从 2024 年 1 月 2 日开始，先记为待确认。自收盘高点跌至少 20% 可确认熊市，自低点涨至少 20% 可确认牛市，两者都须满足时间条件。首次观察时若两方向恰好同时符合，使用更晚的起点。确认后从确认日开始跟踪反向起点，满足反向规则才切换，重复高低点取第一次。反向条件按 0.01 点向满足条件的一侧取整。先前的确认日始终保留。</p>
+<p>图中虚线显示当期周期确认时采用的幅度门槛，回看时只画到当期。均线包含当日，近一年显示最多 244 个交易日。周度行情仅显示本机已有的已核实周末，和长周期分别计算。两者都不控制账户。所用价格指数不含分红再投资，历史档案可有修订或延迟。</p>
+<p>行业板块按<a href="https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/20260817141755-932077_cn.pdf" target="_blank" rel="noreferrer">中证全指行业指数方案</a>所列代码，含 11 条一级、31 条二级、30 条三级及 5 条四级指数。层级之间有重叠，统计的是指数条数，不能相加当作独立样本。<a href="https://oss-ch.csindex.com.cn/static/html/csindex/public/uploads/indices/detail/files/zh_CN/H30187factsheet.pdf" target="_blank" rel="noreferrer">化工 H30187</a> 沿用附录中的代码，也能按旧名称“化学制品”检索。<a href="https://finance.sina.com.cn/wm/2026-08-14/doc-ininhnxq2616414.shtml" target="_blank" rel="noreferrer">电子元件 932588</a> 早于 2026-08-17 的日线为官方回算。所有图表为历史重算，不能视为当年的实际信号。</p>
+<p>搜索涵盖全部层级，部分常用词会匹配相关行业。板块卡片的数字是指数点位，底色按所选指标变动，红为正、绿为负。同一组内按绝对值调深浅。20 日超额用各指数近 20 个交易日涨跌幅减去中证全指同期涨跌幅。距一年高点使用含当日的最近 244 个交易日最高收盘。窗口不足留空。单日涨跌也按相邻两个收盘点位重算，四舍五入后可能与网站直接给出的涨跌幅相差 0.01 个百分点。</p>
+<p>中证指数官网提供宽基、行业、上证指数、科创 50 和北证 50。深证成指和创业板指使用国证指数日线，原精度核对后统一到 0.01 点。图表旁有对应的来源链接。部分行业仅提供收盘价和变动信息，不补造盘中价格。</p>
+<p id="check"></p><p>“导出所选日”下载当前筛选出的全部条目。“收盘快照”和“逐日数据”包含本档案最新日与完整历史的全部 86 个指数。CSV 内比例采用小数。<a href="market_cycle.json" download>下载来源、分组和最近判断</a></p>
+</details>
+<footer><span id="foot"></span><span>没有交易接口 · 分类无法预测下一次涨跌</span></footer>
+</main>
+<script type="application/json" id="files"><!--FILES--></script>
+<script type="application/json" id="series"><!--SERIES--></script>
+<script>
+'use strict'
+const data=JSON.parse(document.querySelector('#series').textContent)
+const $=id=>document.getElementById(id)
+
+/*PICKER_JS*/
+function reasons(){
+ const r=rec(code), active=r.state!=='waiting',bear=r.state==='bear'
+ const wd=data.week, weekKnown=wd.date<=r.day
+ const pivot=bear?'低点':'高点'
+ const side=bear?'高点':'低点'
+ const current=rows().findIndex(a=>a.day===r.confirm)
+ const arrival=bear?'转牛':'转熊'
+ say('signalTitle',active?'何时才算'+arrival+'？':'何时可以确认？')
+ make('phase',badge(r.state))
+ $('events').replaceChildren()
+ function event(text,d,price){
+  const b=document.createElement('button')
+  b.innerHTML='<small>'+text+'</small><b>'+pt(price)+'</b><span>'+d+'</span>'
+  b.onclick=()=>go(data.days.indexOf(d))
+  b.title='回看 '+d
+  $('events').append(b)
+ }
+ if(active){
+  let rule=bear?'涨幅至少 20%':'跌幅至少 20%'
+  let gate=bear?'至少':'至多'
+  let direction=bear?'回升':'回落'
+  let at=r.time_ok?'时间条件已满足':'时间条件未满足'
+  make('decision','<p class="reason">从 '+r.pivot+' 的'+pivot+' '+pt(r.extreme)+' 点算起，已'+direction+' '+pct(r.reverse).replace(/^[+-]/,'')+'。</p><dl><dt>'+rule+'</dt><dd>'+gate+' '+pt(r.boundary)+' 点</dd><dt>距'+pivot+'满两个月</dt><dd>'+r.mature+'</dd></dl><div class="mark"><span class="pill">'+(r.level_ok?'价格条件已满足':'价格条件未满足')+'</span><span class="pill">'+at+'</span></div><hr><small>按当前'+pivot+'计算，两项须在同一个交易日收盘同时满足。出现新'+pivot+'会重算，日期和点位都只是判断条件。</small>')
+  event('本轮'+side,r.anchor,r.base)
+  event(data.states[r.state]+'确认',r.confirm,rows()[current].close)
+  event('确认后'+pivot,r.pivot,r.extreme)
+ }else{
+  make('decision','<p class="reason">收盘价自高点跌至少 20%，或自低点涨至少 20%，并且从该起点已经过去至少两个月。</p><small>这里暂时没有符合全部条件的记录。</small>')
+ }
+ $('events').hidden=!active
+ let compare=r.dd60===null?'尚不足 60 个交易日。':'近 60 个交易日的收盘高点在 '+r.day60+'，由 '+pt(r.high60)+' 点回落 '+pct(r.dd60).replace('-','')+'。'
+ if(r.dd60===0)compare='收盘价处在近 60 个交易日高点。'
+ if(active&&r.dd60!==null){
+  compare+=bear?'追溯到本轮高点 '+pt(r.base)+' 点，累计变动 '+pct(r.move)+'。':'从这轮的低点 '+pt(r.base)+' 点算，累计变动 '+pct(r.move)+'。'
+  if(r.anchor<r.day60&&bear&&r.high60<r.base)compare+='较短区间已经不含原高点。'
+ }
+ say('compare',compare)
+ let extra='<div class="cardtop"><h2>'+label(code)+' · 趋势</h2></div><dl><dt>200 日均线</dt><dd>'+pt(r.ma200)+'</dd><dt>相对均线</dt><dd>'+rate(gap(r))+'</dd><dt>近 20 个交易日</dt><dd>'+rate(r.r20)+'</dd><dt>距一年高点</dt><dd>'+rate(r.dd244)+'</dd></dl>'
+ if(code==='000300'&&weekKnown){
+  extra+='<hr><div class="cardtop"><h3>周度行情 · '+wd.state+'</h3><small>'+wd.date+'</small></div><div id="breadth"><i style="width:'+(wd.above/wd.eligible*100)+'%"></i></div><p class="small">'+wd.eligible+' 只股票中，'+wd.above+' 只在自己的 60 日均线上方。</p><small>周度看选股环境。长周期看牛熊，按收盘更新。</small>'
+ }else{
+  if(code!==baseCode)extra+='<hr><small>近 20 日相对中证全指</small><div class="mark"><strong class="'+tint(r.spread)+'">'+diff(r.spread)+'</strong></div><small>同期中证全指 '+pct(rec(baseCode).r20)+'</small>'
+  else extra+='<hr><small>中证全指用于比较各板块的同区间涨跌幅。</small>'
+ }
+ make('tactical',extra)
+}
+function chart(){
+ const svg=$('graph'),w=Math.round(svg.getBoundingClientRect().width),h=Math.round(svg.getBoundingClientRect().height)
+ if(w<=0||h<=0)return
+ const total=Number($('period').value)
+ const from=total?Math.max(0,idx-total+1):0
+ const slice=rows().slice(from,idx+1),r=rec(code)
+ const vs=showComparison&&code!==baseCode
+ const ref=unpack(baseCode)
+ const dataRows=vs?slice.map((q,i)=>({...q,close:(q.close/slice[0].close-1)*10000,ma200:(ref[from+i].close/ref[from].close-1)*10000})):slice
+ say('key1',vs?label(code):'收盘')
+ say('key2',vs?'中证全指':'200 日均线')
+ say('toggleCompare',vs?'返回点位':'对比中证全指')
+ $('toggleCompare').setAttribute('aria-pressed',String(vs))
+ $('compareKey').hidden=!vs
+ const line=vs?null:r.state==='bear'?Math.floor(4*r.base/5):r.state==='bull'?Math.ceil(6*r.base/5):null
+ const list=dataRows.flatMap(q=>[q.close,q.ma200]).filter(n=>n!==null)
+ if(line)list.push(line)
+ const low=Math.min(...list),high=Math.max(...list)
+ const span=Math.max(high-low,vs?100:5000)
+ const y0=low-span*.13,y1=high+span*.13
+ const left=w<390?45:52,right=w-10,top=10,bottom=h-28
+ const n=dataRows.length
+ const sx=i=>n===1?(right+left)/2:left+(right-left)*i/(n-1)
+ const sy=v=>bottom-(bottom-top)*(v-y0)/(y1-y0)
+ const scale=vals=>vals.toFixed(2)
+ let tags=''
+ const t=(x,y,s,align='end')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+align+'">'+s+'</text>'
+ for(let i=0;i<=4;i++){
+  const v=y0+(y1-y0)*i/4,y=sy(v)
+  tags+='<path d="M'+left+' '+y+'H'+right+'" stroke="#e2e7e6" fill="none"/>'+t(left-8,y+4,vs?((v/100).toFixed(span<800?1:0)+'%'):Math.round(v/100).toLocaleString('en-US'))
+ }
+ const steps=Math.min(n,w<420?3:5)
+ for(let i=0;i<steps;i++){
+  const a=steps===1?0:Math.round(i*(n-1)/(steps-1))
+  const short=dataRows[a].day
+  tags+=t(sx(a),bottom+20,n>100?short.slice(0,7):short.slice(5),steps===1?'middle':i===0?'start':i===steps-1?'end':'middle')
+ }
+ function path(key,color,size){
+  let d=''
+  dataRows.forEach((q,k)=>{if(q[key]!=null)d+=(d?'L':'M')+scale(sx(k))+' '+scale(sy(q[key]))})
+  if(d)tags+='<path d="'+d+'" fill="none" stroke="'+color+'" stroke-width="'+size+'" stroke-linejoin="round" stroke-linecap="round"/>'
+ }
+ $('thresholdKey').hidden=!line
+ if(line){
+  const j=Math.max(0,dataRows.findIndex(q=>q.day===r.confirm))
+  const color=r.state==='bear'?'#006954':'#ac392c'
+  say('lineName','确认线 '+pt(line))
+  $('thresholdKey').querySelector('i').style.borderColor=color
+  tags+='<path d="M'+sx(j)+' '+sy(line)+'H'+right+'" stroke="'+color+'" fill="none" stroke-dasharray="5 4"/>'
+ }
+ path('ma200','#a66f21',1.65)
+ path('close','#2c536d',2)
+ for(const [i,q] of dataRows.entries()){
+  if((vs?[r.day]:[r.confirm,r.pivot,r.anchor,r.day]).includes(q.day))tags+='<circle cx="'+sx(i)+'" cy="'+sy(q.close)+'" r="4.5" fill="'+(q.day===r.confirm?'#006954':'#2c536d')+'" stroke="#fff" stroke-width="1.5" />'
+ }
+ tags+='<g id="hair" visibility="hidden"><path id="pole" stroke="#71888a" stroke-dasharray="3 2"/><circle id="bead" r="4" stroke="white" stroke-width="2" fill="#142e37"/></g>'
+ svg.setAttribute('viewBox','0 0 '+w+' '+h)
+ svg.setAttribute('aria-label',label(code)+' 从 '+dataRows[0].day+' 至 '+r.day+' 收盘走势，最新选中收盘为 '+pt(r.close))
+ svg.innerHTML=tags
+ function caption(q){
+  if(vs){say('read',q.day+'　'+label(code)+' '+pct(q.close/10000)+'　中证全指 '+pct(q.ma200/10000));return}
+  say('read',q.day+'　收盘 '+pt(q.close)+'　200 日线 '+pt(q.ma200)+'　'+data.states[q.state])
+ }
+ const locate=e=>Math.max(0,Math.min(n-1,Math.round((e.clientX-svg.getBoundingClientRect().left-left)*(n-1)/(right-left))))
+ svg.onpointermove=e=>{
+  const j=locate(e),q=dataRows[j],x=sx(j)
+  $('pole').setAttribute('d','M'+x+' '+top+'V'+bottom)
+  $('bead').setAttribute('cx',x)
+  $('bead').setAttribute('cy',sy(q.close))
+  $('hair').setAttribute('visibility','visible')
+  caption(q)
+ }
+ svg.onclick=e=>go(from+locate(e))
+ svg.onpointerleave=()=>{$('hair').setAttribute('visibility','hidden');caption(dataRows.at(-1))}
+ caption(dataRows.at(-1))
+}
+function draw(){
+ if(!overview())return
+ reasons()
+ chart()
+ const backfill=meta(code)?.launch
+ if(backfill){
+  const msg='电子元件指数于 '+backfill+' 发布。更早的点位为官方回算，判断可能使用回算期历史。'
+  $('asset').append(document.createElement('br'),msg)
+ }
+ say('retrospective',group==='industry'&&matches().includes('932588')?'电子元件在 2026-08-17 前为官方回算，部分指标含回算数据。':'')
+ history.replaceState(null,'','#'+code+'/'+data.days[idx])
+}
+function restore(){
+ const m=/^#([0-9H][0-9]{5})(?:\/(\d{4}-\d{2}-\d{2}))?$/.exec(location.hash)
+ if(m&&allCodes.includes(m[1])&&(!m[2]||data.days.includes(m[2]))){
+  code=m[1];idx=m[2]?data.days.indexOf(m[2]):max
+  group=kind(code)
+  level=meta(code)?.level||1
+ }else if(/^#(industry|board|broad)$/.test(location.hash)){
+  group=location.hash.slice(1);code=preferred[group];level=meta(code)?.level||1;idx=max
+ }
+ reset()
+ draw()
+}
+const w=data.week
+say('check','共 '+allCodes.length+' 个指数，每组 '+data.days.length+' 个交易日。沪深 300 在原研究档案中匹配 '+w.bench_sessions+' 日，另与本机 '+w.first+' 至 '+w.last+' 的行情逐日比对，共 '+w.other_sessions+' 日。两组检验有重叠。历史标签是回放结果，归档后若有修订须复核。')
+say('foot','行情档案 '+data.first+' 至 '+data.day+' · 手动更新')
+const download=JSON.parse($('files').textContent)
+function deliver(name,blob){
+ const temp=document.createElement('a')
+ temp.href=URL.createObjectURL(blob)
+ temp.download=name
+ document.body.appendChild(temp)
+ temp.click()
+ temp.remove()
+ setTimeout(()=>URL.revokeObjectURL(temp.href),10000)
+}
+for(const link of document.querySelectorAll('a[download]')){
+ const name=link.getAttribute('href')
+ if(!window.DecompressionStream||!download[name])continue
+ link.addEventListener('click',async event=>{
+  event.preventDefault()
+  try{
+   const raw=Uint8Array.from(atob(download[name]),ch=>ch.charCodeAt(0))
+   const stream=new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))
+   const bytes=await new Response(stream).arrayBuffer()
+   deliver(name,new Blob([bytes],{type:name.endsWith('csv')?'text/csv;charset=utf-8':'application/json;charset=utf-8'}))
+  }catch(err){location.href=name}
+ })
+}
+$('exportDay').onclick=()=>{
+ const out=[['交易日','指数代码','指数','类别','周期','确认日','收盘点位','当日涨跌幅','近20日涨跌幅','近60日涨跌幅','距244日高点涨跌幅','20日涨跌幅减中证全指','本轮起点日','距本轮起点涨跌幅','确认后反向起点日','反向变动','来源说明']]
+ const numeric=x=>x==null?'':x.toFixed(10)
+ for(const k of matches()){
+  const r=rec(k), m=meta(k)
+  out.push([r.day,k,label(k),m?levels[m.level]:titleOf[group],data.states[r.state],r.confirm,(r.close/100).toFixed(2),numeric(r.r1),numeric(r.r20),numeric(r.r60),numeric(r.dd244),numeric(r.spread),r.anchor,numeric(r.move),r.pivot,numeric(r.reverse),m?.launch&&r.day<m.launch?'发布前回算':m?.launch?'指标含发布前历史':''])
+ }
+ deliver('cycle_'+group+'_'+data.days[idx]+'.csv',new Blob(['\ufeff'+out.map(row=>row.join(',')).join('\n')+'\n'],{type:'text/csv;charset=utf-8'}))
+}
+window.addEventListener('resize',()=>{
+ if(group!=='broad')renderTiles(matches())
+ if(!$('plotArea').hidden)chart()
+})
+window.addEventListener('hashchange',()=>{if(location.hash!=='#method')restore()})
+document.querySelector('a[href="#method"]').addEventListener('click',e=>{e.preventDefault();$('method').open=true;$('method').scrollIntoView()})
+restore()
+</script>
+</body></html>

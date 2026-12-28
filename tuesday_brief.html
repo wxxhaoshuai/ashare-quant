@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none';">
+<title>12 月 29 日模拟盘策略 · A 股量化系统</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#132e39;--muted:#546975;--line:#d8e3e5;--tea:#00665e;--bright:#9aedde;--warm:#8f4811;--pale:#f0f7f6;--white:#fff;--shadow:0 3px 12px #112f3c07}
+body{font:15px/1.68 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;background:#f1f5f6;margin:0;color:var(--ink);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+a{color:var(--tea);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+button,input{font:inherit;color:inherit;accent-color:var(--tea)}
+button,summary,input[type=checkbox]{cursor:pointer}
+:focus-visible{outline:3px solid #e9a03f;outline-offset:3px}
+h1,h2,h3,p,ol,ul{margin:0}h1,h2,h3{line-height:1.4}
+h1{font-size:clamp(28px,4.5vw,44px);letter-spacing:.025em}
+h2{font-size:22px;margin-bottom:12px}h3{font-size:16px}
+p+p{margin-top:7px}
+.wrap{width:min(1090px,94%);margin:auto}
+header{background:#112f3c;color:white;padding:21px 0 29px}
+header nav,.between,.priceInfo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+nav{font-size:14px}nav a,header a{color:inherit;text-decoration:none}nav a:hover{text-decoration:underline}
+nav div{display:flex;gap:17px;flex-wrap:wrap}
+header nav{padding-bottom:16px;border-bottom:1px solid #ffffff30;color:#dce9ec}
+#lead{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:34px;align-items:center;margin-top:26px}
+.eyebrow{font-weight:600;font-size:14px;color:var(--bright);letter-spacing:.045em;margin-bottom:7px}
+#lead p{font-size:16px;color:#dfebee;margin-top:9px;max-width:630px}
+.stamp{background:#214451;border-radius:12px;padding:16px 18px;font-size:13px;color:#e2eff2}
+.stamp b{font-size:16px;color:var(--bright)}
+.stamp div{margin-top:3px}
+main{padding:18px 0}
+section,.panel{background:var(--white);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:22px;margin-bottom:16px;scroll-margin-top:16px}
+.grid{display:grid;gap:14px;align-items:start}
+.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.metric{border-left:1px solid var(--line);padding-left:18px}.metric:first-child{border:0;padding-left:0}
+.metric small,.note,small{font-size:13px;color:var(--muted);display:block}
+.metric b{font-size:25px;display:block;letter-spacing:-.018em;margin:1px 0;line-height:1.46}
+#trend{background:var(--pale);padding:12px 15px;border-radius:8px}
+#trend a{display:inline-block;margin-left:6px;font-size:13px}
+.positive{color:#ad3f31}.negative{color:#037357}
+.book{padding:15px 16px;border:1px solid var(--line);border-radius:10px;height:100%}
+.book>b{font-size:22px;line-height:1.8}.book p b{font-size:16px;color:var(--ink)}
+.book strong{font-size:14px;color:var(--tea)}
+meter{width:100%;height:10px;border:0;display:block;appearance:none;background:#ebeff0;border-radius:4px;margin:6px 0 12px}
+meter::-webkit-meter-bar{background:#ebeff0;border:0}meter::-webkit-meter-optimum-value{background:#20877d}meter::-moz-meter-bar{background:#20877d}
+.book p{font-size:14px}
+#timeline ol{list-style:none;padding:0}
+#flow{margin-top:13px;border-top:1px solid var(--line);padding-top:13px}
+#flow h3{margin-bottom:7px}.pulse{background:var(--pale);padding:12px 14px;border-radius:8px}
+.pulse small{line-height:1.85}
+.watchList{font-size:14px;margin:9px 0 2px}
+.watchList>div{display:grid;grid-template-columns:1.45fr 1.2fr 1fr 1fr 1fr;gap:8px;align-items:center;padding:7px 0;border-top:1px solid #e8eef0;text-align:right}
+.watchList>div:first-child{font-size:13px;color:var(--muted);border-top:0}
+.watchList span:first-child{text-align:left}
+#sectSummary{margin-top:10px;font-size:14px}
+#stress{border-top:1px solid var(--line);padding-top:13px;margin:15px 0 7px}
+#stress select{font:inherit;color:var(--ink);background:white;border:1px solid #9eb6b8;border-radius:6px;padding:4px 8px;margin-left:5px}
+#impact{margin:10px 0 5px}
+#impact>div{border-left:3px solid #c16f30;padding-left:12px;line-height:1.6}
+#impact b{display:block;font-size:18px;color:var(--warm)}
+@media(max-width:560px){.watchList>div{grid-template-columns:1.2fr 1fr 1fr 1fr;gap:4px;font-size:12px}.watchList>div:first-child{font-size:12px}.watchList span:nth-child(2){display:none}#impact>div{display:flex;gap:3px 12px;align-items:baseline;flex-wrap:wrap}#impact small{flex-basis:100%}}
+.pulseBar{display:flex;gap:4px;max-width:180px;margin:7px 0}
+.pulseBar span{flex:1;border-radius:4px;font-size:13px;line-height:1.8;background:#e0e7e9;text-align:center;color:#445762}
+.pulseBar .cold{color:#075b4d;background:#cce9df}.pulseBar .hot{color:#982f1b;background:#fbe4de}
+#flow details{margin-top:11px;padding-bottom:0}
+#flow details p{font-size:14px}
+#timeline li{display:grid;grid-template-columns:136px 1fr;gap:15px;padding:11px 0;border-top:1px solid #e7edee}
+#timeline li:last-child{padding-bottom:0}
+time{font-weight:660;color:var(--tea)}
+.mark{border-radius:6px;background:#fef1dc;padding:3px 10px;color:var(--warm);font-size:13px;font-weight:600}
+.between h2{margin:0}
+.selector{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.selector button{background:#fff;border:1px solid #c7d7d7;padding:8px 16px;border-radius:9px;font-size:15px;font-weight:600}
+.selector button[aria-pressed=true]{background:var(--tea);color:white;border-color:var(--tea)}
+#case{margin:12px 0 14px;padding:13px 15px;border-radius:9px;background:var(--pale)}
+#case[data-mode=weak],#case[data-mode=missing]{background:#fff4e8;color:#7a3d0d}
+#case b{display:block;font-size:17px}
+details{border-top:1px solid var(--line);padding:9px 0}
+summary{color:var(--tea);font-weight:600;padding:4px 0}
+summary small{display:inline;font-weight:400}
+#calc{margin-top:12px}
+#calc[hidden]{display:none}
+.group{padding:15px;border:1px solid var(--line);border-radius:9px}
+.group h3{margin-bottom:5px}
+.legend,.option{display:grid;grid-template-columns:1.5fr 1fr 1fr .95fr;gap:6px;text-align:right;align-items:center}
+.legend{padding:7px 0;font-size:12px;color:var(--muted)}
+.option{padding:8px 0;border-top:1px solid #e6eeee;cursor:pointer;font-size:14px}
+.option:hover{background:var(--pale)}
+.option span:first-child,.legend span:first-child{display:flex;gap:6px;align-items:center;text-align:left}
+.option input{margin:0;width:17px;height:17px;flex:none}
+.result{padding:10px 12px;background:var(--pale);font-weight:600;font-size:14px;border-radius:7px;margin-top:7px}
+.result small{font-weight:400}
+.explain{margin-top:11px}
+#news .macro{margin:15px 0;background:var(--pale);padding:13px;border-radius:8px}
+.story{display:grid;grid-template-columns:205px 1fr;gap:22px;padding:14px 0;border-top:1px solid var(--line)}
+.story h3 small{font-weight:400;margin-top:4px}
+.docs{margin-top:4px}
+.docs a{font-size:13px;display:inline-block;margin-right:13px}
+#query{background:#fff;width:min(100%,320px);padding:8px 12px;border-radius:7px;border:1px solid #93adae}
+#found{margin:10px 0}
+#positions{max-height:500px;overflow:auto;scrollbar-gutter:stable;padding-right:6px}
+#positions details{padding:6px 3px}
+#positions summary{font-size:15px}
+#positions summary small{float:right;text-align:right}
+#positions summary:after{content:"";display:table;clear:both}
+#positions ul{padding-left:22px;margin-top:7px}
+#positions li{margin:5px 0;font-size:14px}
+#positions p{font-size:14px}
+footer{padding:0 0 24px;color:var(--muted);font-size:13px}
+footer nav{display:flex;gap:15px;flex-wrap:wrap;margin:10px 0;color:var(--tea)}
+@media(max-width:860px){#lead{grid-template-columns:1fr;gap:17px}.stamp{display:flex;align-items:center;flex-wrap:wrap;gap:3px 14px}.stamp div{margin:0}.three,.two{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;gap:14px}.metric:nth-child(3){border:0;padding:0}.story{grid-template-columns:152px 1fr;gap:12px}.wrap{width:94%}}
+@media(max-width:560px){header{padding:15px 0 18px}header nav{gap:7px;padding-bottom:11px}nav div{gap:15px}#lead{margin-top:15px;gap:12px}#lead p{font-size:15px}.stamp{padding:12px 14px}.stamp b{font-size:15px}main{padding-top:12px}h2{font-size:19px}section{padding:15px;margin-bottom:12px}.metric{padding-left:10px}.metric small{font-size:12px}.metric b{font-size:21px}.metrics{gap:12px 6px}#timeline li,.story{display:block}time{display:block}.selector{display:grid;grid-template-columns:1fr 1fr}.selector button{padding:8px}.story h3{margin-bottom:4px}.story h3 small{display:inline-block;margin-left:8px}.group{padding:10px}.option,.legend{font-size:12px;gap:3px;grid-template-columns:1.65fr 1fr .95fr .9fr}.option input{width:15px;height:15px}.option span:first-child{gap:4px}.between{gap:8px}#positions summary small{display:block;float:none;text-align:left;margin-left:16px}.book{padding:12px}.grid{gap:10px}#query{width:100%}}
+@media print{header{color:#132e39;background:white}header nav,.selector,#query,footer nav{display:none}#lead p,.eyebrow,.stamp,.stamp b{color:inherit;background:white}body{font-size:12px;background:white}section{break-inside:avoid;box-shadow:none}.story{break-inside:avoid}#positions{overflow:visible;max-height:unset}.book{break-inside:avoid}.wrap{width:100%}}
+</style>
+</head><body>
+<header><div class="wrap">
+<nav aria-label="本日计划导航"><a href="index.html">← A 股量化系统</a><div><a href="#timeline">时间表</a><a href="#trial">情景推演</a><a href="#news">公告</a><a href="#holdings">查持仓</a></div></nav>
+<div id="lead"><div><div class="eyebrow">2026 年 12 月 29 日　周二　／　本机模拟盘</div>
+<h1>原仓持有，不追涨</h1>
+<p>三组均按周调仓，周二不加仓、不换股。<span id="headline"></span></p></div>
+<div id="stamp" class="stamp"></div></div>
+</div></header>
+<main class="wrap">
+<section aria-label="12 月 28 日收盘依据"><div id="metrics" class="metrics"></div><div id="trend"></div><details id="broadDetails" style="border-top:0;padding-bottom:0"><summary id="broadSummary"></summary><div id="broadRows" class="watchList"></div><p class="note">本系统以收盘价从阶段高点回落至少 20%，且距该高点至少两个月确认熊市，反向需自低点反弹至少 20% 且满两个月。这个标签用于描述长期走势，不能预测明天涨跌。</p></details><p id="evidence" class="note explain" hidden></p><details id="late" hidden style="border-top:0;padding-bottom:0"><summary>为什么运行检查里还有 12 份报价待更新？</summary><p class="note">周一 17:31 的行情快照有 12 份累计成交量低于先前读数，差值为 1 至 50 股。日结随后用独立日线补核成功。盘后可能仍会看到末轮快照的提示。周二开盘以新一轮行情为准，若仍有缺失就跳过对照。</p></details><details style="border-top:0;padding-bottom:0"><summary id="sectSummary"></summary><p id="sectorReading" hidden></p><div class="watchList" id="sectRows"></div><p class="note">长期牛熊标签可能落后于当日涨跌。以上是同类行业的观察指标，并非持仓组合收益。点击名称查看历史，点击点位查看中证行情。</p></details></section>
+<section id="accounts"><h2>三组分别盯什么</h2><div id="books" class="grid three"></div>
+<p class="note explain">各组独立起始本金 100 万元。浮盈按 12 月 28 日收盘价减含模拟费用的买入成本计算，尚未卖出。首日表现不能证明长期收益。</p><div id="stress"><div class="between"><h3>如果只有金融股一起下跌</h3><label>假设跌幅<select id="shock"><option value="1">1%</option><option value="2" selected>2%</option><option value="3">3%</option><option value="5">5%</option></select></label></div>
+<div id="impact" class="grid three" aria-live="polite"></div><small>各组按周一持有的全部金融股市值计算。假设其余股票不动、没有交易。仅作压力测试，不预测跌幅。</small></div>
+<div id="flow"><h3>三只领涨股有持续买入迹象吗？</h3><p id="overlap"></p><p id="industryRisk"></p><p id="flowText"></p><div class="grid three explain" id="leaders"></div><details id="method"><summary>看业务关联、资金筛选和数据来源</summary>
+<p><a href="https://static.cninfo.com.cn/finalpage/2026-04-10/1225088508.PDF#page=13" target="_blank" rel="noopener noreferrer">宏和科技的电子布</a>用于覆铜板，<a href="https://static.cninfo.com.cn/finalpage/2026-03-27/1225036337.PDF#page=9" target="_blank" rel="noopener noreferrer">鼎泰高科的钻针、铣刀</a>可加工电路板，<a href="https://www.hanscnc.com/about-us.html" target="_blank" rel="noopener noreferrer">大族数控</a>提供专用设备。共同的客户行业可能带来相似的需求风险。</p>
+<p id="corr"></p><p id="flowDetail"></p><p>按原规则，将近 20 个交易日分成四段。结合涨跌日成交额和收盘在当日高低价之间的位置判断量价强弱。融资买入额占同期成交额的比例衡量融资参与，另剔除 12 月 1、2、24 日余额有差异的交易日复核。资金参与度无法确认净流入或买家身份。</p><p>量价截至 12 月 28 日，融资窗口截至 12 月 25 日。<a href="https://www.sse.com.cn/market/othersdata/margin/detail/" target="_blank" rel="noopener noreferrer">上交所明细</a>　<a href="https://www.szse.cn/disclosure/margin/margin/index.html" target="_blank" rel="noopener noreferrer">深交所明细</a>　<a href="p0.html">历史因子检验</a></p></details></div></section>
+<section id="timeline"><h2>周二时间表 <small style="display:inline;font-weight:400">　北京时间</small></h2><ol>
+<li><time>开盘前</time><span><b>先核消息。</b> 检查新增重大公告、停复牌、除权除息、股本变动。前收基准异常或消息影响未厘清的，先暂停对应研究判断。</span></li>
+<li><time>09:30 起</time><span><b>核对行情。</b> 检查本机模拟盘、T+1 可卖数量和 43 只股票的最新报价。周一买入的普通 A 股周二可以解锁，可卖不代表需要卖。</span></li>
+<li><time>09:59–10:00</time><span id="decision"></span></li>
+<li><time>10:00–10:05</time><span><b>仅在副本里比较。</b> 若满足下方转弱条件，使用 10 点以后连续两轮合格报价，按买盘深度和成交量尝试模拟减仓。无足够流动性可部分成交或零成交，10:05 截止。</span></li>
+<li><time>收盘对账后</time><span><b>比较两种结果。</b> 用副本卖出所得减掉费用和这部分股票的收盘市值。差额为正，代表当天少亏或多赚。原账户不受影响。</span></li>
+</ol></section>
+<section id="trial"><div class="between"><h2>如果早盘出现不同走势</h2><span class="mark">假设演示 · 不下单</span></div>
+<p class="explain" id="trialIntro"></p>
+<div class="selector" aria-label="选择假设情景">
+<button type="button" data-state="mixed">震荡分化</button><button type="button" data-state="weak">同步转弱</button><button type="button" data-state="strong">同步转强</button><button type="button" data-state="missing">数据不全</button>
+</div>
+<div id="case" aria-live="polite"></div>
+<div id="calc" hidden><div class="note">勾选假设连续两轮低于周一收盘、且报价时间有推进的股票。两组各自判断，可取消勾选观察门槛变化。</div>
+<div id="calculator" class="grid two explain"></div>
+<p class="note explain">每只最多减三分之一，按允许的股数向下取整。金额按周一收盘价演示，费用含佣金、印花税、过户费及假设滑点。周二只能用当时实际记录到的模拟报价复核。</p></div>
+<details><summary>检查条件和复盘口径</summary>
+<p>只取 09:59 这一分钟内最后两轮连续记录，指数必须更新。固定 43 只不同股票为分母，指数和个股前收全部匹配。样本缺失、报价超过 25 秒、来源切换、量额倒退、交易暂停或风控异常时跳过。无法验证时不补造数据。</p>
+<p>大盘条件要求每轮至少 29 只下跌，两轮名单可以不同。分组时，只统计两轮都下跌且报价时间推进的同一批股票。达到门槛才考虑该组，按 T+1 可卖量、买一档深度、涨跌停和成交量上限校验。触发后若某只股票没有两轮合格报价，该组暂不比较盈亏。已核对报价但没有买盘时记为无法成交。离线复盘仅读取本机记录，不改三组账户。新闻核验另行进行，程序不会自动判断公告影响。</p></details></section>
+<section id="news"><h2>哪些消息影响判断</h2><p class="note" id="newsTime"></p>
+<div class="macro"><p><b>金融股看资金是否跟上。</b> 证监会披露了与金融管理部门等就稳市和中长期资金入市的交流。周一央行开展 560 亿元隔夜逆回购，扣除到期后净投放 380 亿元。短期流动性与买入股票是两回事，明早仍要核对板块和持仓表现。
+<a href="https://www.csrc.gov.cn/csrc/c100028/c7680206/content.shtml" target="_blank" rel="noopener noreferrer">证监会 · 12 月 25 日</a>　<a href="https://www.cnfin.com/yw-lb/detail/20261228/4514724_1.html" target="_blank" rel="noopener noreferrer">新华财经 · 12 月 28 日</a></p>
+<p><b>行业景气有分化。</b> 1–11 月规上工业企业利润同比增长 14.8%。计算机、通信和其他电子设备制造业利润同比增长 1 倍，专用设备制造业下降 3.1%。只把它作为观察方向，不能据此推断持股业绩。
+<a href="https://www.stats.gov.cn/sj/zxfbhjd/202612/t20261227_1966160.html" target="_blank" rel="noopener noreferrer">国家统计局 · 12 月 27 日</a></p></div>
+<div id="stories"></div></section>
+<section id="holdings"><div class="between"><h2>查持仓和公告原文</h2>
+<input id="query" type="search" placeholder="输入股票名或代码" aria-label="按股票名或代码查询"></div>
+<p class="note" id="found" aria-live="polite"></p><div id="positions"></div></section>
+<footer><b>使用范围</b>　只供 12 月 29 日纸面研究。这里展示离线计划，未连接券商，没有自动减仓指令。盘前新消息可能使情景假设失效。<span id="version"></span>
+<nav aria-label="相关报告"><a href="index.html">总首页</a><a href="index.html#strategy">三组策略</a><a href="system_review.html#entries">逐笔买入时间</a><a href="market_cycle.html#industry">行业指数</a><a href="plan_20261229.json" download>下载本页数据</a></nav>
+</footer></main>
+<noscript>本页需在浏览器中启用 JavaScript。三个原模拟账户周二计划持有，情景推演均不下单。</noscript>
+<script>
+"use strict";
+const d=/*PACKAGE*/;
+const $=x=>document.getElementById(x),m=d.market,g=d.groups,accounts=d.accounts,C=d.settings;
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const num=(x,places=2)=>x.toLocaleString('zh-CN',{maximumFractionDigits:places,minimumFractionDigits:places}),
+      yuan=x=>num(x/100), pct=x=>num(x*100)+'%', sign=x=>x>0?'+':'', tone=x=>x<0?'negative':x>0?'positive':'',
+      clock=x=>x.slice(5,10).replace('-','/')+' '+x.slice(11,19);
+const quoteLow=yuan(m.low),quoteHigh=yuan(m.high),breadth=C.breadth+' / '+C.total;
+const article=(r,caption)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(r.url)+'" title="'+esc(r.title)+'">'+esc(caption)+'</a>';
+const con=g.price.pnl/accounts.price.pnl,weight=g.combined.value/accounts.combined.equity;
+$('headline').textContent='09:59 最后两轮，指数都低于 '+quoteLow+' 点、每轮至少 '+C.breadth+' 只持仓下跌，才用副本试算减仓。';
+$('stamp').innerHTML='<b>'+(d.settlement?'周一收盘已对账':'周一双源收盘估算')+'</b><div>'+(d.settlement?'确认时间':'行情核对')+'　'+clock(d.settlement?d.settlement.received:d.prices_at)+'</div><div>公告采集　'+clock(d.news.proofs.recent.through)+'</div><div>'+(d.sealed?'副本规则已登记　'+clock(d.sealed.at):'副本规则待收盘核准后登记')+'</div>';
+$('metrics').innerHTML=[
+ ['沪深 300 · 周一收盘',yuan(m.last),'较前收 '+sign(m.change)+pct(m.change)],
+ ['指数成交额',num(m.amount/1e8)+' 亿','比此前 20 日均值低 '+pct(1-m.amount_ratio)],
+ ['沪深 300 成分股',m.up+' 只上涨',m.down+' 只下跌 · '+m.flat+' 只持平'],
+ ['去重后持仓',d.held_up+' / '+C.total+' 上涨',d.held_down+' 只下跌 · 三组共 59 项']
+].map(v=>'<div class="metric"><small>'+v[0]+'</small><b>'+v[1]+'</b><small>'+v[2]+'</small></div>').join('');
+$('trend').innerHTML='<b>持仓偏强，大盘仍偏弱。</b> 沪深 300 近 20 个交易日涨跌幅为 '+pct(m.ret20)+'，收盘低于 20 日均线 '+yuan(m.ma_fen['20'])+' 和 120 日均线 '+yuan(m.ma_fen['120'])+'。周一低点 <b>'+quoteLow+'</b> 和高点 <b>'+quoteHigh+'</b> 用作明早观察线。<a href="https://gg.cfi.cn/quote_000300.html" rel="noopener noreferrer" target="_blank">指数行情 ↗</a><a href="market_cycle.html">看牛熊状态 →</a>';
+const rationale={
+ price:g.price.rows.map(x=>esc(x.name)).join('、')+'合计贡献 <b>'+pct(con)+'</b> 的本组净浮盈，观察利润是否集中回吐。',
+ combined:'银行、券商、保险共 8 只，占本组总资产 <b>'+pct(weight)+'</b>。观察金融股是否同步下跌。',
+ defensive:'约 <b>'+pct(1-accounts.defensive.weight)+'</b> 是现金。保留这组作为对照，观察低仓位能否减轻下跌影响。'
+};
+$('books').innerHTML=['price','combined','defensive'].map(k=>{
+ const a=accounts[k];
+ return '<div class="book"><div class="priceInfo"><h3>'+esc(a.name)+'</h3><strong>'+a.count+' 只</strong></div><b class="'+tone(a.pnl)+'">'+sign(a.pnl)+yuan(a.pnl)+' 元</b><small>收盘仓位 '+pct(a.weight)+'</small><meter aria-label="'+esc(a.name)+'仓位" min="0" max="1" value="'+a.weight+'"></meter><p>'+rationale[k]+'</p></div>';
+}).join('');
+if(d.settlement&&d.daily_proof){
+ $('evidence').hidden=false;
+ $('late').hidden=false;
+ $('evidence').innerHTML='腾讯、新浪、BaoStock 的前收和收盘价一致 '+d.daily_proof.matched+' / '+d.daily_proof.total+' 条，含沪深 300 指数。<a href="system_review.html#cost">查看首日成交与费用</a>';
+}
+const bears=d.broad.filter(r=>r.state==='熊市').length;
+$('broadSummary').textContent='12 月 28 日 · '+bears+' / '+d.broad.length+' 个宽基指数处于系统判定的熊市';
+$('broadRows').innerHTML='<div><span>宽基指数</span><span>收盘点位</span><span>当日涨跌</span><span>近 20 日</span><span>周期</span></div>'+d.broad.map(r=>'<div><span><a target="_blank" rel="noopener noreferrer" href="'+esc(r.source)+'">'+esc(r.name)+'</a></span><span>'+yuan(r.close)+'</span><span class="'+tone(r.change)+'">'+sign(r.change)+pct(r.change)+'</span><span class="'+tone(r.ret20)+'">'+sign(r.ret20)+pct(r.ret20)+'</span><span>'+esc(r.state)+'</span></div>').join('');
+$('sectSummary').textContent='看电子、机械和金融板块 · 中证指数截至 '+d.sectors.day.slice(5).replace('-','/')+(d.sectors.day!==d.prior?'，周一整表待核对':' 收盘');
+if(d.sectors.day===d.prior){
+ const byCode=Object.fromEntries(d.sectors.indices.map(x=>[x.code,x]));
+ const move=x=>sign(x)+pct(x);
+ $('sectorReading').textContent='周一电子元件指数 '+move(byCode['932588'].change)+'，近 20 个交易日仍为 '+move(byCode['932588'].ret20)+'。覆盖面更广的电子指数周一为 '+move(byCode.H30183.change)+'，两项指数当日方向相反。金融指数为 '+move(byCode['932083'].change)+'。明早分别看三只领涨股和八只金融股，行业指数只供参考。';
+ $('sectorReading').hidden=false;
+}
+$('sectRows').innerHTML='<div><span>指数</span><span>收盘点位</span><span>当日涨跌</span><span>近 20 日</span><span>周期</span></div>'+d.sectors.indices.map(r=>'<div><span><a href="market_cycle.html#'+esc(r.code)+'/'+esc(d.sectors.day)+'">'+esc(r.name)+'</a></span><span><a href="'+esc(r.source)+'" target="_blank" rel="noopener noreferrer">'+yuan(r.close)+'</a></span><span class="'+tone(r.change)+'">'+sign(r.change)+pct(r.change)+'</span><span class="'+tone(r.ret20)+'">'+sign(r.ret20)+pct(r.ret20)+'</span><span>'+esc(r.state)+'</span></div>').join('');
+function stress(){
+ const shock=Number($('shock').value);
+ $('impact').innerHTML=['price','combined','defensive'].map(k=>{
+  const a=accounts[k],financial=Object.values(d.positions).filter(x=>x.books[k]&&x.industry.startsWith('J'));
+  const value=financial.reduce((s,r)=>s+r.books[k].value,0),loss=Math.round(value*shock/100);
+  return '<div>'+esc(a.name)+'<b>−'+yuan(loss)+' 元</b><small>'+financial.length+' 只 · 占总资产 '+pct(value/a.equity)+' · 变动后盈亏 '+sign(a.pnl-loss)+yuan(a.pnl-loss)+' 元</small></div>';
+ }).join('');
+}
+$('shock').addEventListener('change',stress);stress();
+$('decision').innerHTML='<b>只看最后两轮。</b> 两轮沪深 300 都低于 <b>'+quoteLow+'</b>，并且每轮至少 <b>'+C.breadth+' 只</b>持仓低于周一收盘，才检查组内是否一起转弱。仅触碰低点不算。';
+$('trialIntro').textContent='原账户均持有。新提出的对照规则尚未经过历史验证，只比较减仓和不减仓的结果。';
+const cases={
+ mixed:['维持持仓','指数在 '+quoteLow+' 至 '+quoteHigh+' 区间内，或指数与持仓方向不一致、未连续两轮达到门槛。副本也保持原仓。'],
+ weak:['只对转弱组试算减仓','两轮指数均低于 '+quoteLow+'，每轮至少 '+breadth+' 只持仓下跌。量价组三只中至少两只、金融组八只中至少六只，要在两轮中持续转弱。两组各自判断。'],
+ strong:['继续持有，不追高','两轮指数均高于 '+quoteHigh+'，每轮至少 '+breadth+' 只持仓上涨。保留已有强势股，不因一次突破扩大仓位。'],
+ missing:['跳过本次对照','缺失或过期报价可能制造假信号。保留账户原状，标记原因，不能把缺失记录当作涨跌或成交。']
+};
+
+for(const k of ['price','combined']){
+ const group=g[k],box=document.createElement('div');
+ box.className='group';box.id='group-'+k;
+ box.innerHTML='<h3>'+esc(accounts[k].name)+(k==='price'?' · 浮盈前三':' · 金融股')+'</h3><small>同一批至少 '+group.threshold+' 只连续两轮转弱</small><div class="legend"><span>假设转弱</span><span>周一收盘</span><span>持有股数</span><span>试减股数</span></div>'+
+ group.rows.map(r=>'<label class="option"><span><input type="checkbox" checked aria-label="'+esc(r.name)+'连续两轮转弱">'+esc(r.name)+'</span><span>'+yuan(r.close)+'</span><span>'+r.qty+'</span><b>0</b></label>').join('')+
+ '<div class="result" aria-live="polite"></div>';
+ $('calculator').appendChild(box);
+ function renderGroup(){
+  const rows=Array.from(box.querySelectorAll('.option'));
+  const count=rows.filter(x=>x.querySelector('input').checked).length;
+  const active=count>=group.threshold;
+  let total=0,fees=0;
+  for(const [i,node] of rows.entries()){
+   const r=group.rows[i],pick=active&&node.querySelector('input').checked;
+   node.querySelector('b').textContent=pick?r.reduce:0;
+   if(pick){total+=r.gross;fees+=r.fee}
+  }
+  box.querySelector('.result').innerHTML=count+' / '+rows.length+' 只转弱 · '+(active?'试减 '+yuan(total)+' 元<small>估算费用 '+yuan(fees)+' 元，按每只一笔计算</small>':'未达到条件，试减 0 元');
+ }
+ box.addEventListener('change',renderGroup);renderGroup();
+}
+function choose(state){
+ for(const btn of document.querySelectorAll('[data-state]'))btn.setAttribute('aria-pressed',String(state===btn.dataset.state));
+ $('case').dataset.mode=state;$('case').innerHTML='<b>'+cases[state][0]+'</b>'+cases[state][1];
+ $('calc').hidden=state!=='weak';
+}
+for(const btn of document.querySelectorAll('[data-state]'))btn.addEventListener('click',()=>choose(btn.dataset.state));
+choose("mixed");
+const n=d.news,flow=d.funding,fx=flow.meta;
+const label=x=>({"-1":"持续偏弱","0":"方向不一","1":"持续偏强","2":"数据不足"})[String(x)];
+const fundingText=r=>r.share===null?'融资数据不足':'融资买入占比 '+pct(r.share)+' · '+label(r.credit);
+const recent=g.price.rows,matched=Object.keys(flow.rows).filter(c=>flow.rows[c].both);
+const weakCount=recent.filter(v=>flow.rows[v.code].pressure===-1).length;
+const co=d.leaders;
+$('overlap').innerHTML='三只都与<b>印制电路板（PCB）</b>产业链有关，占量价组总资产 '+pct(g.price.value/accounts.price.equity)+'。近 '+co.n+' 个交易日里，三只一起下跌 <b>'+co.down+' 天</b>，一起上涨 '+co.up+' 天。若只这三只同时跌 3%，其余不动，量价组将减少约 '+yuan(g.price.value*.03)+' 元。';
+const fourth=d.positions['603228'].books.price;
+$('industryRisk').innerHTML='再算上直接生产电路板的<a href="https://www.kinwong.com/about.html" target="_blank" rel="noopener noreferrer">景旺电子</a>，四只合计占量价组资产 <b>'+pct((g.price.value+fourth.value)/accounts.price.equity)+'</b>，贡献首日净浮盈的 <b>'+pct((g.price.pnl+fourth.pnl)/accounts.price.pnl)+'</b>。景旺电子只作风险观察，减仓试算仍只看浮盈前三。';
+$('corr').textContent=co.first+' 至 '+co.last+'，按每日收盘较当日前收参考价的涨跌幅计算相关系数。'+co.pairs.map(z=>d.positions[z.a].name+'和'+d.positions[z.b].name+'为 '+num(z.correlation)).join('，')+'。数值越接近 1，历史波动越同步，未来可能改变。';
+$('flowText').textContent='近 20 个交易日里，'+weakCount+' 只量价偏弱。单日上涨仍缺少持续买入的证据。下方从左到右每格代表连续 5 个交易日。';
+$('leaders').innerHTML=recent.map(r=>{
+ const f=flow.rows[r.code];
+ return '<div class="pulse"><b>'+esc(r.name)+'　<span class="'+tone(r.change)+'">'+sign(r.change)+pct(r.change)+'</span></b><div class="pulseBar">'+f.blocks.map(k=>'<span class="'+(k===-1?'cold':k===1?'hot':'')+'">'+(k===null?'缺':k===-1?'弱':k===1?'强':'分化')+'</span>').join('')+'</div><small>周一成交额为此前 20 日均值的 '+pct(r.liquidity)+'</small><small>'+fundingText(f)+'</small></div>';
+}).join('');
+$('flowDetail').textContent='沪深 300 中，'+fx.positive+' 只量价持续偏强，有完整融资数据的共 '+fx.covered+' 只。'+fx.both+' 只同时满足量价偏强、融资参与偏高及剔除异常日后仍偏高，其中持有 '+matched.map(c=>d.positions[c].name).join('、')+'。这几只均有融资余额核对警报。另一项更严格的检验要求四段都强且任意去掉一天后仍达标，'+fx.eligible+' 只可比股票中通过 '+fx.strict_pair+' 只。均只作观察。';
+$('newsTime').textContent='截至 '+clock(n.proofs.recent.through)+'，在巨潮资讯查到近期 '+n.proofs.recent.rows+' 条沪深 300 成分股公告，涉及当前持仓 '+n.proofs.recent.held+' 条。含早期补查共 '+n.rows.length+' 条，已留存 '+n.archived+' 份原文。部分公告标注 12 月 29 日，在 28 日采集时已可见，以下按本机实际收到时间核查。';
+$('stories').innerHTML=n.notes.map(r=>'<article class="story"><h3>'+esc(d.positions[r.code].name)+'<small>'+esc(r.title)+'</small></h3><div><p>'+esc(r.detail)+'</p><div class="docs">'+r.sources.map((v,i)=>article(v,'公告原文'+(r.sources.length>1?' '+(i+1):'')+' · '+v.date.slice(5)+' ↗')).join('')+'</div></div></article>').join('');
+const stocks=Object.values(d.positions).sort((a,b)=>b.change-a.change||a.code.localeCompare(b.code));
+function search(){
+ const q=$('query').value.trim().toLowerCase();
+ const rows=stocks.filter(s=>(s.name+' '+s.code).toLowerCase().includes(q));
+ $('found').textContent='找到 '+rows.length+' / '+C.total+' 只。按周一涨跌幅排序。12 月 25–29 日查全部标题，12 月 1–24 日补查“实施”和“限售”。未检出不等于没有事件。';
+ $('positions').innerHTML=rows.map(r=>{
+  const links=n.rows.filter(a=>a.code===r.code);
+  const info=Object.entries(r.books).map(([k,b])=>esc(accounts[k].name)+' '+b.qty+' 股，浮盈亏 '+sign(b.pnl)+yuan(b.pnl)+' 元').join('　/　');
+  return '<details'+(rows.length===1?' open':'')+'><summary>'+esc(r.name)+'　'+esc(r.code)+'<small>收盘 '+yuan(r.close)+' · <b class="'+tone(r.change)+'">'+sign(r.change)+pct(r.change)+'</b> · '+links.length+' 条</small></summary><p>'+info+'</p><p>开盘 '+yuan(r.opening)+'　最低 '+yuan(r.low)+'　最高 '+yuan(r.high)+'</p><p>近 20 日量价'+label(flow.rows[r.code].pressure)+'　·　'+fundingText(flow.rows[r.code])+(flow.rows[r.code].balance_alert?'　·　融资余额待核':'')+'</p>'+
+  (links.length?'<ul>'+links.map(x=>'<li>'+article(x,x.title)+(x.local?'　<a target="_blank" rel="noopener noreferrer" href="../'+esc(x.local)+'">本机原件</a>':'')+'<small>公告标注 '+x.date+'　本机首次查到 '+clock(x.first_seen)+'</small></li>').join('')+'</ul>':'<small>本轮检索范围未见对应标题。</small>')+'</details>';
+ }).join('');
+ $('positions').scrollTop=0;
+}
+$('query').addEventListener('input',search);search();
+$('version').textContent=' 生成于 '+clock(d.asof)+(d.sealed?'，对照规则校验值 '+d.sealed.digest.slice(0,12)+'。':'。');
+</script></body></html>

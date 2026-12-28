@@ -1,0 +1,8 @@
+# Keep byte-checked source and model definitions stable on macOS and Windows.
+* text=auto eol=lf
+*.command text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.jpg binary
+*.ico binary

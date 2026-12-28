@@ -1,0 +1,55 @@
+<div id="home" class="home">
+<div class="homeTop"><div class="homeFrame">
+<div><div class="homeCap">沪深 300　 /　 本机虚拟账户</div><h1>A 股量化系统</h1><p>三组独立模拟　·　按周调仓　·　普通 A 股 T+1</p></div>
+<div class="liveBox"><a id="liveLink" href="http://127.0.0.1:8769/">打开实时模拟盘 <span aria-hidden="true">↗</span></a><small>持仓、行情与盈亏随服务更新</small></div>
+</div></div>
+<div class="homeFrame homeLinks">
+<a class="sessionPlan" id="nextSessionLink" href="plan_20261229.html"><b>12 月 29 日模拟策略</b><span>原仓持有　·　转弱情景推演　·　持仓公告</span><strong aria-hidden="true">→</strong></a>
+<details class="strategyGuide" id="strategy">
+<summary><strong>模拟盘如何选股和买卖？</strong><span>AI 量价、AI 多因子、低波动趋势</span></summary>
+<div class="guideBody">
+<p>每周最后一个交易日收盘后，在沪深 300 中筛选交易正常、成交活跃的股票。三组各有 100 万元虚拟本金，分别排名、独立记账。两个 AI 模型用历史数据学习，判断未来 20 个交易日哪些股票可能表现靠前。</p>
+<div class="guideCases">
+<div><h3>AI 量价</h3><p>看股价涨跌、成交量、波动等 158 项特征，寻找相对强势的股票。</p><small>首轮排名第一　鼎泰高科</small></div>
+<div><h3>AI 多因子</h3><p>在量价基础上再看买卖压力、估值、同行表现和市场环境，共 181 项输入。</p><small>首轮排名第一　光大银行</small></div>
+<div><h3>低波动趋势</h3><p>低波动占 60%，中期趋势占 40%。沪深 300 未站上 120 日均线时，仓位上限减半。</p><small>首轮排名第一　长江电力</small></div>
+</div>
+<p class="guideExample"><b>首轮例子</b>　按 2026 年 12 月 25 日收盘数据，光大银行的量价排名第 6，多因子排名第 1，低波动趋势排名第 15。排名只表示相对顺序。12 月 28 日三组分别买入 19、20、20 只股票。</p>
+<dl><dt>何时交易</dt><dd>下一交易日 09:30 至 10:00 尝试调仓。平时更新行情与盈亏，每周重排一次。新买入的股票当天不可卖。</dd>
+<dt>如何换股</dt><dd>每组最多 20 只，同一细分行业最多 4 只。优先保留仍在前 60 名的原持仓，再按排名补齐。符合条件的原持仓可能保留多周。</dd>
+<dt>如何控风险</dt><dd>制定计划时，回撤越深，可用仓位越低。回撤触及 25% 后停止新增买入，下次制定计划时尝试退出。实际回撤仍可能超过 25%。</dd>
+<dt>研究中的功能</dt><dd>融资数据、大模型公告分析和牛熊自动切换仍在研究。量价可以提示买卖压力，无法确认具体资金的净流入。</dd></dl>
+</div>
+</details>
+<nav class="homeGrid" aria-label="常用功能和研究模块">
+<section><h2>模拟交易</h2>
+<a id="entryLink" href="system_review.html#entries" class="homeMain">查询持仓买入时间 <span>→</span></a>
+<a id="reviewLink" href="system_review.html">交易体检与风险</a>
+<a id="forwardLink" href="forward.html">模拟盘离线快照</a>
+<a id="compareLink" href="paper_compare.html">同花顺离线对账</a>
+<a href="system_review.html#controls">减仓效果对照</a>
+</section>
+<section><h2>市场与行业</h2>
+<a id="cycleLink" href="market_cycle.html" class="homeMain">牛熊判断 <span>→</span></a>
+<a id="sectorLink" href="market_cycle.html#industry">行业与板块指数</a>
+<a id="rotationLink" href="rotation.html">行业轮动</a>
+<a id="breadthLink" href="breadth.html">市场广度</a>
+<a id="regimeLink" href="regime.html">市场环境识别</a>
+</section>
+<section><h2>选股与因子</h2>
+<a id="flowLink" href="flow.html" class="homeMain">资金与多因子选股 <span>→</span></a>
+<a id="alphaLink" href="alpha.html">Alpha 因子研究</a>
+<a id="p0Link" href="p0.html">资金与量价复核</a>
+<a id="labLink" href="p0lab.html">选股与成本对照</a>
+<a id="adaptLink" href="adapt.html">行情与策略对照</a>
+</section>
+<section><h2>公告与策略验证</h2>
+<a id="surpriseLink" href="surprise.html" class="homeMain">AI 业绩超预期 <span>→</span></a>
+<a id="noticesLink" href="notices.html">公告阅读与原文</a>
+<a id="qualityLink" href="quality.html">AI 选股检验</a>
+<a id="growthLink" href="growth.html">两年翻倍检验</a>
+<a href="quxian.html">ETF 策略验证</a>
+</section>
+</nav>
+<p class="homeHint"><b>使用提示</b>　买入时间查询和交易体检保留首日记录。后续成交请在实时模拟盘看「持仓与成交」。如服务已停止，双击本机项目里的「启动模拟盘.command」。</p>
+</div></div>

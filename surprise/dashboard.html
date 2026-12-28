@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>业绩超预期研究 · 沪深 300</title>
+<style>
+__STYLE__
+:root{--coral:#b04d37;--aqua:#007367;--pale:#eef7f5}
+body{background:#edf3f4}
+button{line-height:1.45}
+#review{margin-top:14px;scroll-margin:15px}
+#examBox{scroll-margin:20px}#examResult{margin-top:10px;font-size:14px;max-height:355px;overflow:auto}#reply,#examReply{display:block;resize:vertical;width:100%;border:1px solid #bdced4;background:#f9fbfc;border-radius:10px;padding:12px;margin:12px 0;font:14px/1.55 ui-monospace,monospace;color:#19363b}
+#reviewOutput{overflow-wrap:anywhere;font-size:14px;max-height:390px;overflow:auto;margin-top:9px}
+#reviewOutput a{white-space:nowrap}
+#webResult{margin:12px 0 18px}
+#webResult .webtitle{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:8px 0}
+#webResult .webtitle strong{font-size:21px;letter-spacing:-.02em;color:#007264}
+#webResult .webtitle span{color:var(--muted);font-size:13px}
+#scoreTable .onlineRow{background:#ecf8f6}
+#webRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,315px),1fr));gap:0 24px;max-height:410px;overflow-y:auto;padding:0 10px 0 0}
+#webRows article{padding:12px 0;border-bottom:1px solid var(--line);min-width:0;font-size:14px}
+#webRows article p{margin:5px 0;overflow-wrap:anywhere;line-height:1.65}
+#webRows article small{display:block;color:var(--muted)}
+#webRows article a{font-weight:600;font-size:13px;white-space:nowrap}
+#webRows .additional{color:#8a490d}
+#trialDifferences .scroller{max-height:385px;margin-top:6px}
+#trialDifferences td{font-variant-numeric:tabular-nums}
+#trialDifferences td.issue{background:#fff7ec;color:#904e0e}
+#webResult .guide{margin:8px 0}
+#webResult details{padding:6px 0}
+#webResult .line{margin-bottom:10px}
+#webRows .spread{flex-wrap:wrap;gap:5px}
+#webRows article{scroll-margin-top:120px}
+#webResult summary{scroll-margin-top:110px}
+[data-packet]{font-size:13px}
+[data-packet]+button{font-size:13px}
+[data-packet]:disabled{opacity:.6}
+.wrap,main{max-width:1280px}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:20px}
+header .right{font-size:12px;color:#b9d5dd;text-align:right}
+header .right strong{font-variant-numeric:tabular-nums;font-size:17px;color:#fff;font-weight:550;display:block}
+header .links{gap:22px}
+nav a{font-size:13px}
+.topstats{padding:20px 4px;display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;margin-bottom:14px}
+.topstats>div{padding:0 22px}
+.topstats>div+div{border-left:1px solid var(--line)}
+.topstats b{display:block;font-size:clamp(26px,2.3vw,34px);font-weight:620;line-height:1.42;letter-spacing:-.025em}
+.topstats b small{font-size:18px;font-weight:450;letter-spacing:0}
+.topstats span{font-size:13px;color:var(--muted);display:block}
+.topstats i{font-style:normal;color:var(--muted);font-size:12px}
+.tabs{display:flex;align-items:center;gap:6px;margin:20px 0 17px;border-bottom:1px solid #cedce0}
+.tabs button,.tabs button[aria-pressed=true]{font-size:16px;font-weight:600;white-space:nowrap;background:none;border:0;border-radius:0;color:var(--muted);margin-bottom:-1px;padding:9px 19px 12px;border-bottom:3px solid transparent}
+.tabs button[aria-pressed=true]{color:var(--teal);border-bottom-color:var(--teal)}
+.tabs button:hover:not(:disabled){color:var(--teal);background:none}
+.panel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:16px;align-items:start}
+.card{padding:22px 23px}
+.group{display:flex;align-items:center;flex-wrap:wrap;background:var(--soft);border-radius:9px;padding:3px;gap:3px}
+.group button{padding:6px 12px;border-color:transparent;font-weight:570;font-size:13px;background:transparent;color:var(--muted)}
+.group button[aria-pressed=true]{background:white;color:var(--teal);border-color:#cbdbdf;box-shadow:0 1px 3px #0f51500e}
+.lead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.caption,.micro{font-size:13px;color:var(--muted)}
+.caption{margin:10px 0 15px}
+.hint{padding:12px 15px;background:#edf5f6;border-radius:10px;color:#355a69;line-height:1.65;font-size:13px}
+.hint em{font-style:normal;color:var(--teal);font-weight:640}
+.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:13px}
+.filters input[type=search]{flex:1 1 150px;min-width:80px}
+.filters select{font-size:13px}
+#library .filters input[type=search]{flex-basis:215px}
+#library .include{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:#19564c;white-space:nowrap;cursor:pointer}
+#library .include input{width:16px;height:16px;accent-color:var(--teal)}
+#library .excerpt{line-height:1.6;color:#426175;overflow-wrap:anywhere;margin-top:4px}
+#library mark{background:#ffecb1;color:#58390b;padding:0 1px;border-radius:2px}
+@media(max-width:520px){#compare .filters input[type=search],#library .filters input[type=search]{flex-basis:100%}}
+.filters input,.filters select,.filters button{height:38px;line-height:1.3}
+.quick{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:12px}
+.quick button{border-radius:18px;font-size:12px;padding:5px 10px}
+.quick b{font-size:13px;margin-left:4px}
+.rows{margin-top:10px}
+.item{display:grid;grid-template-columns:1.1fr .95fr .9fr;align-items:center;gap:10px;width:100%;border:0;border-radius:0;border-top:1px solid #e6edef;text-align:left;padding:12px 11px;font-weight:500;min-height:66px}
+.item[aria-pressed=true],.item[aria-pressed=true]:hover{background:var(--pale);color:var(--ink);box-shadow:inset 3px 0 var(--teal);border-radius:4px}
+.item strong{font-size:15px;font-weight:620}
+.item small{display:block;color:var(--muted);font-size:12px;margin-top:3px;font-weight:430}
+.item .amount{text-align:right;font-size:14px}
+.item .badge{justify-self:end}
+.badge{display:inline-flex;font-size:12px;padding:4px 9px;border-radius:6px;color:#4e6376;background:#edf1f4;align-items:center;font-weight:600;white-space:nowrap}
+.above{color:var(--coral);background:#ffede6}.below{color:var(--teal);background:#ddf2eb}
+.mixed{color:#8f5719;background:#fff3e2}.inside{color:#385f8b;background:#e9f2fe}
+.tone{color:var(--teal)}
+.pager{padding-top:14px;display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.pager button{padding:5px 11px;font-size:13px}
+.detailHead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.detailHead h2{font-size:22px}.detailHead small{font-weight:450;margin-left:8px}
+.detailHead .badge{font-size:14px}
+.detailHead a{font-size:13px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:18px 0 12px}
+.nums b{display:block;font-size:clamp(18px,1.6vw,25px);font-weight:630;line-height:1.5}
+.ruler{padding:13px 18px;background:#f6f9fa;border:1px solid #e4ebee;border-radius:11px;margin:12px 0 16px}
+.chart{position:relative;height:77px;margin:7px 1px 4px}
+.chart:before{content:"";background:#cedde1;width:100%;height:2px;position:absolute;top:43px}
+.band,.span,.lineMark,.capLabel,.tlo,.thi,.tzero{position:absolute}
+.band{background:#d7e7f3;height:36px;top:25px;border-radius:4px}
+.span{height:12px;min-width:4px;top:37px;border-radius:5px;background:#097a70;box-shadow:0 0 0 1.5px white}
+.lineMark{border-left:2px dashed #3c658b;top:22px;height:43px}
+.capLabel{font-size:12px;top:0;color:#315d88;font-weight:570;transform:translateX(-50%);white-space:nowrap}
+.tlo,.thi,.tzero{bottom:-4px;font-size:11px;color:var(--muted)}.tlo{left:0}.thi{right:0}.tzero{transform:translateX(-50%)}
+.tzero:before{position:absolute;content:"";width:1px;height:22px;background:#748c9c;bottom:20px;left:50%}
+.keyrow{font-size:12px;color:var(--muted);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+.keyrow span:before{display:inline-block;content:"";width:15px;height:8px;border-radius:3px;background:#097a70;margin-right:5px}
+.keyrow span+span:before{background:#d7e7f3}
+.desc{font-size:14px;line-height:1.7;margin:8px 0 12px}
+.block{margin-top:15px;padding-top:15px;border-top:1px solid var(--line)}
+.block .scroll{margin-top:10px}
+.tiny td,.tiny th{font-size:12px;padding:8px 10px}
+.tiny td:first-child{white-space:normal;min-width:106px}
+.list{margin:9px 0 0}.list div{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.list dt{align-self:center}.list dd{font-weight:550;text-align:right;font-size:14px}
+.quote{border-left:3px solid #69b5a3;padding-left:10px;font-size:14px;margin:9px 0}
+.rets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 6px}
+.rets div{border:1px solid var(--line);padding:9px 10px;border-radius:10px}
+.rets b{display:block;font-weight:620;font-size:19px}.rets small{font-size:12px}
+.pos{color:var(--coral)}.neg{color:var(--teal)}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+.shelf>*{min-width:0}
+.barlist{margin:18px 0}
+.barRow{display:grid;grid-template-columns:86px minmax(70px,1fr) 80px;column-gap:12px;align-items:center;border-top:1px solid #edf1f2;padding:12px 0}
+.barRow b{text-align:right;font-weight:580}.barRow small{display:block}
+.track{background:#f0f5f6;height:20px;position:relative;border-radius:4px}
+.track:before{width:1px;position:absolute;left:50%;content:"";height:26px;top:-3px;background:#a4bac4}
+.track i{position:absolute;height:14px;top:3px;border-radius:3px;background:#148776}
+.track i.hot{background:#c16249}
+.outliers{scroll-margin:16px}.outliers .line{gap:6px 15px;margin-top:10px}.outliers .line b{font-size:16px;font-weight:630}
+.eventPlot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:32px;margin:11px 0}
+.eventPlot button{width:100%;border:1px solid transparent;border-top-color:#e5edef;border-radius:0;padding:7px 3px;display:grid;align-items:center;grid-template-columns:82px minmax(35px,1fr) 66px;gap:12px;text-align:left}
+.eventPlot button:hover{background:#f5fbf8}.eventPlot button b{text-align:right;font-size:14px}.eventPlot small{display:block;font-size:11px}.eventPlot .track{height:13px}.eventPlot .track:before{height:19px}.eventPlot .track i{height:9px;top:2px}
+@media(max-width:880px){.eventPlot{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:430px){.eventPlot button{grid-template-columns:75px minmax(38px,1fr) 55px;gap:7px}}
+.empty{display:flex;align-items:center;justify-content:center;text-align:center;color:var(--muted);font-size:14px;min-height:160px;padding:22px}
+.guide{font-size:13px;color:var(--muted);margin-top:15px}
+.mini{font-size:12px;margin-bottom:6px;color:var(--teal);font-weight:600}
+.stamp{font-weight:500;white-space:nowrap}
+details a,.block a{font-size:13px}
+.alignLeft{text-align:left}
+.scroller{margin:12px 0}
+.library td.title{text-align:left;white-space:normal;min-width:235px;max-width:396px}
+.library .title small{display:block}
+.library td,.library th{padding:10px}
+.library td{font-size:13px}
+#proofCard{border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0;background:#f6fafa;scroll-margin:18px;overflow-wrap:anywhere}
+#proofCard .shelf{gap:14px;margin:12px 0}
+#proofCard strong{display:block;font-size:16px;line-height:1.55;font-weight:610}
+#proofCard .guide{margin:7px 0 0}
+#proofCard .spread{flex-wrap:wrap;gap:8px}
+#wlist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.insight{border:1px solid var(--line);border-radius:11px;padding:14px 16px;min-width:0}
+.insight .spread{gap:5px;flex-wrap:wrap}
+.insight b{font-size:19px;font-weight:610;line-height:1.7}
+.insight .label{font-size:13px;color:var(--muted);margin:7px 0}
+.insight .caption{font-size:13px;line-height:1.7;margin:6px 0}
+.insight footer{margin:10px 0 0;border-top:1px solid var(--line);padding:10px 0 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.insight button{padding:3px 0}
+#watch .lead{flex-wrap:wrap;gap:8px}
+#watch .guide code{color:#24475a;overflow-wrap:anywhere}
+@media(max-width:1000px){#wlist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){#wlist{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.panel,.shelf{grid-template-columns:1fr}.topstats>div{padding:0 14px}.intro{display:block}header .right{display:none}.card{padding:18px}}
+@media(max-width:680px){
+header .links{gap:11px}nav .brand{letter-spacing:.02em}.tabs{gap:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:12px}.tabs button,.tabs button[aria-pressed=true]{font-size:clamp(11px,3.35vw,14px);padding:9px 0;white-space:nowrap}.topstats{grid-template-columns:1fr 1fr;padding:0}
+.topstats>div{padding:10px 13px}.topstats>div:nth-child(3){border-left:none}.topstats>div:nth-child(n+3){border-top:1px solid var(--line)}.topstats b{font-size:23px}.topstats b small{font-size:15px}.topstats i{font-size:11px}
+.card{padding:15px 12px}.group button{padding:7px 11px}.lead{gap:9px}.item{gap:4px;padding:11px 6px;grid-template-columns:1.1fr 1fr .75fr}.item .amount{font-size:12px}.item strong{font-size:14px}.item small{font-size:11px}.item .badge{padding:4px 6px;font-size:11px}
+.nums{gap:8px}.badge{padding:4px 7px}.detailHead h2{font-size:19px}.detailHead small{font-size:12px}.quick{gap:6px}.quick button{font-size:12px;padding:5px 7px}.rets div{padding:7px}.rets b{font-size:16px}.chart{margin-top:10px}
+}
+@media(max-width:410px){#modes{width:100%;display:grid;grid-template-columns:1fr 1fr}#modes button{font-size:13px}}
+</style></head><body>
+<header><div class="wrap"><nav><div class="brand"><svg width="24" height="23" viewBox="0 0 24 23" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M2 17l6-8 5 4 9-11M14 2h8v8M2 21h20"/></svg>沪深 300 研究　/　五期</div>
+<div class="line links"><a href="index.html">总览</a><a href="regime.html">市场环境</a><a href="rotation.html">行业轮动</a><a href="notices.html">公告阅读</a><!--QUALITY--></div></nav>
+<div class="intro"><div><h1>AI 业绩超预期</h1><p>公告公布的利润，比当时能预期的高多少？用原文、事前预测和后续行情逐项核对。</p></div>
+<div class="right">本地研究快照<strong id="stamp"></strong>仅研究 · 未连接交易</div></div></div></header>
+<main>
+<section class="card topstats" id="topstats" aria-label="研究范围"></section>
+<div class="tabs" id="tabs" aria-label="页面导航"><button data-tab="compare" aria-pressed="true">业绩对比</button><button data-tab="history">历史表现</button><button data-tab="library">公告库</button><button data-tab="watch">前瞻跟踪</button><button data-tab="audit">模型核验</button></div>
+<section id="compare" class="page"><div class="panel">
+<div class="card"><div class="lead"><h2>选择公告</h2><div id="modes" class="group"></div></div>
+<p id="intro" class="caption"></p>
+<div class="filters"><input id="search" type="search" aria-label="按代码或公司筛选" placeholder="代码、公司名或公告编号"><select id="cohort" aria-label="样本范围"></select><select id="market" aria-label="公告前市场状态"></select><button id="clear">重置</button></div>
+<div class="quick" id="directions" aria-label="判断结果"></div>
+<div class="spread caption" id="matched" aria-live="polite"></div>
+<div id="cases" class="rows"></div><div id="pager" class="pager"></div>
+<details><summary>判断规则和数据边界</summary>
+<p>全页使用累计归母净利润，金额以人民币亿元显示。预告是区间，精确到分后先比较两端。容差取参考金额绝对值的 10% 与 1,000 万元中较大者。只有整个区间越过上界或下界，才判断超预期或低于预期。亏损按负数比较。</p>
+<p>机构预期来自公开研报样本，每家机构只保留近 120 天内且至少提前 7 天发布的最新一份，最多 5 家，至少 3 家可核实才取中位数。样本无法代表全部市场。模型预期单独训练。指引兑现用最早能核实的后续快报或财报与公司之前的预告比较。</p>
+<p>可选案例包含非成分股对照。历史表现只统计当时的沪深 300 成分股。数据属于事后归档，无法确认每份文件精确的首发时刻。快报以首次披露的单一数值进行比较，与区间预告分开统计。本页的每项结论都只用于研究。</p></details></div>
+<div id="detail" class="card" tabindex="-1" aria-live="polite"></div></div></section>
+<section id="history" class="page" hidden><div class="card"><div class="lead"><h2>公告之后，股价有没有跑赢？</h2><div id="lengths" class="group"></div></div>
+<p class="caption">披露日之后首个交易日收盘作为起点。个股区间涨跌幅减去沪深 300 全收益指数同期涨跌幅，得到相对表现。</p>
+<div class="filters"><select id="scope" aria-label="历史分组方式"></select><select id="stat" aria-label="历史统计指标"><option value="mean">事件等权平均</option><option value="median">事件中位数</option><option value="date_mean">交易日等权平均</option></select></div>
+<div id="results"></div><div id="vintages" class="block"></div></div><div class="card gap" id="forecastScore"></div></section>
+<section id="library" class="page" hidden>
+<div id="libraryModes" class="group"><button data-lib="notices" aria-pressed="true">预告与快报</button><button data-lib="annual" aria-pressed="false">年报摘要</button><button data-lib="links" aria-pressed="false">来源对照</button></div>
+<div id="noticesPanel" class="card gap"><div class="lead"><h2>历史公告库</h2><div><a href="surprise_annual.csv" download>年报摘要 CSV</a>　<a href="surprise_conflicts.csv" download>金额差异 CSV</a>　<a href="surprise_catalog.csv" download>完整目录 CSV</a></div></div>
+<p id="catalogHead" class="caption"></p>
+<div class="filters"><input type="search" id="q" aria-label="代码、名称、标题或公告编号" placeholder="代码、名称、标题或公告编号">
+<label class="include"><input type="checkbox" id="includeBody">同查公告正文</label>
+<select id="kind" aria-label="文件类型"></select><select id="proof" aria-label="核验状态"></select>
+<label class="micro">截至披露日 <input type="date" id="asof"></label><button id="resetCatalog">重置</button></div>
+<div id="catalogSummary" class="caption" aria-live="polite"></div>
+<div id="proofCard" aria-live="polite" hidden></div>
+<div class="scroller"><table class="library"><thead><tr><th>披露日</th><th class="left">证券</th><th class="left">标题与报告期</th><th>原件状态</th><th>文件</th><th>研究</th></tr></thead><tbody id="catalog"></tbody></table></div>
+<div id="cpager" class="pager"></div>
+<p class="guide">日期筛选按披露日回看，只显示当时已披露的后续版本提示。原件状态反映当前存档的核验结果。点击对比后会单独展示事后表现。仅目录表示尚未下载正文，可点击“来源”查看。勾选“同查公告正文”可检索每份原件前 8 页提取的文字，换行与空格已去掉。扫描件、复杂表格可能漏字。采集时点和版本明细可通过本地数据库查询。</p></div>
+<div id="annualPanel" class="card gap" hidden>
+<div class="lead"><h2>年报摘要原件核对</h2><a href="surprise_annual.csv" download>下载核对明细</a></div>
+<p class="caption" id="annualHead"></p>
+<div class="filters"><input id="aq" type="search" placeholder="代码、名称、编号或利润原文" aria-label="年报代码、名称、编号或利润原文"><select id="annualYear" aria-label="财年"></select><select id="annualState" aria-label="年报核对状态"></select><button id="annualClear">重置</button></div>
+<p class="caption" role="status" id="annualCount"></p>
+<div class="scroller"><table class="library"><thead><tr><th>披露日</th><th class="left">证券</th><th>原件归母利润</th><th>财务表归母利润</th><th>核对结果</th><th>摘要原件</th><th>预告</th></tr></thead><tbody id="annualRows"></tbody></table></div>
+<div class="pager" id="apager"></div>
+<p class="guide">只检查固定机构样本有对应摘要的财年。原件按当年报表第一列取值，多种口径并列时排除明确的国际准则表。展示精度内表示差值不超过末位的一半。金额不同或日期不同需回到原件核对，不能仅凭差异判定是程序或数据错误。</p></div>
+<div id="linksPanel" class="card gap" hidden><div class="lead"><h2>财务记录能否找到对应公告？</h2><a download href="surprise_coverage.csv">下载逐条对照</a></div>
+<p class="caption">从财务数据源的预告和快报出发，按证券代码、报告期、披露日、公告类别四项核对。每条财务记录只记一次。日期与标题口径不一致、同日多份和缺失都单独列出。</p>
+<div class="shelf" id="linksSummary"></div>
+<div class="block"><div class="spread"><h3>原件和财务表不一致怎么办？</h3><a download href="surprise_conflicts.csv">查看所有差异</a></div><p class="caption" id="differences"></p></div>
+<p class="hint gap">即便已存齐检索到的原件，也可能有未检索到的标题，或在其他文件中披露的数字。匹配只能帮助核对来源，不能证明当时已经拿到这些数据。更正和修订单独保留。</p></div></section>
+<section id="watch" class="page" hidden><div id="future"></div>
+<div class="card gap"><div class="lead"><h2>公司跟踪表</h2><a href="surprise_updates.csv" download>下载公告及跟踪结果</a></div>
+<p class="caption">单位为亿元。用封存的模型预测作比较。只有首份公告的整个利润区间高于上界或低于下界时，才判定明显偏离。上下界是比较门槛，不代表利润会落在区间内。</p>
+<div class="filters"><input id="wq" type="search" placeholder="代码或公司名" aria-label="筛选跟踪公司"><select id="wstatus" aria-label="跟踪进度"></select><button id="wclear">重置</button></div>
+<p id="wcount" class="caption" aria-live="polite"></p><div id="wlist"></div><div id="wpager" class="pager"></div>
+<p class="guide">本页不会自动联网。后续在项目目录手动运行 <code>.venv/bin/python -s quant.py surprise refresh</code> 可补充公告与财报，完成后重新打开看板。遇到同日多份披露、封存前已披露或金额有分歧的记录，会标为待核或隔离。</p></div></section>
+<section id="audit" class="page" hidden><div id="checks"></div></section>
+<footer><span>第五阶段 · 探索性研究 · 无下单接口</span><div class="line"><a href="surprise_events.csv" download>事件与涨跌</a><a href="surprise_brokers.csv" download>机构预测</a><a href="surprise_estimates.csv" download>模型预测</a><a href="../PHASE5.md">方法说明</a></div></footer>
+</main>
+<script type="application/octet-stream" id="archive">__ARCHIVE__</script>
+<script type="application/json" id="data">__PAYLOAD__</script>
+<script>
+
+"use strict";
+const $=id=>document.getElementById(id), D=JSON.parse($("data").textContent), S=D.stats;
+const esc=v=>String(v??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const nf=n=>Number(n).toLocaleString("zh-CN");
+const fmt=(n,k=2)=>n==null?"—":(n/1e10).toLocaleString("zh-CN",{minimumFractionDigits:k,maximumFractionDigits:k});
+const pct=n=>n==null?"—":(n>0?"+":"")+(n*100).toFixed(2)+"%";
+const points=n=>n==null?"—":(n>0?"+":"")+(n*100).toFixed(2);
+const range=(a,b)=>a==null||b==null?"待核":a===b?fmt(a):`${fmt(a)} ～ ${fmt(b)}`;
+const cls=n=>n==null||!n?"":n>0?"pos":"neg";
+const entries=new Map(D.catalog.map(row=>[row[0],row]));
+const sessions=[5,20,60];
+const sequence=["above","inside","mixed","below","unknown"];
+const period=p=>p?p.slice(0,4)+({"03-31":" 一季度","06-30":" 半年度","09-30":" 前三季","12-31":" 年度"}[p.slice(-5)]||""):"待核实";
+const nameOf=m=>({statistical:"模型预期",flash:"首次快报",analyst:"机构预期",guidance:"指引兑现",seasonal:"最近同季基线",verified:"机构预期 · AI 读数通过"}[m]);
+const stamp=r=>`<span class="badge ${r}">${esc(D.directions[r])}</span>`;
+const stat=(a,b,c)=>`<div><span>${a}</span><b>${b}</b><i>${c}</i></div>`;
+$("stamp").textContent=D.asof;
+$("topstats").innerHTML=[
+ stat("历史公告索引",nf(S.catalog),`${S.first.slice(0,4)} 年起 · 预告及快报为主`),
+ stat("已存公告 PDF",nf(S.files),`${nf(S.proof["双源相符"]||0)} 份金额与数据源一致`),
+ stat("已定位的机构预测",nf(S.usable),`来自 ${nf(S.reports_on_disk)} 份研报原件`),
+ stat("可判断的机构案例",`${S.paired} <small>/ ${S.panel}</small>`,`其中 ${S.above} 份完整高于预期`)
+].join("");
+let mode="analyst",direction="valid",page=0,selection=null,catPage=0,lengthDays=20;
+const pageSize=7,libSize=14;
+const clean=v=>v.trim().toLowerCase().replace(/\s/g,"");
+function options(el,values,selected){$(el).innerHTML=Object.entries(values).map(([k,v])=>`<option value="${esc(k)}" ${k===selected?"selected":""}>${esc(v)}</option>`).join("")}
+function switches(el,options,selected,callback){
+ $(el).innerHTML=Object.entries(options).map(([k,v])=>`<button type="button" data-key="${esc(k)}" aria-pressed="${String(selected)===k}">${v}</button>`).join("");
+ $(el).querySelectorAll("button").forEach(b=>b.onclick=()=>callback(b.dataset.key))
+}
+function changeTab(id) {
+ for(const p of document.querySelectorAll(".page"))p.hidden=p.id!==id;
+ for(const b of $("tabs").querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.tab===id);
+}
+$("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>changeTab(b.dataset.tab));
+function pager(id,n,pos,size,go){
+ const max=Math.max(1,Math.ceil(n/size));
+ $(id).innerHTML=`<button ${pos<=0?"disabled":""}>上一页</button><span>第 ${pos+1} / ${nf(max)} 页</span><button ${pos>=max-1?"disabled":""}>下一页</button>`;
+ const buttons=$(id).querySelectorAll("button");buttons[0].onclick=()=>go(pos-1);buttons[1].onclick=()=>go(pos+1)
+}
+function fileLink(row){
+ const id=row[0],pdf=`https://static.cninfo.com.cn/finalpage/${row[1]}/${id}.${row[9]}`;
+ const local=row[8]&&/^data\/(?:surprise\/pdf|disclosures)\/\d{10}\.pdf$/.test(row[8]);
+ return `${local?`<a href="../${esc(row[8])}" target="_blank" rel="noopener noreferrer">本地 PDF</a> · `:""}<a href="${esc(pdf)}" target="_blank" rel="noopener noreferrer">来源 ↗</a>`
+}
+const modes={analyst:D.modes.analyst,statistical:D.modes.statistical,flash:D.modes.flash,guidance:D.modes.guidance};
+options("market",{all:"全部市场",偏强:"偏强",震荡:"震荡",偏弱:"偏弱",急跌或深回撤:"急跌或深回撤"},"all");
+function renderModes(reset=true){
+ if(reset)$("market").value="all";
+ switches("modes",modes,mode,k=>{mode=k;direction="valid";$("search").value="";page=0;selection=null;renderModes()});
+ $("intro").textContent=({analyst:"比较同年预告与公告前的机构预测。预期取样本中位数，至少需要 3 家机构。",statistical:"比较业绩预告与模型估计。模型只读当时可见的历史财报，独立于机构预测。",flash:"比较首份快报与事前模型估计。同一报告期如已有预告，或快报与财务表未在披露日对上，则不重复计入。",guidance:"比较先前公司指引和随后披露的业绩。按首次快报或正式财报核对，限定可核实版本。"})[mode];
+ if(reset)options("cohort",mode==="analyst"?{all:"全部样本",research:"21 份复核组",extension:"2025 财年扩展",history:"2021–24 财年扩展",member:"当时成分股",ai:"AI 金额通过"}:{all:"全部年份",...Object.fromEntries([...new Set(D.events.filter(e=>e.mode===mode).map(e=>e.date.slice(0,4)))].map(y=>[y,y+" 年披露"]))},"all");
+ list()
+}
+function list(){
+ const q=clean($("search").value),filter=$("cohort").value;
+ const group=D.events.filter(e=>{
+  if(e.mode!==mode||!clean(e.name+e.code+e.id).includes(q))return false;
+  if($("market").value!=="all"&&e.context?.state!==$("market").value)return false;
+  if(mode!=="analyst")return filter==="all"||e.date.startsWith(filter);
+  return filter==="all"||filter==="member"&&e.member||e.details.group===filter||filter==="ai"&&D.models[e.id]?.some(m=>m.accepted)
+ });
+ if(direction==="auto")direction=group.length&&!group.some(e=>e.eligible)?"unknown":"valid";
+ const scopes={valid:`可判断 <b>${group.filter(e=>e.eligible).length}</b>`};
+ for(const k of sequence){
+  const n=group.filter(e=>e.direction===k).length;
+  if(k!=="unknown"||mode==="analyst")scopes[k]=`${esc(D.directions[k])} <b>${n}</b>`;
+ }
+ switches("directions",scopes,direction,k=>{direction=k;page=0;selection=null;list()});
+ const rows=group.filter(e=>direction==="valid"?e.eligible:e.direction===direction);
+ page=Math.min(page,Math.max(0,Math.ceil(rows.length/pageSize)-1));
+ const items=rows.slice(page*pageSize,page*pageSize+pageSize);
+ const item=items.find(e=>e.key===selection)||items[0];
+ selection=item?.key;
+ $("matched").innerHTML=`<span>共 ${nf(rows.length)} 条 · 按披露日倒序</span><span>人民币亿元</span>`;
+ $("cases").innerHTML=items.length?items.map((e,i)=>`<button class="item" data-case="${i}" aria-pressed="${e.key===selection}"><span><strong>${esc(e.name)}</strong><small>${e.code} · ${period(e.period)}</small></span><span class="amount">${e.date}<small>${mode==="analyst"?`${e.details.count} 家机构`:`预期 ${fmt(e.expected)}`}</small></span>${stamp(e.direction)}</button>`).join(""):'<div class="empty">没有匹配的记录。可切换判断结果，或重置筛选。</div>';
+ $("cases").querySelectorAll("button").forEach(b=>b.onclick=()=>{
+   selection=items[Number(b.dataset.case)].key;
+   $("cases").querySelectorAll("button").forEach(t=>t.setAttribute("aria-pressed",t===b));
+   detail(items[Number(b.dataset.case)]);
+   if(matchMedia("(max-width:1000px)").matches)$("detail").scrollIntoView({block:"start"})
+ });
+ pager("pager",rows.length,page,pageSize,n=>{page=n;selection=null;list()});
+ detail(item)
+}
+function reset(){page=0;selection=null;list()}
+$("search").oninput=()=>{direction="auto";reset()};
+$("market").onchange=$("cohort").onchange=()=>{direction="auto";reset()};
+$("clear").onclick=()=>{direction="valid";$("search").value="";$("cohort").value="all";$("market").value="all";reset()};
+function plot(e) {
+ const {expected:x,threshold:t,low:a,high:b}=e;
+ const l=(e.details.guide_low??x)-t,h=(e.details.guide_high??x)+t;
+ const lo=Math.min(a,l),hi=Math.max(b,h),pad=(hi-lo)*.12;
+ const x0=lo-pad,x1=hi+pad,at=v=>100*(v-x0)/(x1-x0);
+ const zero=at(0)>13&&at(0)<87?`<span class="tzero" style="left:${at(0)}%">0</span>`:"";
+ const source=e.mode==="guidance"?"指引中点":"预期";
+ return `<div class="ruler"><div class="chart" role="img" aria-label="${source} ${fmt(x)}，容差区间 ${range(l,h)}，本次披露 ${range(a,b)}"><span class="tlo">${fmt(x0)}</span><span class="thi">${fmt(x1)}</span>${zero}
+ <span class="band" style="left:${at(l)}%;width:${at(h)-at(l)}%"></span><span class="lineMark" style="left:${at(x)}%"></span>
+ <span class="capLabel" style="left:${Math.max(19,Math.min(81,at(x)))}%">${source} ${fmt(x)}</span><span class="span" style="left:${at(a)}%;width:${at(b)-at(a)}%"></span></div>
+ <div class="keyrow"><span>本次披露</span><span>容差范围 ${range(l,h)}</span></div></div>`
+}
+function explain(e){
+ if(!e.eligible)return `${esc(e.explanation)}，保留原始记录，不给出方向。`;
+ const lower=(e.details.guide_low??e.expected)-e.threshold,upper=(e.details.guide_high??e.expected)+e.threshold;
+ const s=({above:`按最保守的下限算，仍高出容差上界 ${fmt(e.low-upper)} 亿元。`,
+ below:`即使取最高值，也比容差下界低 ${fmt(lower-e.high)} 亿元。`,
+ mixed:"披露区间跨过了判定边界，仅看中点可能误判。",
+ inside:"披露值全部落在容差内，暂时看不到明确的预期差。"})[e.direction];
+ return s+(e.expected<0?" 预期为负，少亏也可能高于预期。":"")
+}
+function kv(items){return '<dl class="list">'+items.map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")+'</dl>'}
+function panel(e){
+ const d=e.details;
+ if(e.mode==="statistical"||e.mode==="flash")return `<div class="block"><h3>模型当时知道什么</h3>${kv([["最近可见的同季利润",period(d.base_period)+" · "+fmt(d.base)+" 亿元"],["最近已知财报日期",d.latest_data],["重训截止",d.train_cutoff],["训练用公司季度",nf(d.train_n)],["改用最近同季基线",stamp(d.baseline_direction)]])}<p class="micro">梯度提升树按季度重训。未使用当期预告金额、股价或公告后的信息预测本期利润。</p></div>`;
+ if(e.mode==="guidance")return `<div class="block"><h3>公司先前给出的预告范围</h3>${kv([["公司预告日期",d.guide_date],["原始指引",range(d.guide_low,d.guide_high)+" 亿元"],["本次披露",d.kind==="flash"?"业绩快报":"正式财报"]])}<p class="micro">原件链接对应早先预告。后续归母净利润取自已归档的财务数据。</p></div>`;
+ const papers=D.papers[e.id]||[];
+ return `<div class="block"><div class="spread"><h3>预期从哪里来</h3><small>${esc(d.cohort)} · ${d.count} / ${papers.length} 家可用</small></div>
+ <p class="micro">检索期 ${d.start} 至 ${e.cutoff}，公告前留出 7 天。</p>
+ ${papers.length?`<div class="scroller"><table class="tiny"><thead><tr><th>机构与来源</th><th>发布日期</th><th>预测利润</th><th>依据</th></tr></thead><tbody>${papers.map(p=>`<tr><td><a target="_blank" rel="noopener noreferrer" href="https://pdf.dfcfw.com/pdf/H3_${esc(p.id)}_1.pdf${p.page?"#page="+p.page:""}">${esc(p.firm.replace(/(股份)?有限公司$/,""))} ↗</a></td><td>${p.day}</td><td>${fmt(p.profit)}</td><td>${p.profit!=null?"第 "+p.page+" 页 · "+esc(p.method):"已排除"}${p.archive?`<br><a href="../data/surprise/broker_pdf/${esc(p.id)}.pdf${p.page?"#page="+p.page:""}" target="_blank" rel="noopener noreferrer">本地原件</a>`:""}</td></tr>`).join("")}</tbody></table></div>`:"<p class='guide'>窗口内未检索到符合条件的机构研报。</p>"}
+ ${papers.filter(p=>p.reason).map(p=>`<p class="micro">${esc(p.firm)} · ${esc(p.reason)}</p>`).join("")}</div>`
+}
+
+function contextBlock(c){
+ const row=c.industry_rank?`第 ${c.industry_rank} / ${c.ranked} 名`:"本周未参评";
+ return `<div class="block"><div class="spread"><h3>公告前的市场和行业</h3><small>${c.signal} 收盘</small></div>
+ ${kv([["市场环境",esc(c.state)],["行业",esc(c.industry||"缺少可用分类")],["行业强度排名",row]])}
+ <p class="micro">采用 ${c.industry_date} 的行业分类。只展示公告前的完整周，未参与预期计算。</p></div>`
+}
+function originalResult(e){
+ const doc=D.annual?.[e.code+"-"+e.period];
+ if(!doc||doc.date<=e.date)return "";
+ const href=doc.file&&/^data\/surprise\/annual_pdf\/\d{10}\.pdf$/.test(doc.file)?
+  "../"+doc.file+(doc.page?"#page="+doc.page:""):
+  "https://static.cninfo.com.cn/finalpage/"+doc.date+"/"+doc.id+"."+doc.ext;
+ return `<div class="block"><div class="spread"><h3>当年年报摘要</h3><a class="annual-file" target="_blank" rel="noopener noreferrer" href="${esc(href)}">查看${doc.file?"本地":""}原件 ↗</a></div>
+ <p class="caption">${doc.date} 披露 · ${esc(doc.state)}${doc.standard?" · "+esc(doc.standard):""}${doc.page?" · 第 "+doc.page+" 页":""}</p>
+ ${doc.value?`<p class="desc">年报原文折算 ${esc(doc.value)} 元${doc.feed?"，本次财务表为 "+esc(doc.feed)+" 元":""}。</p>`:""}
+ ${doc.text?`<p class="micro">原文片段　${esc(doc.text)}</p>`:""}
+ <p class="micro">年报摘要用于独立核对。展示精度内表示差异不超过年报末位数字的一半。差异保留原值，未回填到事前预测。</p></div>`
+}
+function onlineReading(id){
+ const t=D.checks.web.rows.find(r=>r.id===id&&r.accepted);
+ if(!t)return "";
+ const record=D.quiz.web.answers[id],row=entries.get(id),p=t.proof;
+ const values=[...new Set([record.low,record.high])].map(z=>Number(z).toLocaleString("zh-CN",{maximumFractionDigits:6})).join(" ～ ");
+ const link=p&&row[8]&&/^data\/(?:surprise\/pdf|disclosures)\/\d{10}\.pdf$/.test(row[8])?`<a target="_blank" rel="noopener noreferrer" href="../${esc(row[8])}#page=${p.page}">原文第 ${p.page} 页 ↗</a>`:"";
+ return `<section class="block proEvidence"><div class="spread"><h3>ChatGPT 网页读数</h3><span class="badge inside">原件已核对</span></div>
+ <p class="caption">${period(record.period_end)} · 归母净利润 ${esc(values)} ${esc(record.unit)}</p>
+ ${p?`<div class="quote">“${esc(p.text)}”　${link}</div>`:""}
+ <p class="micro">${esc(D.checks.web.date)} 用 Pro 账户事后试读。原文核验只用于解释，未参与预期和历史分组。</p></section>`
+}
+function reasonBlock(id){
+ const notes=D.drivers?.[id]||[],row=entries.get(id);
+ if(!notes.length||!row)return "";
+ const file=row[8]&&/^data\/(?:surprise\/pdf|disclosures)\/\d{10}\.pdf$/.test(row[8])?"../"+row[8]:"";
+ return `<div class="block reasons"><div class="spread"><h3>公司如何解释业绩变化</h3><a download href="surprise_reasons.csv">下载摘录</a></div>
+ ${notes.map(x=>`<div class="quote"><strong>${esc(x.tag)}</strong>　${file?`<a class="reason-link" target="_blank" rel="noopener noreferrer" href="${esc(file)}#page=${x.page}">第 ${x.page} 页 ↗</a>`:"第 "+x.page+" 页"}<br>“${esc(x.quote)}”<br><small>${esc(x.origin)} · ${esc(x.observed.slice(0,10))}</small></div>`).join("")}
+ <p class="micro">分类帮助定位原文。只核实对应页有这段文字，未验证因果关系，也未用于预期、分组或收益计算。</p></div>`
+}
+function detail(e){
+ if(!e){$("detail").innerHTML='<div class="empty">从列表中选择一份公告，查看预期和原件。</div>';return}
+ const row=entries.get(e.id),ms=D.models[e.id]||[],q=ms.find(m=>m.quote),verified=ms.filter(m=>m.accepted);
+ let caution=!e.member?"该样本在披露时不属于沪深 300，仅作读数对照。":"";
+ if(e.details.replaced_on)caution+=` ${e.details.replaced_on} 出现后续版本，本页保留当时的原始事件。`;
+ const title=e.mode==="analyst"?"机构预测中位数":e.mode==="guidance"?"原始指引区间":"模型估算";
+ const observed=e.mode==="guidance"?"后续披露值":e.mode==="flash"?"快报归母净利润":"公司预告区间";
+ const w=sessions.map(n=>e.windows[n]),s=e.settlement;
+ $("detail").innerHTML=`<div class="detailHead"><div><div class="mini">${period(e.period)} · ${e.date} 披露</div><h2>${esc(e.name)}<small>${e.code}</small></h2></div>${stamp(e.direction)}</div>
+ <div class="spread"><small>归母净利润 · 亿元</small><span class="micro">${fileLink(row)}</span></div>
+ <div class="nums"><div><small>${title}</small><b>${e.mode==="guidance"?range(e.details.guide_low,e.details.guide_high):fmt(e.expected)}</b></div><div><small>${observed}</small><b>${range(e.low,e.high)}</b></div></div>
+ ${e.eligible?plot(e):""}<p class="desc">${explain(e)}</p>
+ ${caution?`<p class="hint">${esc(caution)}</p>`:""}
+ ${panel(e)}
+ ${e.context?contextBlock(e.context):""}
+ <div class="block"><div class="spread"><h3>公告怎么读</h3><span class="chip">${esc(row[7]||"仅目录")}</span></div>
+ ${ms.length?`<p class="caption">${verified.length?`${verified.length} 个逐份推理模型的金额通过原文复核。`:"逐份推理的金额未通过验证，已停用。"}${!verified.length&&row[7]==="双源相符"?"本次按 PDF 与财务记录相符的数值判断。":""}</p>`:
+ '<p class="caption">这份公告未运行大模型。原件和财务数据核对情况见上方标签。</p>'}
+ ${q?`<div class="quote">“${esc(q.quote)}” <small>· 公司解释节选，第 ${q.page} 页</small></div>`:""}
+ ${ms.length?`<details><summary>对照模型读数</summary>${ms.map(m=>`<p>${esc(m.model)}　${range(m.low,m.high)} 亿元<br>${m.accepted?"金额通过"+(m.sorted?"，已重排上下限":""):esc(m.problem)}</p>`).join("")}</details>`:""}
+ </div>
+ ${onlineReading(e.id)}
+ ${actionsFor(e.id)}
+ ${reasonBlock(e.id)}
+ ${s?`<div class="block"><div class="spread"><h3>后来财报公布了多少</h3><span class="micro">事后核对</span></div>
+ ${kv([["报表披露日",s.date],["归母净利润",fmt(s.actual)+" 亿元"],e.mode==="flash"?["与原快报比较",s.within_range?"金额相同":"金额有差异"]:["与预告原区间比较",s.within_range?"区间内":"区间外"],["与当时预期比较",esc(D.directions[s.direction])]])}
+ <p class="micro">按当前存档重建，这个财报数值最早可用于 ${s.available}。它可能已重述，不参与上方的首次判断。</p></div>`:e.eligible&&e.mode!=="guidance"?'<p class="guide">暂无可核实的后续财报数值。</p>':""}
+ ${originalResult(e)}
+ ${w.some(Boolean)?`<div class="block"><h3>后来比沪深 300 多涨多少</h3><div class="rets">${w.map((r,i)=>`<div><small>${sessions[i]} 个交易日</small><b class="${cls(r?.excess)}">${points(r?.excess)}</b><small>${r?.reason?esc(r.reason):"个百分点"}</small></div>`).join("")}</div><p class="micro">从 ${w[0]?.entry||"待确认的下一交易日"} 收盘开始观察，不含当日反应，未模拟真实成交。</p></div>`:""}
+ <div class="block spread"><button id="sameTicker">看该股全部公告</button><small>公告编号 ${esc(e.id)}</small></div>`;
+ $("sameTicker").onclick=()=>{resetLib(e.code);changeTab("library");$("tabs").scrollIntoView({block:"start"})}
+}
+function humanLabel(v){return ({mean:"事件平均",median:"事件中位数",date_mean:"交易日等权平均"})[v]}
+function historical(){
+ switches("lengths",{"5":"5 日","20":"20 日","60":"60 日"},lengthDays,k=>{lengthDays=+k;historical()});
+ const mode=$("scope").value,stat=$("stat").value;
+ breakdown(mode,stat);
+ const arr=sequence.slice(0,4).map(k=>D.study.summary.find(r=>r.mode===mode&&r.direction===k&&r.horizon===lengthDays)||{direction:k,eligible:0,n:0});
+ const scale=Math.max(.01,...arr.map(r=>Math.abs(r[stat]||0)));
+ const bars=arr.map(r=>{
+   const v=r[stat]||0,w=Math.abs(v)/scale*48;
+   return `<div class="barRow"><div>${stamp(r.direction)}<small>${r.n} 个事件</small></div><div class="track"><i class="${v>0?"hot":""}" style="width:${w}%;left:${v<0?50-w:50}%"></i></div><b class="${cls(v)}">${points(r[stat])}</b></div>`
+ }).join("");
+ const n=arr.reduce((a,b)=>a+b.n,0),all=arr.reduce((a,b)=>a+b.eligible,0);
+ const strong=arr[0],weak=arr[3];
+ const sign=strong.n&&weak.n?strong[stat]-weak[stat]:null;
+ const small=strong.n<30||weak.n<30;
+ const caution=small?"高、低两组至少有一组不足 30 条。这里只展示个案统计，不据此判断策略有效。":
+ "同一天、同行业和同一公司的事件可能相关，样本之间并不独立。仅供研究，不构成可执行的投资回报。";
+ $("results").innerHTML=`<div class="shelf"><div><div class="spread"><h3>${nameOf(mode)} · ${humanLabel(stat)}</h3><small>相对表现，百分点</small></div><div class="barlist">${bars}</div></div>
+ <div><div class="hint"><h3>高于预期的公司后来表现更好吗？</h3><p class="desc">${sign==null?"缺少可比较的两组样本。":`超预期组减去低于预期组，差值为 <em>${points(sign)} 个百分点</em>。`}</p>${caution}</div>
+ ${kv([["满足比较条件的事件",nf(all)],["具备完整窗口",nf(n)],["缺失、停牌或期未满",nf(all-n)],["行情截止日",D.study.through]])}</div></div>
+ <div class="scroller"><table><thead><tr><th>分组</th><th>事件数</th><th>起始日数</th><th>个股平均</th><th>指数平均</th><th>平均差值</th><th>中位差值</th><th>跑赢占比</th></tr></thead><tbody>${arr.map(r=>`<tr><td>${stamp(r.direction)}</td><td>${r.n}</td><td>${r.dates??"—"}</td><td>${pct(r.stock)}</td><td>${pct(r.market)}</td><td>${points(r.mean)}</td><td>${points(r.median)}</td><td>${r.win==null?"—":(100*r.win).toFixed(1)+"%"}</td></tr>`).join("")}</tbody></table></div>
+ ${mode==="analyst"?spreadExamples():""}
+ ${sensitivity(mode,strong)}
+ ${payment(mode)}
+ ${mode==="analyst"?summaryCheck():""}
+ <p class="guide">差值单位为百分点。窗口内停牌或缺失数据的事件已单列，不延后入场。没有模拟涨跌停成交、手续费和滑点，没有资金分配。${mode==="seasonal"?"同季基线与模型用同一批公告，参照最近可见的同季累计利润重新分组。":mode==="analyst"?"样本受公告类型和券商覆盖限制，不能推广至全市场。":mode==="verified"?"仅看至少有一个模型读数通过原件核验的机构样本。该子集按事后核验划分，用来检查信息质量。":""}</p>`;
+}
+function spreadExamples(){
+ const paired=D.events.filter(e=>e.mode==="analyst"&&e.eligible&&e.member&&e.direction==="above")
+   .map(e=>[e,e.windows[lengthDays]]).filter(([,p])=>p?.excess!=null).sort((a,b)=>b[1].excess-a[1].excess);
+ if(!paired.length)return "";
+ const values=paired.map(([,p])=>p.excess),pos=values.filter(v=>v>0),neg=values.filter(v=>v<0);
+ const limit=Math.max(.0001,...values.map(Math.abs)),avg=xs=>xs.length?points(xs.reduce((s,x)=>s+x,0)/xs.length):"—";
+ return `<div class="block outliers"><div class="spread"><h3>超预期的 ${paired.length} 家公司，分别跑赢或跑输了多少？</h3><small>${lengthDays} 日 · 事件等权 · 百分点</small></div>
+ <div class="line"><span>跑赢 ${pos.length} 家，平均 <b class="pos">${avg(pos)}</b></span><span>跑输 ${neg.length} 家，平均 <b class="neg">${avg(neg)}</b></span><span>合计平均 <b>${avg(values)}</b></span></div>
+ <details id="spreadDetails"><summary>查看每个案例，点公司回到公告</summary>
+ <div class="eventPlot">${paired.map(([e,v])=>{
+  const width=49*Math.abs(v.excess)/limit;
+  return `<button data-case="${esc(e.id)}" aria-label="${esc(e.name)}，${e.date} 披露，相对表现 ${points(v.excess)} 个百分点，查看公告" title="${v.entry} 至 ${v.exit}　个股 ${pct(v.stock)}　指数 ${pct(v.market)}">
+   <span>${esc(e.name)}<small>${e.date}</small></span><span class="track"><i class="${v.excess>0?"hot":""}" style="left:${v.excess>=0?50:50-width}%;width:${width}%"></i></span><b class="${cls(v.excess)}">${points(v.excess)}</b></button>`
+ }).join("")}</div><p class="micro">日期为公告披露日，横条从零向右为跑赢，向左为跑输。按相对表现从高到低排列。只汇总观察窗口完整的案例。</p></details></div>`
+}
+$("results").addEventListener("click",ev=>{
+ const b=ev.target.closest("[data-case]");if(!b)return;
+ const e=D.events.find(x=>x.mode==="analyst"&&x.id===b.dataset.case);if(!e)return;
+ mode="analyst";selection=e.key;$("search").value=e.id;direction=e.direction;page=0;
+ renderModes();changeTab("compare");$("detail").scrollIntoView({block:"start"})
+});
+function sensitivity(mode,row){
+ const matched=(D.study.paired||[]).find(r=>r.mode===mode&&r.horizon===lengthDays);
+ if(!matched)return "";
+ const omit=row.omit_min!=null?`每次去掉 1 份超预期样本，剩余事件的平均超额表现介于 ${points(row.omit_min)} 和 ${points(row.omit_max)} 个百分点之间。${row.omit_min<0&&row.omit_max>0?"少一份样本就可能改变正负方向。":""}`:"超预期样本少于两份，无法逐一剔除比较。";
+ const pair=matched.dates?`仅比较两组同时出现的 ${matched.dates} 个起始日。超预期组 ${matched.above} 份，低于预期组 ${matched.below} 份。先按当天各组平均计算差值，再按日期平均，结果为 ${points(matched.spread)} 个百分点。其中 ${matched.positive} 天高组领先。`:"两组没有共同起始日，无法进行同日比较。";
+ return `<div class="block"><div class="spread"><h3>结论受哪些样本影响？</h3><a download href="surprise_paired.csv">下载同日对照</a></div>
+ <p class="desc">${omit}</p><p class="desc">${pair}</p>
+ <p class="micro">两项检查固定使用平均值。逐一剔除只反映单条样本的影响，无法推断未来回报范围。</p></div>`
+}
+function summaryCheck(){
+ const z=D.originals;
+ if(!z||!z.linked)return "";
+ return `<div class="block"><div class="spread"><h3>与当年年报摘要再核一次</h3><a download href="surprise_annual.csv">下载年报核对表</a></div>
+ <p class="desc">${z.panel} 个可比较且当时在指数内的案例中，${z.linked} 个有摘要索引，${z.read} 个能定位当年归母利润。${z.equal} 个与财务表金额相同，${z.rounded} 个差在展示精度内，${z.changed} 个同日金额有差异。${z.date_mismatch?"另有 "+z.date_mismatch+" 个披露日期不一致。":""}</p>
+ ${z.in_range==null?"":`<p class="micro">以年报原文为准，${z.in_range} 个在最初预告区间内，${z.out_range} 个在区间外，${z.rounding_boundary} 个在舍入边界上。换用原文核对预期后，有 ${z.different_conclusion} 个方向与财务表的事后判断不同。首次判断始终保留。</p>`}
+ <p class="guide">超预期组共 ${z.above} 例。用当年摘要直接复核了 ${z.high_seen} 例，${z.high_confirmed} 例即使计入末位舍入误差仍高于原预期上界。<a download href="surprise_reasons.csv">查看公司解释摘录</a></p></div>`
+}
+function payment(mode){
+ if(mode==="flash")return "";
+ const s=D.settled?.[mode];
+ if(!s?.n)return "";
+ return `<div class="block"><h3>预告后来兑现了吗？</h3><p class="desc">可核实后续财报的 ${nf(s.n)} 份预告中，${nf(s.within||0)} 份的最终归母净利润落在原预告区间。${s.above?`最初判为超预期的 ${s.above} 份中，${s.above_kept||0} 份的财报仍高于预期上界。`:""}</p><p class="micro">单独比较披露时属于指数的全部事件，不要求有完整行情。财报可能含有重述，事后核对不会改写当时的判断。</p></div>`
+}
+function breakdown(mode,stat){
+ const subset=(D.study.by_year||[]).filter(x=>x.mode===mode&&x.horizon===lengthDays);
+ const years=[...new Set(subset.map(x=>x.year))].sort().reverse();
+ const rows=years.map(y=>{
+  const cells=sequence.slice(0,4).map(k=>subset.find(r=>r.year===y&&r.direction===k));
+  const diff=cells[0]?.n&&cells[3]?.n?cells[0][stat]-cells[3][stat]:null;
+  return `<tr><td>${y}</td>${cells.map(r=>`<td>${r?.n?`<span class="${cls(r[stat])}">${points(r[stat])}</span> <small>· ${r.n} 条</small>`:"—"}</td>`).join("")}<td class="${cls(diff)}">${points(diff)}</td></tr>`
+ }).join("");
+ $("vintages").innerHTML=years.length?`<div class="spread"><h3>各财年的结果是否一致？</h3><a download href="surprise_windows.csv">下载分年结果</a></div>
+ <p class="caption">按报告所属年度分组。每格显示相对表现（百分点）和有完整窗口的公告数。少数个案容易影响平均值。</p>
+ <div class="scroller"><table><thead><tr><th>财年</th>${sequence.slice(0,4).map(k=>`<th>${esc(D.directions[k])}</th>`).join("")}<th>高组减低组</th></tr></thead><tbody>${rows}</tbody></table></div>`:"";
+}
+function forecasts(){
+ const m=D.model.metrics;
+ if(!m.n){$("forecastScore").textContent="尚无可核验的实际业绩。";return}
+ const show=v=>v.toFixed(2);
+ $("forecastScore").innerHTML=`<div class="lead"><h2>模型能把利润猜得更准吗？</h2><a href="surprise_estimates.csv" download>下载逐季估算</a></div>
+ <p class="caption">按披露、更新时间和数据源记录日期，逐季重建历史可用的财报并重新训练，预测当期的累计归母净利润。对照方法直接沿用当时最近能看到的同季利润。</p>
+ <div class="hint">${nf(m.n)} 个公司季度中，模型有 <em>${nf(m.wins)} 次（${(100*m.wins/m.n).toFixed(1)}%）</em>更接近事后公布的利润。按公司自身利润规模衡量，基线误差中位数为 ${(100*m.base_scaled).toFixed(2)}%，模型为 ${(100*m.estimate_scaled).toFixed(2)}%。</div>
+ <div class="scroller"><table><thead><tr><th>报告年度</th><th>公司季度</th><th>基线误差中位数</th><th>模型误差中位数</th><th>模型更准</th></tr></thead><tbody>${[...Object.entries(D.model.by_year),["合计",m]].map(([k,v])=>`<tr><td>${k}</td><td>${nf(v.n)}</td><td>${show(v.base_median_yi)} 亿</td><td>${show(v.estimate_median_yi)} 亿</td><td>${(100*v.wins/v.n).toFixed(1)}%</td></tr>`).join("")}</tbody></table></div>
+ <p class="guide">误差取预测值与事后财报的绝对差。规模按可见同季利润绝对值、近 8 期累计利润绝对值中位数和 1 亿元三者中最大者衡量。事后财报可能已重述，滚动估算基于当前能获取的历史版本重建。</p>`
+}
+options("scope",{analyst:"机构预期",verified:"机构预期 · AI 读数通过",statistical:"模型预期",flash:"首次快报",guidance:"指引兑现",seasonal:"最近同季基线"},"analyst");$("scope").onchange=historical;$("stat").onchange=historical;
+let bodies=null,bodyError="",pending=false,archiveRead=null;
+async function loadText(){
+ if(!archiveRead)archiveRead=(async()=>{
+  const packed=atob($("archive").textContent),bytes=new Uint8Array(packed.length);
+  for(let i=0;i<bytes.length;i++)bytes[i]=packed.charCodeAt(i);
+  const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"));
+  const source=JSON.parse(await new Response(stream).text());
+  bodies=new Map(Object.entries(source).map(([key,body])=>{
+    const text=body.replace(/\s/g,"");return [key,[text,text.toLowerCase(),body.split("\f")]]
+  }));
+ })();
+ try{await archiveRead}catch{archiveRead=null;throw Error("当前浏览器无法解压公告。建议用新版浏览器打开，或使用本地命令。")}
+}
+function eligibleText(id){
+ const r=entries.get(id);
+ return r&&["forecast","flash"].includes(r[4])&&r[7]==="双源相符"&&D.proofs[id]?.sha
+}
+function actionsFor(id){
+ if(!eligibleText(id))return "";
+ return `<div class="line"><button type="button" class="flat" data-packet="${esc(id)}">下载这份公告给 ChatGPT</button><button class="flat" data-read>核对回答</button><span class="micro" role="status"></span></div>`
+}
+function saveReviewFile(body,name,type){
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([body],{type}));
+ a.href=url;a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function showReview(){
+ changeTab("audit");$("reviewBox").open=true;
+ $("review").scrollIntoView({block:"start"});$("reply").focus({preventScroll:true})
+}
+document.addEventListener("click",async(ev)=>{
+ if(ev.target.closest("[data-read]"))return showReview();
+ const b=ev.target.closest("[data-packet]");if(!b)return;
+ const id=b.dataset.packet,r=entries.get(id),sha=eligibleText(id),info=b.parentNode.querySelector('[role="status"]');
+ if(!sha)return;
+ b.disabled=true;info.textContent="正在本机整理…";
+ try{
+  await loadText();
+  const pages=bodies.get(id)?.[2];
+  if(!pages?.length)throw Error("未找到本地正文");
+  const lines=[...D.reading.header,"【公告】"+r[3]+" "+r[2]+" "+r[1],"id="+id,"sha="+sha];
+  pages.forEach((page,i)=>lines.push("【第 "+(i+1)+" 页】",page));lines.push("");
+  saveReviewFile(lines.join("\n"),"公告_"+r[2]+"_"+id+".txt","text/plain;charset=utf-8");
+  info.textContent="材料已在本机生成。可手动上传到 ChatGPT。"
+ }catch(err){info.textContent=err.message}finally{b.disabled=false}
+});
+function checkReply(raw){
+ const fail=reason=>{throw Error(reason)};
+ const shape=(v,keys)=>v&&typeof v==="object"&&!Array.isArray(v)&&Object.keys(v).sort().join(",")===keys&&keys.split(",").every(k=>Object.hasOwn(v,k));
+ const norm=q=>q.normalize("NFKC").replace(/[\s\u200b\ufeff]+/g,"").replaceAll("<|","＜｜").replaceAll("|>","｜＞");
+ let parsed;
+ if(!raw.trim()||new Blob([raw]).size>131072)fail("请粘贴 128 KiB 以内的 JSON 回答。");
+ try{parsed=JSON.parse(raw)}catch{fail("请只复制花括号内外构成的完整 JSON，去掉说明和代码围栏。")}
+ if(!shape(parsed,"items")||!Array.isArray(parsed.items)||!parsed.items.length||parsed.items.length>D.reading.limit)fail("一份回答需要 1 至 20 份公告，放在 items 列表里。");
+ const seen=new Set(),previews=[];
+ for(const doc of parsed.items){
+  if(!shape(doc,"evidence,id,sha")||typeof doc.id!=="string"||!eligibleText(doc.id)||seen.has(doc.id))fail("公告编号缺失、重复或未通过双源核验。");
+  seen.add(doc.id);
+  if(doc.sha!==eligibleText(doc.id))fail("文件摘要与原件不一致，请检查 sha。");
+  if(!Array.isArray(doc.evidence)||!doc.evidence.length||doc.evidence.length>3)fail("每份公告需提供 1 至 3 条证据。");
+  const row=entries.get(doc.id),pages=bodies.get(doc.id)[2],tags=new Set();
+  for(const x of doc.evidence){
+   if(!shape(x,"page,quote,tag")||typeof x.tag!=="string"||!Object.hasOwn(D.reading.terms,x.tag)||tags.has(x.tag))fail("分类缺失、重复或未在材料中列出。");
+   tags.add(x.tag);
+   if(!Number.isInteger(x.page)||x.page<1||x.page>pages.length||typeof x.quote!=="string")fail("页码或摘录格式有误。");
+   const q=norm(x.quote);
+   if([...q].length<8||[...q].length>52||!norm(pages[x.page-1]).includes(q))fail(row[3]+"第 "+x.page+" 页未找到相同的 8 至 52 字摘录。请逐字对照原文。");
+   if(!D.reading.terms[x.tag].split("|").some(word=>q.includes(word)))fail("这条摘录里没有与分类对应的字词。");
+   previews.push(`<div class="quote"><strong>${esc(row[3])} · ${esc(x.tag)}</strong>　<a href="../${esc(row[8])}#page=${x.page}" target="_blank" rel="noopener noreferrer">第 ${x.page} 页 ↗</a><br>${esc(q)}</div>`);
+  }
+ }
+ return `<p class="hint">在 ${seen.size} 份原件中找到了 ${previews.length} 条同页摘录。请再核实上下文和分类。当前结果只在本页预览。</p>`+previews.join("")
+}
+function reviewControls(){
+ const reply=$("reply"),out=$("reviewOutput"),save=$("saveReview"),btn=$("checkReview");
+ let approved=null;
+ const clear=()=>{approved=null;save.hidden=true;out.replaceChildren()};
+ reply.oninput=clear;
+ $("clearReply").onclick=()=>{reply.value="";clear()};
+ btn.onclick=async()=>{
+  clear();const text=reply.value;btn.disabled=true;out.textContent="正在本机核对…";
+  try{
+   await loadText();
+   if(text!==reply.value)return;
+   out.innerHTML=checkReply(text);approved=text;save.hidden=false;
+  }catch(err){out.textContent=err.message}
+  finally{btn.disabled=false}
+ };
+ save.onclick=()=>{if(approved&&approved===reply.value)saveReviewFile(approved,"公告摘录.json","application/json")}
+}
+async function enableText(){
+ catPage=0;
+ if(!$("includeBody").checked||bodies||pending){catalog();return}
+ pending=true;bodyError="";catalog();
+ try{
+  await loadText();
+ }catch{
+  bodyError="浏览器未能读取离线正文，可用本地命令 search --text 查询。";$("includeBody").checked=false;
+ }finally{pending=false;catPage=0;catalog()}
+}
+function excerpt(row,q){
+ if(!q||!row)return "";
+ const [text,lower]=row,pos=lower.indexOf(q);
+ if(pos<0)return "";
+ const start=Math.max(0,pos-23),end=pos+q.length;
+ return `<small class="excerpt">${start?"…":""}${esc(text.slice(start,pos))}<mark>${esc(text.slice(pos,end))}</mark>${esc(text.slice(end,end+38))}${end+38<text.length?"…":""}</small>`
+}
+function checkProof(r,cut){
+ const p=D.proofs[r[0]],box=$("proofCard"),showFeed=p.known&&p.known<=cut;
+ const cell=p.page?`原件第 ${esc(p.page)} 页 · ${esc(p.cell||"")}`:"未定位可靠金额，请查看文件";
+ const flag=p.difference?`原件与财务表有差异，已排除。${p.difference.late?"财务记录可用日晚于公告日。":"两边的可用日相同。"}${p.difference.rounding?"差值在原件末位舍入范围内。":"单靠原件显示精度无法解释差值。"}请核对口径和后续版本。`:r[7]==="双源相符"?"本次核对的代码、期间和公告金额一致。":"这份公告不符合自动核验条件，金额只供复查。";
+ box.hidden=false;
+ box.innerHTML=`<div class="spread"><h3>${esc(r[3])} · ${period(r[5])}${esc(D.kinds[r[4]])}</h3><button class="flat" id="closeProof">收起</button></div>
+ <div class="caption">${r[1]} 披露 · ${esc(r[0])} · ${fileLink(r)}</div>
+ <div class="shelf"><div><small>PDF 定位金额 · 元</small><strong>${esc(p.pdf||"待核")}</strong><div class="guide">${cell}</div></div>
+ <div><small>同日财务记录 · 元</small><strong>${esc(showFeed&&p.feed?p.feed:"—")}</strong><div class="guide">${showFeed?"最早可用日 "+esc(p.known):p.known?"所选日期尚不可用":"无可用的同日对照"}</div></div></div>
+ <p class="guide">${showFeed?flag:"金额核对使用当前保存的版本。"} 这份 PDF 于 ${esc(p.received)} 归档。核验状态以现在回查的结果为准。</p>${cut>=D.checks.web.date?onlineReading(r[0]):""}${actionsFor(r[0])}${reasonBlock(r[0])}`;
+ $("closeProof").onclick=()=>{box.hidden=true;box.replaceChildren()};
+ box.scrollIntoView({block:"nearest"})
+}
+let aPage=0;
+function switchLibrary(key){
+ for(const k of ["notices","annual","links"])$(k+"Panel").hidden=key!==k;
+ for(const b of $("libraryModes").querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.lib===key);
+}
+function annualTable(){
+ const q=clean($("aq").value),state=$("annualState").value,y=$("annualYear").value;
+ const rows=Object.values(D.annual).filter(x=>(state==="all"||x.state===state)&&(y==="all"||x.period.startsWith(y))&&clean([x.id,x.name,x.code,x.title,x.period,x.text].join(" ")).includes(q)).sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+ const shown=rows.slice(aPage*10,aPage*10+10);
+ $("annualCount").textContent=`检索到 ${nf(rows.length)} 份摘要。归母利润单位为人民币元。财务表可能包含重述，核对采用当前存档。点击「对照」可回到原业绩预告。`;
+ $("annualRows").innerHTML=shown.map(x=>{
+   const online="https://static.cninfo.com.cn/finalpage/"+x.date+"/"+x.id+"."+x.ext;
+   const local=x.file&&/^data\/surprise\/annual_pdf\/\d{10}\.pdf$/.test(x.file)?"../"+x.file+(x.page?"#page="+x.page:""):null;
+   return `<tr><td>${x.date}<br><small>${esc(x.period.slice(0,4))} 财年</small></td><td class="alignLeft">${esc(x.name)}<br><small>${esc(x.code)}</small></td>
+   <td>${esc(x.value||"待核")}<br><small>${x.page?"第 "+x.page+" 页":""} ${esc(x.standard||"")}</small></td>
+   <td>${esc(x.feed||"—")}<br><small>${x.known?"最早可用 "+esc(x.known):""}</small></td>
+   <td><span class="badge ${["金额不同","日期不同"].includes(x.state)?"mixed":"inside"}">${esc(x.state)}</span>${x.date_in_feed&&x.date_in_feed!==x.date?`<br><small>源日期 ${esc(x.date_in_feed)}</small>`:""}</td>
+   <td>${local?`<a target="_blank" rel="noopener noreferrer" href="${esc(local)}">本地 PDF</a> · `:""}<a target="_blank" rel="noopener noreferrer" href="${esc(online)}">来源 ↗</a><br><small>${esc(x.id)}</small></td>
+   <td>${x.forecast?`<button data-annual="${esc(x.forecast)}" class="flat">对照 ↗</button>`:"—"}</td></tr>`
+ }).join("")||'<tr><td colspan="7">没有相符的年报摘要。</td></tr>';
+ $("annualRows").querySelectorAll("button").forEach(button=>button.onclick=()=>{
+  const e=D.events.find(x=>x.mode==="analyst"&&x.id===button.dataset.annual);
+  if(!e)return;
+  mode=e.mode;selection=e.key;$("search").value=e.id;direction=e.direction;page=0;
+  renderModes();changeTab("compare");$("detail").scrollIntoView({block:"start"})
+ });
+ pager("apager",rows.length,aPage,10,n=>{aPage=n;annualTable()})
+}
+function libraryControls(){
+ const ann=Object.values(D.annual),years=[...new Set(ann.map(x=>x.period.slice(0,4)))].sort().reverse();
+ $("libraryModes").querySelectorAll("button").forEach(b=>b.onclick=()=>switchLibrary(b.dataset.lib));
+ options("annualState",{all:"全部核对结果",...Object.fromEntries(ann.map(x=>[x.state,x.state]))},"all");
+ options("annualYear",{all:"全部财年",...Object.fromEntries(years.map(y=>[y,y+" 财年"]))},"all");
+ $("annualClear").onclick=()=>{$("aq").value="";$("annualYear").value="all";$("annualState").value="all";aPage=0;annualTable()};
+ for(const id of ["aq","annualYear","annualState"])$(id).oninput=()=>{aPage=0;annualTable()};
+ $("annualHead").textContent=`机构样本共收录 ${nf(ann.length)} 份年报摘要，其中 ${nf(ann.filter(x=>x.value).length)} 份可以在当年原文定位归母净利润。`;
+ annualTable();
+ const discrepancies=Object.values(D.proofs).filter(x=>x.difference).map(x=>x.difference);
+ $("differences").textContent=`现有 ${nf(discrepancies.length)} 份原件与财务表金额不一致。其中 ${nf(discrepancies.filter(x=>x.late).length)} 份财务记录的最早可用日晚于公告日，${nf(discrepancies.filter(x=>x.rounding).length)} 份差值在原件末位舍入范围内。这两类可能重叠。时间差只能提示该检查哪个版本。上述金额均未作为双源一致的预测信号。`;
+ $("linksSummary").innerHTML=["forecast","flash"].map(k=>{
+  const d=D.linkage[k];
+  return `<div><h3>${esc(D.kinds[k])}</h3><p class="caption">${nf(d.n)} 条中有 ${nf(d.matched)} 条能唯一匹配标题记录。</p>${kv(Object.entries(d.states).sort((a,b)=>b[1]-a[1]).map(([s,n])=>[esc(s),nf(n)]))}</div>`
+ }).join("")
+}
+function catalog(){
+ $("proofCard").hidden=true;$("proofCard").replaceChildren();
+ const q=clean($("q").value),k=$("kind").value,p=$("proof").value,cut=$("asof").value||D.asof;
+ const full=$("includeBody").checked?bodies:null;
+ const rows=D.catalog.filter(r=>r[1]<=cut&&(k==="all"||r[4]===k)&&(p==="all"||(p==="pdf"?r[8]:p===(r[7]||"仅目录")))&&(clean([r[0],r[2],r[3],r[6]].join(" ")).includes(q)||full?.get(r[0])?.[1].includes(q)));
+ const selected=rows.slice(catPage*libSize,(catPage+1)*libSize);
+ $("catalogSummary").textContent=`检索到 ${nf(rows.length)} 条，其中 ${nf(rows.filter(r=>r[8]).length)} 份有本地 PDF。${bodyError||(full?"　已包含 "+nf(S.searchable)+" 份公告文字。":pending&&$("includeBody").checked?"　正在读取离线正文…":"")}`;
+ $("catalog").innerHTML=selected.map(r=>{
+   const ev=D.events.find(e=>e.id===r[0]&&e.date<=cut&&e.mode==="analyst")||D.events.find(e=>e.id===r[0]&&e.date<=cut);
+   return `<tr><td>${r[1]}</td><td class="alignLeft">${esc(r[3])}<br><small>${r[2]}</small></td><td class="title">${esc(r[6])}<small>${esc(D.kinds[r[4]])} · ${period(r[5])}${r[10]&&r[10]<=cut?" · "+r[10]+" 有后续版本":""}</small>${full?excerpt(full.get(r[0]),q):""}</td><td>${r[8]?`<button class="flat" data-proof="${esc(r[0])}" title="核对公告和财务表金额">${esc(r[7])} · 核对</button>`:"仅目录"}</td><td>${fileLink(r)}</td><td>${ev?`<button class="flat" data-open="${esc(ev.key)}">对比 ↗</button>`:"—"}</td></tr>`
+ }).join("")||'<tr><td colspan="6">未找到相关公告。</td></tr>';
+ $("catalog").querySelectorAll("button[data-proof]").forEach(b=>b.onclick=()=>checkProof(entries.get(b.dataset.proof),cut));
+ $("catalog").querySelectorAll("button[data-open]").forEach(b=>b.onclick=()=>{
+    const ev=D.events.find(e=>e.key===b.dataset.open);
+    mode=ev.mode;selection=ev.key;$("search").value=ev.id;direction=ev.direction;page=0;
+    renderModes();changeTab("compare");$("detail").scrollIntoView({block:"start"})
+ });
+ pager("cpager",rows.length,catPage,libSize,n=>{catPage=n;catalog()})
+}
+$("includeBody").onchange=enableText;
+function resetLib(q=""){switchLibrary("notices");$("includeBody").checked=false;bodyError="";$("q").value=q;$("asof").value=D.asof;$("kind").value="all";$("proof").value="all";catPage=0;catalog()}
+$("catalogHead").textContent=`从 ${S.first} 到 ${S.latest} 共 ${nf(S.catalog)} 条。按历年沪深 300 成分股检索，另含少量对照。已归档 ${nf(S.files)} 份原件，其中成分期及相关修订 ${nf(S.stored)} / ${nf(S.required)} 份。日期筛选只限定披露日，核验状态为当前回查结果。点击状态核对金额。`;
+options("kind",{all:"全部类型",...D.kinds},"all");
+options("proof",{all:"全部核验状态",pdf:"有本地 PDF",...Object.fromEntries(Object.keys(S.proof).map(k=>[k,k]))},"all");
+$("asof").max=D.asof;for(const key of ["q","asof","kind","proof"])$(key).oninput=()=>{catPage=0;catalog()};
+$("resetCatalog").onclick=()=>resetLib();
+
+function fixedAmount(s){
+ if(typeof s!=="string"||!/^[-]?[0-9]{1,14}(?:\.[0-9]{1,6})?$/.test(s))return null;
+ const [a,b=""]=s.replace(/^-/,"").split(".");
+ return BigInt(a+b.padEnd(6,"0"))*(s.startsWith("-")?-1n:1n)
+}
+function gradeTrial(raw){
+ const quiz=D.quiz;
+ if(new Blob([raw]).size>131072)throw Error("答卷超过 128 KiB，请只粘贴返回的 JSON。");
+ let r;
+ try{r=JSON.parse(raw)}catch{throw Error("请只粘贴完整的 JSON，去掉代码围栏。")}
+ const ids=Object.keys(quiz.keys);
+ if(!r||r.exam!==quiz.id||Object.keys(r).length!==2||!r.answers||Object.keys(r.answers).length!==ids.length||!ids.every(id=>Object.hasOwn(r.answers,id)))throw Error("请检查试题编号，保留全部 30 个公告编号。漏答可填 null。");
+ const fields=["code","high","kind","low","period_end","reason_quote","unit"];
+ let correct=0,strict=0,classified=0,forecasts=0;
+ const issues=[];
+ for(const id of ids){
+  const v=r.answers[id], [code,kind,date,lo,hi,unit]=quiz.keys[id];
+  const schema=v&&Object.keys(v).length===fields.length&&fields.every(k=>Object.hasOwn(v,k)&&(v[k]===null||typeof v[k]==="string"));
+  const identity=schema&&v.kind===kind&&v.code===code;
+  if(identity)classified++;
+  if(kind==="forecast")forecasts++;
+  if(!identity){issues.push([id,"类型、代码或格式"]);continue}
+  if(kind!=="forecast")continue;
+  if(v.period_end!==date||v.unit!==unit){issues.push([id,"报告期或单位"]);continue}
+  const a=fixedAmount(v.low),b=fixedAmount(v.high);
+  if(a===null||b===null||(a<b?a:b)!==fixedAmount(lo)||(a<b?b:a)!==fixedAmount(hi)){issues.push([id,"利润金额或正负号"]);continue}
+  correct++;
+  if(a<=b)strict++;else issues.push([id,"区间顺序已校正"]);
+ }
+ return {classified,strict,correct,forecasts,issues}
+}
+function testControls(){
+ const field=$("examReply"),out=$("examResult");
+ field.oninput=()=>out.replaceChildren();
+ $("examClear").onclick=()=>{field.value="";out.replaceChildren()};
+ $("examGrade").onclick=()=>renderGrade(field.value,"本次粘贴");
+ $("examReplay").onclick=()=>renderGrade(JSON.stringify(D.quiz.web),"已保存的网页答卷 · 未发送请求");
+ function renderGrade(raw,label){
+  try{
+   const z=gradeTrial(raw);
+   out.innerHTML=`<div class="hint"><b>${label}</b><br>代码和类别相符 <em>${z.classified}/30</em>。普通预告中原顺序正确 <em>${z.strict}/${z.forecasts}</em>，整理上下限后正确 <em>${z.correct}/${z.forecasts}</em>。这里只核对关键字段，不评原因摘录。</div>`+
+    z.issues.map(([id,msg])=>`<p class="guide">${esc(entries.get(id)?.[3])} · ${id}　${msg}　${fileLink(entries.get(id))}</p>`).join("");
+  }catch(err){out.textContent=err.message}
+ }
+}
+function showTest(){
+ changeTab("audit");$("examBox").open=true;
+ $("examBox").scrollIntoView({block:"start"})
+}
+function onlineDifferences(w){
+ const pinned=r=>r.provider==="gpu5090"&&r.model.includes("Qwen3-VL-");
+ const names=D.checks.scores.filter(pinned).map(s=>s.model);
+ const trial=w.rows.filter(r=>D.quiz.keys[r.id][1]==="forecast").map(r=>{
+  const row=entries.get(r.id), [,,date,lo,hi,unit]=D.quiz.keys[r.id];
+  const models=names.map(name=>(D.models[r.id]||[]).find(m=>pinned(m)&&m.model===name));
+  return {row,date,ref:asRange(lo,hi,unit),answer:D.quiz.web.answers[r.id],valid:r.accepted,models}
+ }).filter(d=>!d.valid||d.models.some(m=>m&&(!m.accepted||m.sorted)));
+ function asRange(a,b,unit){
+  if(!["万元","亿元"].includes(unit)||a==null||b==null)return "待核";
+  const factor=unit==="万元"?1e6:1e10;
+  return range(Number(a)*factor,Number(b)*factor)
+ }
+ if(!trial.length)return "";
+ trial.sort((a,b)=>b.models.filter(m=>m&&!m.accepted).length-a.models.filter(m=>m&&!m.accepted).length);
+ return `<details id="trialDifferences"><summary>查看本地模型读错金额或颠倒上下限的 ${trial.length} 份预告</summary>
+ <p class="guide">金额统一为亿元，负号表示亏损。橙色表示未通过原件核验。标有「调序」的数字已将低值放在前面。仅展示至少一种读取方式出现问题的预告，完整数值可下载查看。</p>
+ <div class="scroller"><table><thead><tr><th>公司及报告期</th><th>原件对照</th><th>ChatGPT 网页</th>${names.map(n=>`<th>${esc(n.split("-")[2])} 本地</th>`).join("")}<th>查看原文</th></tr></thead>
+ <tbody>${trial.map(r=>`<tr><td>${esc(r.row[3])}<br><small>${period(r.date)}</small></td><td>${r.ref}</td><td class="${r.valid?"":"issue"}">${asRange(r.answer.low,r.answer.high,r.answer.unit)}</td>${r.models.map(m=>`<td class="${m&&!m.accepted?"issue":""}">${m?range(m.low,m.high):"未测"}${m?.sorted?" · 调序":""}</td>`).join("")}<td>${fileLink(r.row)}</td></tr>`).join("")}</tbody></table></div>
+ </details>`
+}
+function onlineResult(w){
+ const valid=w.rows.filter(v=>v.proof).sort((a,b)=>Number(!!a.clause)-Number(!!b.clause));
+ return `<section id="webResult">
+ <div class="webtitle"><strong>在线实测 · ${w.strict}/${w.forecasts} 份普通预告读对</strong><span>${esc(w.date)} · ChatGPT Pro 账户 · 临时对话 · 思考强度${esc(w.effort)}</span></div>
+ <p class="guide">整套试题一次提交，未附参考答案。代码、类型核对 ${w.classified}/${w.documents}。同一页原因段可逐字找到 ${w.full_quotes} 条完整引文。网页未显示可独立核验的模型版本。批量阅读和本地逐份推理的条件有差异。</p>
+ <div class="line gap"><a download href="surprise_chatgpt.csv">逐份核对表</a><a download href="surprise_chatgpt_web.json">网页答卷</a><a download href="surprise_chatgpt_run.json">测试记录</a></div>
+ ${onlineDifferences(w)}
+ <details id="webProof"><summary>查看 ${valid.length} 条原因及原件页码</summary>
+ <p class="guide">原规则识别标题并截取短句。复核时加入「业绩亏损主要原因」和「本期变化的主要原因」等标题，三个模型都要求金额先通过核验，再按试题要求检查 10 至 25 字的完整引文是否出现在同一页的原因段。仅规范排版和空白。最先列出原规则未定位的引文。公司解释尚不能证明未来利润能够持续。</p>
+ <div id="webRows">${valid.map(v=>{const a=entries.get(v.id),p=v.proof,url=a[8]&&/^data\/(?:surprise\/pdf|disclosures)\/\d{10}\.pdf$/.test(a[8])?"../"+a[8]+"#page="+p.page:null;
+ return `<article><div class="spread"><b>${esc(a[3])} · ${period(a[5])}</b>${url?`<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">第 ${p.page} 页 ↗</a>`:""}</div>
+ <p>${esc(p.text)}</p><small class="${v.clause?"":"additional"}">${esc(p.heading)}${v.clause?"":" · 补充核验"}</small></article>`}).join("")}</div></details>
+ </section>`
+}
+function checks(){
+ const r=D.checks,extra=r.independent||{n:0},earlier=r.earlier||{n:0},hasCloud=r.scores.some(x=>x.provider!=="gpu5090");
+ const proof=Object.entries(S.proof).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[esc(k),nf(v)]);
+ const subset=D.events.filter(e=>e.mode==="analyst"&&e.eligible);
+ const accepted=subset.filter(e=>D.models[e.id]?.some(m=>m.accepted));
+ $("checks").innerHTML=`<section class="card"><div class="lead"><h2>模型能读对公告吗？</h2><div class="line"><a href="surprise_models.csv" download>下载模型读数</a><a href="notices.html">固定样本 ↗</a></div></div>
+ <p class="caption">固定的 30 份公开样本中，24 份是普通预告，另外 6 份用来检查修正和无关文件。代码、报告期、盈亏符号、单位和金额必须同时吻合。</p>
+ <div class="scroller"><table id="scoreTable"><thead><tr><th>读取方式</th><th>已测</th><th>类型与代码</th><th>原顺序正确</th><th>排序后正确</th><th>金额通过</th><th>原规则短句</th><th>完整引文</th><th>误放行</th></tr></thead>
+ <tbody>${[r.web,...r.scores].map(m=>`<tr class="${m.provider==="web"?"onlineRow":""}"><td>${esc(m.model)}<br><small>${m.provider==="web"?"Pro 账户 · 整批":m.provider==="gpu5090"?"本地 5090":esc(m.provider)}${r.resources[m.model]?" · "+(r.resources[m.model].reserved_mib/1024).toFixed(2)+" GiB":""}</small></td><td>${m.documents}</td><td>${m.classified}/${m.documents}</td><td>${m.strict}/${m.forecasts}</td><td>${m.correct}/${m.forecasts}</td><td>${m.accepted}</td><td>${m.quotes}</td><td>${m.full_quotes}</td><td>${m.wrong_accepted}</td></tr>`).join("")}</tbody></table></div>
+ ${onlineResult(r.web)}
+ <p class="hint">${hasCloud?"程序调用另按供应商回执列示。":"ChatGPT 成绩来自网页测试，未使用 API。"} 排序仅交换上下限，不会修改盈亏方向。「完整引文」另要求同页逐字匹配且长度为 10 至 25 字。固定样本参与过开发，不能代表未来准确率或投资收益。</p>
+ <p class="desc">${extra.n?`另跑了 ${extra.n} 份 2025 财年预告，${extra.accepted} 份 AI 金额通过原文校验，${extra.quotes} 份可定位公司解释。该组没有逐项人工真值，不能把通过率当作准确率。`:"扩展样本若尚未进行模型推理，会按原文与财务数据核对，单独标记。"}${earlier.n?`早期四个财年另跑了 ${earlier.n} 份，其中 ${earlier.accepted} 份金额通过，${earlier.quotes} 份可以定位原文解释。`:""}机构预期可判断的 ${subset.length} 份中，${accepted.length} 份有模型金额佐证。模型输出只用于核对和摘录。</p>
+ <details id="examBox"><summary>用 ChatGPT Pro 做同一套 30 份试题</summary>
+ <p>下载试题，手动上传到新的 ChatGPT 对话，要求按文件说明只返回 JSON，再把回答粘贴回来。试题只含公开公告原文与提取要求。看板在本机打分，无需密钥，不发起 API 请求。</p>
+ <div class="line gap"><a download href="surprise_test.txt" class="button primary">下载 30 份试题</a><a href="../PHASE5.md#exam">评分方法</a></div>
+ <p class="micro">对话复核示例 · 已看过项目背景，逐项核对公告节选。${D.quiz.demo.forecasts} 份普通预告中，${D.quiz.demo.correct} 份关键字段相符，${D.quiz.demo.quotes} 份原因通过程序定位。此例仅演示核对流程，与上面的网页实测分开保存。</p>
+ <label for="examReply" class="micro">粘贴整套答卷，无需提供密钥</label>
+ <textarea id="examReply" autocomplete="off" spellcheck="false" maxlength="131072" rows="4" placeholder='{"exam":"…","answers":{…}}'></textarea>
+ <div class="line"><button id="examGrade" type="button">本地打分</button><button id="examReplay" type="button" class="flat">重放在线答卷</button><button id="examClear" type="button" class="flat">清空</button></div>
+ <div id="examResult" role="status" aria-live="polite"></div>
+ <p class="micro">本页无法验证实际使用的模型。整批阅读和逐份推理的条件不同，分数仅供参考。关闭页面后，系统不保存答卷，也不改变策略。</p>
+ <aside id="apiHelp" class="hint">要让程序批量调用 OpenAI，API 与聊天分账。符合条件的 Pro 用户可去<a href="https://chatgpt.com/settings/billing" target="_blank" rel="noopener noreferrer">账单页</a>领取 API 额度，再查<a href="https://platform.openai.com/settings/organization/billing/credit-grants" target="_blank" rel="noopener noreferrer">到账和到期日</a>。赠送额度不足时可能动用付费余额。<a href="../PHASE5.md#api">离线预览与配置说明</a> · <a href="https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions" target="_blank" rel="noopener noreferrer">官方规则</a></aside>
+ </details></section>
+ <section class="card" id="review"><div class="lead"><h2>用 ChatGPT 读公告</h2><div class="line"><a download href="surprise_review.txt">下载阅读材料</a><a download href="surprise_reasons.csv">下载已核对的摘录</a></div></div>
+ <p class="desc">当前有 ${Object.keys(D.drivers).length} 份公告、${Object.values(D.drivers).flat().length} 条同页核验的摘录。可在「业绩对比」选择「机构预期」和「超预期」，点开公司对照原文。</p>
+ <p class="guide">想自己试一遍，可以下载示例材料，手动上传到 ChatGPT 并请它按文件开头的要求回答。材料只含公开信息和阅读要求。这里不会自动上传文件或调用 API。<a href="../PHASE5.md#review">查看导入步骤</a></p>
+ <details id="reviewBox"><summary>在本机核对 ChatGPT 的回答</summary>
+ <p id="rsteps">在「公告库」点开标有「双源相符」的预告或快报，下载单份材料。手动发给 ChatGPT 后，将返回的 JSON 粘贴到下面。这里只需公开公告的回答，请勿粘贴任何密钥。</p>
+ <label class="micro" for="reply">粘贴 ChatGPT 返回的 JSON</label>
+ <textarea id="reply" rows="4" maxlength="131072" spellcheck="false" autocomplete="off" aria-describedby="rsteps" placeholder='{"items":[…]}'></textarea>
+ <div class="line"><button type="button" id="checkReview">核对原文</button><button type="button" id="clearReply" class="flat">清空</button><button type="button" id="saveReview" hidden>下载核对结果</button></div>
+ <div id="reviewOutput" role="status" aria-live="polite"></div>
+ <p class="micro">这里只核对文件、分类关键词、页码和文字。若要保存到数据库，请下载核对结果，再双击项目里的「导入公告摘录.command」选择该文件。</p></details></section>
+ <div class="shelf"><section class="card"><h2>公告原件核验</h2><p class="caption">同日、同股、同报告期且报表类型相符，才比较金额。冲突或无法定位的记录不进入模型对照。</p>${kv(proof)}
+ <div class="block"><h3>从预告配对到可比事件</h3>${kv([["配对的历史成分股预告",nf(D.coverage.matched)],...Object.entries(D.coverage).filter(([k])=>k!=="matched"&&k!=="进入模型对照").map(([k,v])=>[esc(k),nf(v)]),["模型对照事件",nf(D.coverage["进入模型对照"]||0)]])}</div>
+ <div class="block"><h3>首份快报核验</h3>${kv([["当时成分股快报",nf(D.flash_coverage.all||0)],...Object.entries(D.flash_coverage).filter(([k])=>k!=="all"&&k!=="进入快报对照").map(([k,v])=>[esc(k),nf(v)]),["进入快报对照",nf(D.flash_coverage["进入快报对照"]||0)]])}</div></section>
+ <section class="card"><h2>预期与时间核验</h2><p class="caption">预测标明归母净利润和年份。网页里会变化的“今年”字段不进入计算。</p>
+ ${kv([["可用市场周数",nf(D.context.weeks)],["有公告前市场状态的比较记录",nf(D.context.paired)],["有行业排名的比较记录",nf(D.context.ranked)],["候选研报",nf(S.reports)],["已选研报",nf(S.selected)],["可核实的预测值",nf(S.usable)],["逐页复核的开发样本",D.brokers.papers],["自动提取与复核值一致",D.brokers.aligned],["自动跳过",D.brokers.skipped]])}
+ <div class="block"><h3>财务记录</h3>${kv(S.figures.map(x=>[({forecast:"预告",flash:"快报",actual:"财报"})[x.kind],nf(x.n)]))}
+ <p class="guide">共 ${S.periods} 个报告期，${nf(S.finances)} 条。快报和财报中 ${nf(S.figures.reduce((a,x)=>a+(x.late||0),0))} 条的更新时间晚于披露日。对应数值会延后到更新时间、来源记录时间和披露日三者中最晚的日期才可用。事后抓取不能还原全部历史版本。</p>
+ <p class="guide">来源包括巨潮资讯、东方财富的财务表与研报、项目已有的行情和指数快照。可以从事件返回原文。所有金额在库中以分保存。</p></div></section></div>`
+}
+let wPage=0;
+function track(){
+ const q=clean($("wq").value),key=$("wstatus").value;
+ const data=(D.tracking||[]).filter(r=>clean((r.name||"")+r.code).includes(q));
+ const accepted=r=>r.first_direction&&r.first_direction!=="unknown";
+ const filter={all:()=>true,valid:accepted,above:r=>r.first_direction==="above",below:r=>r.first_direction==="below",
+   blocked:r=>r.reason||r.state.includes("隔离"),waiting:r=>!r.date&&r.state==="等待财报",mature:r=>r.direction};
+ const rows=data.filter(filter[key]),count=9;
+ $("wcount").textContent=`当前 ${rows.length} 家。${rows.filter(accepted).length} 家可核实首次预告或快报，${rows.filter(filter.mature).length} 家已有财报结果。`;
+ $("wlist").innerHTML=rows.slice(wPage*count,(wPage+1)*count).map(r=>{
+   const a=r.estimate-r.band,b=r.estimate+r.band;
+   return `<div class="insight"><div class="spread"><h3>${esc(r.name||r.code)}</h3><small>${esc(r.code)} · ${period(r.period)}</small></div>
+    <div class="spread"><div><div class="label">模型预期</div><b>${fmt(r.estimate)}</b></div><div><div class="label">可见同季 · ${r.base_period.slice(0,4)}</div><b>${fmt(r.base)}</b></div></div>
+    <p class="caption">比较下界 ${fmt(a)}　上界 ${fmt(b)}</p>
+    ${r.date?`<p class="caption">${esc(r.date)} ${esc(D.kinds[r.kind])} · ${esc(r.reason||range(r.low,r.high))}</p>`:""}
+    ${r.revision_on?`<p class="micro">${r.revision_on} 有修订，请查看原件。</p>`:""}
+    ${r.direction?`<p class="caption">财报 ${fmt(r.actual)} · ${esc(D.directions[r.direction])}，${r.result_day} 可核</p>`:""}
+    <footer>${r.first_direction?stamp(r.first_direction):`<span class="chip">${esc(r.state)}</span>`}
+    <button class="flat" data-track="${esc(r.code)}">查公告 ↗</button></footer></div>`
+ }).join("")||'<p class="caption">本批次没有符合这些条件的公司。</p>';
+ $("wlist").querySelectorAll("button").forEach(b=>b.onclick=()=>{resetLib(b.dataset.track);changeTab("library");$("tabs").scrollIntoView({block:"start"})});
+ pager("wpager",rows.length,wPage,count,n=>{wPage=n;track()})
+}
+function forward(){
+ options("wstatus",{all:"全部公司",waiting:"等待披露",valid:"首份已核对",above:"首次超预期",below:"首次低于预期",blocked:"待核或隔离",mature:"已有财报"},"all");
+ $("wq").oninput=$("wstatus").onchange=()=>{wPage=0;track()};
+ $("wclear").onclick=()=>{$("wq").value="";$("wstatus").value="all";wPage=0;track()};
+ track();
+ $("future").innerHTML=(D.forward||[]).map(p=>`<div class="card gap"><div class="lead"><h2>先记录预测，再等财报核对</h2><a href="surprise_forward.csv" download>下载封存的预测</a></div>
+ <p class="desc">${period(p.period)} · 季初的 ${p.universe} 家样本中，${p.excluded} 家已有披露或报告期待核，${p.insufficient} 家资料不足，已封存 <em>${p.n} 家</em>归母净利润预测。</p>
+ <p class="caption">实际封存于 ${p.sealed.slice(0,19).replace("T"," ")}（北京时间）。模型只用 ${p.cut} 之前可见的历史输入。封存之后的财报将用于检验，原预测不会被后来的数据改写。</p>
+ <div class="hint">${p.mature?`已有 ${p.mature} 家能核实财报，模型在 ${p.wins} 家比基线更准。`:"正在等待后续财报。此批与历史回看分开统计，当前没有前瞻得分。"}这是一批固定的研究样本，未生成交易指令。</div></div>`).join("")
+}
+renderModes();historical();forecasts();resetLib();libraryControls();checks();reviewControls();testControls();forward();
+if(location.hash==="#exam")showTest();
+if(location.hash==="#online"){changeTab("audit");$("webResult").scrollIntoView({block:"center"})}
+if(["#links","#annual"].includes(location.hash)){changeTab("library");switchLibrary(location.hash.slice(1))}
+if(location.hash==="#review")showReview();
+if(["#library","#history","#audit","#watch"].includes(location.hash))changeTab(location.hash.slice(1));
+</script></body></html>
+

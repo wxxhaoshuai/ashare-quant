@@ -1,0 +1,12 @@
+{
+  "version": "g2-csi300-24m-cushion-01",
+  "scope": "追加诊断。已看过低波、纯价量、强势股集中与强势股控仓的部分开发期结果。只替换原先固定98%目标仓位的三种方法的仓位规则，不改变九种主试验及判定。",
+  "bases": ["price", "rich", "leader"],
+  "scenarios": ["standard", "double", "prefunded"],
+  "policy": "设收盘权益为V，从现金起步至本次收盘的历史最高权益为H，可承受回撤为d。下周目标仓位上限为 min(0.98, max(0, (V - (1-d) × H) / (d × V)))。只使用原先的d=25%，不调倍数。保留原交易约束与免调仓区间，不分拆卖出，不借款。",
+  "evidence": "沿用每个起点从现金重开的73个窗口和连续八年账户，分别比较双达标次数、收益中位数、连续回撤、仓位、四段固定窗口和三情形同月达标。成交有延迟，无法保证不越线。只作事后诊断，不参加原比较。",
+  "references": [
+    "https://business.columbia.edu/sites/default/files-efs/pubfiles/6358/drawdownminimization.pdf#page=2",
+    "https://www.sciencedirect.com/science/article/pii/S0165188908000973"
+  ]
+}

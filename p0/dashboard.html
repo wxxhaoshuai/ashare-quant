@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>资金行为与量价研究 · A 股实验室</title>
+<style>/*STYLES*/</style>
+</head>
+<body>
+<header><div class="wrap head">
+<a class="brand" href="index.html" title="返回量化总览"><svg viewBox="0 0 32 32" width="30" height="30" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#116055"/><path d="M7 24V14M13 24V9M19 24V17M25 24V7" stroke="#d4f3da" stroke-width="2.7"/></svg>A 股实验室</a>
+<nav><a href="#review">检验</a><a href="#pool">因子库</a><a href="#watch">资金观察</a><a href="#data">数据</a></nav>
+<a class="external" href="http://127.0.0.1:8769/" target="_blank" rel="noopener noreferrer">本地模拟盘 ↗</a>
+</div></header>
+<main class="wrap">
+<noscript>交互图表需要浏览器启用 JavaScript。可直接阅读 <a href="p0.md">文字版</a>。</noscript>
+<div class="eyebrow"><span class="dot"></span>第八阶段　/　P0 资金与量价　/　第二轮</div>
+<div class="hero">
+<div><h1>哪些信号经得住交易成本？</h1><p id="verdict"></p></div>
+<div class="notice">仅研究观察<span>历史截至 2026.12.11</span></div>
+</div>
+<section id="gates" aria-label="各项独立门槛"></section>
+<p class="small" id="goal"></p>
+<section class="pane" id="review">
+<div class="titleline"><h2>策略对照</h2><span class="sub">每段各从 100 万元起步，收益均已扣费</span></div>
+<div class="controls">
+<label class="select">新增信号<select id="factor"></select></label>
+<div class="tabs" role="group" aria-label="历史时段" id="epochs"><button data-value="validation">2022 — 2024</button><button data-value="recent">2025 — 2026*</button></div>
+<div class="tabs" role="group" aria-label="交易假设" id="modes"><button data-value="standard">标准成本</button><button data-value="double">双倍成本</button><button data-value="prefunded">预留现金</button></div>
+</div>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<div id="plotTitle" class="titleline"><div id="legend"></div><div class="tabs slim" id="curves" role="group" aria-label="图表指标"><button data-value="return">累计收益</button><button data-value="dd">收盘回撤</button></div></div>
+<div id="chart" tabindex="0" role="group" aria-label="每日收盘曲线，使用左右键查看逐日数值"><svg id="plot" aria-hidden="true"></svg><output id="tip" hidden></output></div>
+<div id="note" class="note"></div>
+<div class="half">
+<section><h3>每年都赚钱了吗？</h3><div id="years"></div></section>
+<section><h3>拿掉表现最好的一周</h3><div id="stress"></div></section>
+</div>
+<details id="method"><summary>看懂信号、排序相关和置信区间</summary><div id="explain"></div></details>
+</section>
+<section id="pool">
+<div class="titleline"><h2>全部 27 个候选</h2><span id="listed"></span></div>
+<p class="small">下表固定展示两段累计净收益。点名称查看曲线和观察组。点列名排序。盈利、胜过原价量、控制回撤是不同的检验。</p>
+<div class="filters">
+<input id="find" type="search" placeholder="按名称或标识搜索" aria-label="检索因子">
+<select id="family" aria-label="因子类别"></select>
+<select id="screen" aria-label="按筛查条件过滤"><option value="all">全部条件</option><option value="coverage">两段覆盖合格</option><option value="short">覆盖不足</option><option value="profitable">两段标准费盈利</option><option value="ahead">两段标准费胜基线</option><option value="stress">两段双倍费盈利</option><option value="stable">加强稳定性合格</option></select>
+<button id="reset">清除筛选</button>
+</div>
+<div class="tablebox" tabindex="0"><table aria-label="候选信号对照"><thead id="factorHead"></thead><tbody id="factors"></tbody></table></div>
+</section>
+<section id="watch" class="pane">
+<div class="titleline"><h2>资金买入能持续吗？</h2><span>12 月 25 日收盘后封存</span></div>
+<div class="flow" id="flow"></div>
+<p id="pairText"></p>
+<div class="filters">
+<input id="stock" type="search" placeholder="代码、名称、行业" aria-label="检索股票">
+<select id="bucket" aria-label="查看观察组"><option value="plain">分段同时满足</option><option value="strict">删日后仍满足</option><option value="all">全部 300 只</option><option value="member">当前因子的观察组</option><option value="new">对比原价量新进入</option><option value="out">对比原价量退出</option><option value="missing">缺少一侧数据</option></select>
+<label class="select">对照因子<select id="watchFactor"></select></label>
+</div>
+<p id="watchLabel" class="small"></p>
+<div class="tablebox" tabindex="0"><table aria-label="资金和收盘强度"><thead><tr><th>个股</th><th>最弱收强分</th><th>删日下限</th><th>最弱融资占比</th><th>删日下限</th><th>原排名 → 混合</th><th>观察组</th></tr></thead><tbody id="watchList"></tbody></table></div>
+<div class="titleline" id="pagination"><button id="back">上一页</button><span id="page"></span><button id="next">下一页</button></div>
+<p class="note" id="maturity"></p>
+</section>
+<section id="data"><h2>证据与数据质量</h2><div id="audit"></div>
+<details open><summary>下载本地源表</summary><p class="small">CSV 中比率用小数，金额列以 fen 结尾的单位为分。空白代表未定义或缺失。各组不可相加。</p><div id="files"></div></details>
+</section>
+<footer><span>本机离线报告　·　禁止自动晋级</span><a href="alpha.html">上一轮研究</a><a href="p0.md">阅读摘要</a><a href="#review">回到对照 ↑</a></footer>
+</main>
+<script id="evidence" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

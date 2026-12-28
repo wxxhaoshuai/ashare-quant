@@ -1,0 +1,522 @@
+{
+  "AP202509031738360807": {
+    "amount": "16621.04",
+    "issuer": "002475",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "f7bc9e5b725aec7b401f2e2af31ad13e1d833cc0b68c9f5d82b266b83807d970",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202509231749165273": {
+    "amount": "16717",
+    "issuer": "002475",
+    "method": "扩展表格复核",
+    "page": 3,
+    "reason": null,
+    "sha256": "67a5164aab3dd497f5b9b2c501c7fa4f2546b4ec4308dc8e9dbead09921b785f",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510201765663834": {
+    "amount": "2224",
+    "issuer": "688256",
+    "method": "扩展表格复核",
+    "page": 3,
+    "reason": null,
+    "sha256": "275499f8807cd9310fd22a8d7e3fecbee96d671f69abd81ad6b046facd534903",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510211766177157": {
+    "amount": "951",
+    "issuer": "002230",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "8d0abc7458a8c523f9fabbcd458135a0f2aa4036ad66643fc6b53e8a4bf6890f",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510221766929694": {
+    "amount": "929",
+    "issuer": "002230",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "a00240352ed789627852e6dacdb17e525118528b469b1b8e42b6c912d1693765",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510251768824037": {
+    "amount": "-5527",
+    "issuer": "600438",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "128a04c38869a0c89287b29bc083ae59b0ac1d02f0c61edf92fcd49e350b90a0",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510271769780098": {
+    "amount": "53123",
+    "issuer": "601088",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "f56a19127a8c9a2cb2ea1517260f304d5f7dc00155454de2d522c3680a003e6e",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510271769832064": {
+    "amount": "12283",
+    "issuer": "600989",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "e50b3c2aa8fc38be1406e1ba5d4fcd1c5346e27767b06dc8483253fa8f7d51a7",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510281770424530": {
+    "amount": "14907",
+    "issuer": "603259",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "f28547df36dcc67b5127640ced4cd14d2c3408dc894416f2233aef35a1f368f8",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510281770617253": {
+    "amount": "1329",
+    "issuer": "600029",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "5337cef9570db643c79f7de103d260f956302329ce9f3ebf48bbba3561d8ac3a",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510281770682592": {
+    "amount": "17209",
+    "issuer": "603259",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "e56f3ce2bf3c5b52732800571427cc015070077df782341e87957950b15f18b8",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510281770702320": {
+    "amount": "1513",
+    "issuer": "300413",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "22510b1c767b8b2978d959d1763f1d4b7e88933a3f84da5afebd9a42b09fa61e",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510291771272267": {
+    "amount": "4929.90",
+    "issuer": "300476",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "e60bbeda8a4226cf0eeb6ab3914f683b6311903708512b7c88cb5887c4848201",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510291771392080": {
+    "amount": "6781",
+    "issuer": "000792",
+    "method": "扩展表格复核",
+    "page": 5,
+    "reason": null,
+    "sha256": "73ece229e4e0b4fc68de68618f3eb6c824745e1ded0104f13cc7d3ed5ef5750b",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510301771728965": {
+    "amount": "1671",
+    "issuer": "300759",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "8aa2d65a55f54e498fbae3a5cd9628acb9551d75480ed4f25a6199aaffab2673",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510301771734340": {
+    "amount": "2756",
+    "issuer": "300033",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "21d4c5b2a34c9dda9b2ff2a6eac174857323bcabb99b385fabc9fb027ddae483",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510311772360534": {
+    "amount": "-897",
+    "issuer": "600588",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "73d48179909543157526c3149cce6bddd2e78099043f5842b092338a4f4265c0",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510311772376599": {
+    "amount": "3678",
+    "issuer": "002304",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "4b832c543e8babf275ca40495d11111d443520d6735b044a8d17c0c8ccdef421",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510311772414395": {
+    "amount": "5684",
+    "issuer": "600489",
+    "method": "扩展表格复核",
+    "page": 5,
+    "reason": null,
+    "sha256": "8ce6f636f8a9c799b3ea2e471a092b835a4e5cc7e7f731acdaab3c61d603b539",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510311772429131": {
+    "amount": "3237",
+    "issuer": "688036",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "8d72657cb82c1683d8af40702871327954f7ef2781100754ae01625c7c8813b7",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510311772510541": {
+    "amount": "26472",
+    "issuer": "601211",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "fe1bc5506af130beb229124b7c16be7f82b40d1fe3dc90cabcc9fc277702e5d5",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510311772517730": {
+    "amount": "9976",
+    "issuer": "300502",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "cb5b512ec27c41bb1f6fd596907f59c1cc66d93f5ec41d61c09f6455a26076c8",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510311772517742": {
+    "amount": "-4398",
+    "issuer": "002459",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "46a8be2ea6966d97dadf1a85aaa72eb9c5771d776c1f0ecfed58fe1b401f1a3b",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202510311772662099": {
+    "amount": "4542",
+    "issuer": "000100",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "d6ce7e523682258e7638b2c3f1036e5920f488e45c0cfc292511b617fde25c30",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511021773734755": {
+    "amount": "796",
+    "issuer": "601111",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "568f1c02fd1f2cf5c0272a80af178e8e98dc86337e4ddbebb2f3ce89d76f4ca2",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511021773747437": {
+    "amount": "1385",
+    "issuer": "688472",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "fa5a0b291a5737ec39431adb07f5d0e25331a746f2de7cc7ae8cd6a90de8458c",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511031774185579": {
+    "amount": "4939",
+    "issuer": "600489",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "57d5ed86e0f8b36ae03cb4a2d2d106df40af2a07a3583ec6bf214541af0e70da",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511031774249523": {
+    "amount": "1551",
+    "issuer": "603986",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "997d40da8de81c661ff8e9e8338724cd41578816c537149848764f4af009792a",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511031774376562": {
+    "amount": "1664",
+    "issuer": "300759",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "fe296415aeec507aabb5064b553be097a821e365af2f9da6862097d13fe38fad",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511031774410830": {
+    "amount": "5545",
+    "issuer": "300124",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "3e6aab475b7a4eabdf2dad0fbe025432bfa41174a1c2e997559e0251a1342546",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511031774514426": {
+    "amount": "4424",
+    "issuer": "600160",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "dcad7a843dad2dfc209b5f8ccd78dd89f20fc4a4b769e57cc22a1a26347ad1a8",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511051775455798": {
+    "amount": "-909",
+    "issuer": "600588",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "b33edae7c7f3301e7508e07ae58606196b80614e68a370b7227b0a88febe00f5",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511051775482873": {
+    "amount": "2342",
+    "issuer": "300251",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "17e6eaa7a9f33b5b32f8ba3a1300fc7dc417d52d911a6843d804d7bed5c467dd",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511051775515508": {
+    "amount": "5865",
+    "issuer": "603799",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "34439b21114004d00e194a7bbcaf73858bf2ee5dfcbfbd113324d519fc84b311",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511061776091711": {
+    "amount": "11263",
+    "issuer": "300308",
+    "method": "扩展表格复核",
+    "page": 3,
+    "reason": null,
+    "sha256": "e1a7032e4f5185e8d0ffc59aa2bb6ba902bb83ad6e8fdfd96ad26a53807af4ea",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511061776146473": {
+    "amount": "413",
+    "issuer": "002460",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "46000b821e1a26e06b3c79ee37b00bc6ac6e164dde6c106f5457149f87aa826c",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511061776146510": {
+    "amount": "362",
+    "issuer": "601138",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "d0b17210874ca24a2e5c4308490bc094a7636135bce22d995755b0e9453adf14",
+    "unit": "亿元",
+    "year": "2025"
+  },
+  "AP202511061776269590": {
+    "amount": "2229",
+    "issuer": "688008",
+    "method": "扩展表格复核",
+    "page": 3,
+    "reason": null,
+    "sha256": "d7379a3c7493f413a8040c93cecfdaad4bce36bfd45f68f8737907ab3d2bb224",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511091778159329": {
+    "amount": "25",
+    "issuer": "688126",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "daa3fac4cd40c4321ada5a8735c323f63f70c41b02649aac47b5b100163e0387",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511101778560658": {
+    "amount": "133",
+    "issuer": "603260",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "563738894e800bb146bf3bc41998f0a650c325ce137eb127aa58d04da8471135",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511101778677064": {
+    "amount": "1691",
+    "issuer": "002074",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "e0b9c8a97ac79601e64f097cacfd5ee07bcea5f9212214e55856abe103367280",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511111779303815": {
+    "amount": "-55",
+    "issuer": "600438",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "a59039c1e144a22bece60e912dbf0e2d768ecbe66003a90a0db928606d980edf",
+    "unit": "亿元",
+    "year": "2025"
+  },
+  "AP202511111779303828": {
+    "amount": "-36",
+    "issuer": "601012",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "89ac22af09b788b6c2bde2547687e00b4fe72fa8c22d95e80dfd04c62023f84a",
+    "unit": "亿元",
+    "year": "2025"
+  },
+  "AP202511181783767903": {
+    "amount": "1235",
+    "issuer": "002709",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "ff3e44da3f25a0f5e2136ff885291e19ae43cba5153cbc11f685ac82f6e9f747",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202511191784392482": {
+    "amount": "4047",
+    "issuer": "002050",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "6bd6a87859f3e2ad4d05ab966d444a7f92d38d13807202bdf571e90a5bef8122",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202512021792647330": {
+    "amount": "4620",
+    "issuer": "605499",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "213dd8364e3a6873b431158f0d900d0ab5a7c1c689cf02f20ee593054454346a",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202512031793016767": {
+    "amount": "2476",
+    "issuer": "688012",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "77b472ef826fafc39978a36df26cf29ef30e357aa7d0ce5a4fcbf8be4e8d746f",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202512171802316611": {
+    "amount": "1197",
+    "issuer": "002709",
+    "method": "扩展表格复核",
+    "page": 3,
+    "reason": null,
+    "sha256": "23092a9d8b4997ad404d537724469c69c20a299c13b49c647db51aff7b99ae3a",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202512181802843289": {
+    "amount": "3787",
+    "issuer": "302132",
+    "method": "扩展表格复核",
+    "page": 1,
+    "reason": null,
+    "sha256": "62547da327d7d11d2ed48c413af48ee3168b2df684299bff499121206f181750",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202512261808585254": {
+    "amount": "5468",
+    "issuer": "300124",
+    "method": "扩展表格复核",
+    "page": 3,
+    "reason": null,
+    "sha256": "1092aaf0f5badecf2d8b396a79f670087b52af26e1d09d055a524ee922f80627",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202601041814856702": {
+    "amount": "3206",
+    "issuer": "002916",
+    "method": "扩展表格复核",
+    "page": 2,
+    "reason": null,
+    "sha256": "e6a320a5cbcb108868a891852081d373f2ec66f17208808104e92b0615c3b8e0",
+    "unit": "百万元",
+    "year": "2025"
+  },
+  "AP202601051815328245": {
+    "amount": "2122",
+    "issuer": "688012",
+    "method": "扩展表格复核",
+    "page": 3,
+    "reason": null,
+    "sha256": "a88d0f1be58bb9e19c7c416df8cb212659ba39b744e955616c0d0157d8b3b5ad",
+    "unit": "百万元",
+    "year": "2025"
+  }
+}

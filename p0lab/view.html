@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>选股与成本对照 · A 股量化研究</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap cap">
+<a class="brand" href="index.html"><svg width="23" height="23" viewBox="0 0 23 23" aria-hidden="true"><rect width="23" height="23" rx="6" fill="#145d52"/><path d="M5 17v-5m6 5V5m6 12V9" stroke="#fff" stroke-width="2.6"/></svg> A 股量化研究</a>
+<nav><a href="p0.html">资金与量价</a><a aria-current="page" href="#top">选股与成本</a><a href="paper_compare.html">模拟盘对照</a></nav>
+<span class="local">本机历史研究</span></div></header>
+<main class="wrap" id="top">
+<section class="intro">
+<div><div class="eyebrow">第八阶段 &nbsp; / &nbsp; P0 &nbsp; / &nbsp; 第三轮</div>
+<h1>资金信号能否带来额外收益？</h1>
+<p>标准成本下，两段都盈利的三个版本，近期均未跑赢原价量。</p></div>
+<div class="kpis" aria-label="12 个版本的检验结果">
+<div><b>10<span> / 12</span></b><small>覆盖足够</small></div>
+<div><b>3<span> / 12</span></b><small>两段都盈利</small></div>
+<div><b>0<span> / 12</span></b><small>通过稳定性检验</small></div>
+</div>
+</section>
+<noscript>此页需启用本地脚本。可查看 <a href="p0lab.md">文字报告</a>。</noscript>
+<section id="compare" class="panel">
+<div class="toolbar">
+<div class="fields"><select id="factor" aria-label="选择一个因子"></select>
+<div class="segments" id="variant" role="group" aria-label="信号版本"><button data-key="raw">当期</button><button data-key="slow">四期平均</button></div></div>
+<div class="fields"><div id="epoch" class="segments" role="group" aria-label="历史区间"><button data-key="validation">2022–24</button><button data-key="recent">2025–26</button></div>
+<select id="mode" aria-label="选择成本和可用现金"><option value="standard">标准成本</option><option value="double">双倍成本</option><option value="prefunded">预留现金</option></select></div>
+</div>
+<div class="note" id="fallback" hidden></div>
+<div class="core">
+<div class="chartBox">
+<div class="between"><h2>累计净收益</h2><small id="duration"></small></div>
+<div id="legend" class="legend"></div>
+<div id="plot" tabindex="0" role="group" aria-label="净收益曲线，按左右键逐日查看，按结束键回到期末"><svg id="graph" aria-hidden="true"></svg></div>
+<div class="lastrow"><span id="values"></span><small>按交易日排列</small></div>
+</div>
+<div class="side">
+<div class="between"><h2>收益差从哪来</h2><select id="reference" aria-label="选择比较对象"></select></div>
+<div id="edge" role="status"></div>
+<div id="parts"></div>
+<div class="split"><div><small>累计换手</small><strong id="turn"></strong></div><div><small>回撤上界</small><strong id="risk"></strong></div><div><small>交易成本</small><strong id="cost"></strong></div></div>
+</div>
+</div>
+<div class="explain"><span class="tag" id="periodName"></span><p id="plain"></p></div>
+</section>
+<div class="twocol">
+<section id="catalog" class="panel block">
+<div class="between"><h2>两段历史，分开看</h2><span id="tableMode"></span></div>
+<p class="muted">点击版本查看曲线。两段各自从 100 万元现金开始，表内为累计净收益。后段截至 2026 年 12 月 11 日。</p>
+<div class="scroll" role="region" aria-label="两段收益全表" tabindex="0"><table>
+<thead><tr><th>方案</th><th>2022–24</th><th>2025–26</th><th>都盈利</th><th>都胜原价量</th></tr></thead>
+<tbody id="matrix"></tbody>
+</table></div>
+<p class="foot">四期平均使用最近四个有记录的信号日，含本期。原价量与四期价量是对照组。未启用的方案只显示对应对照表现。两项判断不包含统计检验。窄屏可左右滑动表格。</p>
+</section>
+<aside>
+<section class="panel block" id="gates">
+<div class="between"><h2>为什么没通过</h2><span class="status">仅观察</span></div>
+<h3 id="current"></h3>
+<div id="gateList"></div>
+<details><summary>查看排序与收益区间</summary><div id="stats"></div></details>
+<details><summary>查看信号算法与方向</summary><p id="formula"></p></details>
+</section>
+<section class="panel block observe">
+<h2>首期观察名单</h2>
+<p id="observation"></p>
+<div class="due"><div>5 个交易日<b>2027-01-05</b></div><div>20 个交易日<b>2027-01-26</b></div></div>
+<p class="foot">以上为预计复核日。收盘后取得完整日线才计算静态毛收益。名单固定于 12 月 27 日，单独观察，不发委托。</p>
+<a href="p0lab_members.csv" download>下载 14 组完整排名 ↓</a>
+</section>
+</aside>
+</div>
+<section class="panel block">
+<div class="between"><h2>两年翻倍检验</h2><span class="status">期末翻倍 0 / 468</span></div>
+<div class="windows" id="windows"></div>
+<p class="foot">全部窗口取自 2022–2024 年，近期不足完整两年。每一版本与情景均含 13 个高度重叠的窗口，最多取 1 个互不重叠的两年样本。最高收益为事后极值，不能当作预期。</p>
+</section>
+<section class="panel block">
+<div class="between"><h2>数据与核验</h2><a href="p0lab.md">文字报告 ↗</a></div>
+<p class="muted">期间收益扣除模拟交易成本。回撤上界采用日内保守估算。两段历史均在前几轮研究中用过，真实成交和未来收益尚待验证。</p>
+<details><summary>对照方法和样本限制</summary>
+<p>六个因子各做两版。每版用对应价量的排名占 80%，新信号的排名占 20%。当期版对比原价量，四期版还须胜仅平滑价量的对照。个股缺值时沿用相应基线，整周不足 80% 也回到基线。融资只用信号日前一交易日及更早的记录，无法确认机构身份或净买入。</p>
+<p>两段历史已用于先前研究。88 项排序假设中各段有 67 项可检验，196 列周收益差中各段有 192 列可估计区间。每一段、每种检验、每组种子及每种分块单独做同时校正。使用三组固定种子，分块 8、13、26 周，各重抽 5,000 次。通过要求按预案同时满足，不合并样本数。按既定顺序去掉区间重叠后，20 日观察分别为 33 次和 21 次。</p>
+<p>标准成本含佣金、印花税、过户费与冲击成本。预留现金时，买入不提前使用同轮卖出所得。累计换手按总成交额除以两倍平均期初权益估算，未年化。每段股息、价差及节费差额按两本模拟账核算，持仓变化也会改变费用。</p>
+<p id="receipt"></p></details>
+<details id="dataFiles"><summary>下载 13 张 CSV 表格</summary><div id="files" class="files"></div></details>
+</section>
+<footer><a href="index.html">← 返回研究首页</a><span>本地静态报告 · 未连接券商或外部模拟账户</span></footer>
+</main>
+<script id="dataset" type="application/json">/*DATA*/</script>
+<script>/*LOGIC*/</script>
+</body></html>

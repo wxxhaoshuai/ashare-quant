@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>沪深 300 周度研究</title>
+<style>
+:root{--ink:#142e3a;--grey:#516973;--paper:#f3f6f5;--line:#d8e3e1;--teal:#007565;--gold:#a35c02;--red:#a13936;--light:#e1f2ee}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112f3c;color:#fbfffd}
+main,.head{max-width:1240px;margin:auto;padding:0 32px}
+.head{padding-top:30px;padding-bottom:32px;display:flex;justify-content:space-between;align-items:center;gap:25px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(24px,3.2vw,38px);font-weight:650;letter-spacing:1px;margin:5px 0}
+h2{font-size:19px;font-weight:650}
+.kicker{color:#98d2c7;font-size:12px;letter-spacing:2px}
+.head p{color:#c8d9dd;font-size:14px}
+#decision{border-left:3px solid #e3b16b;padding-left:20px;min-width:240px}
+#decision b{font-size:19px;display:block;margin-bottom:4px}
+#decision div{color:#f8d59b}
+.controls{display:flex;gap:18px;align-items:end;flex-wrap:wrap;padding:21px 0}
+label{color:var(--grey);font-size:13px;display:grid;gap:6px;flex:1;min-width:150px}
+select,button{font:inherit;color:inherit;cursor:pointer}
+select{width:100%;appearance:auto;border:1px solid #cddbd9;border-radius:7px;background:white;padding:9px 12px;font-size:15px;color:var(--ink);height:44px}
+select:focus-visible,button:focus-visible{outline:3px solid #54b8ac}
+.panel,.metrics{border:1px solid var(--line);background:white;border-radius:13px;margin:0 0 18px}
+.panel{padding:21px 23px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:21px 0}
+.metric{padding:0 21px}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric b{display:block;font-size:clamp(23px,2.4vw,32px);font-weight:640;line-height:1.4;margin:3px 0}
+.metric span,.hint,summary,caption{color:var(--grey);font-size:13px}
+.plus{color:var(--teal)}.minus{color:var(--red)}
+.between{display:flex;gap:14px;align-items:baseline;justify-content:space-between;flex-wrap:wrap}
+.chartarea{position:relative;margin-top:12px}
+svg{display:block;max-width:100%;overflow:visible}
+svg text{font-family:inherit;fill:var(--grey);font-size:11.5px}
+#tooltip{display:none;position:absolute;background:#102e3bee;color:white;border-radius:8px;pointer-events:none;min-width:180px;padding:10px 14px;font-size:13px}
+#tooltip div{display:flex;justify-content:space-between;gap:16px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:#38505b}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:7px;border-radius:4px}
+.big{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}
+.scroll{width:100%;overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:14px}
+th,td{padding:12px 12px;text-align:right;border-bottom:1px solid #e6edeb}
+th:first-child,td:first-child{text-align:left;padding-left:8px}
+th{font-weight:500;color:var(--grey);font-size:13px}
+tr:last-child td{border:0}
+tr.selected{background:var(--light)}
+tr.control{background:#f4f7f8}
+tr button{border:0;background:transparent;padding:0;font-weight:600;color:#006c61}
+tr button:hover{text-decoration:underline}
+.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;padding-top:12px}
+.lineitem{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #edf1ef;padding:4px 0 10px}
+.lineitem span{color:var(--grey)}
+.lineitem b{font-weight:600}
+#description{color:#4c636e;font-size:14px;margin-top:9px}
+#verdict{background:#fcf5e9;color:#78430c;margin-top:16px;padding:13px;border-radius:8px;font-size:14px}
+#verdict.pass{color:#064e43;background:var(--light)}
+small{font-size:13px;line-height:1.6;color:var(--grey)}
+.note{padding-top:12px;margin-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--grey)}
+summary{cursor:pointer;font-size:15px;font-weight:600}
+details p{font-size:14px;margin:10px 0}
+footer{padding:10px 0 30px;font-size:13px;color:var(--grey)}
+.phasebar{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:19px 0 0;justify-content:space-between}
+.phases{display:flex;align-items:stretch;flex-wrap:wrap;gap:5px}
+.phases a,.tools button{font-size:14px;padding:8px 14px;color:var(--ink);text-decoration:none;border-radius:7px;border:1px solid #cddbd9;background:white;display:inline-block}
+.phases a[aria-current]{color:white;background:#126d61;border-color:#126d61}
+.phases a#growthLink{border-color:#8bb9b0;color:#075f54;background:#e5f3ef;font-weight:600}
+@media(max-width:620px){.phases a#growthLink{flex-basis:100%}}
+.tools{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:6px;justify-content:space-between}
+.tools button{font-size:13px;font-weight:500;color:#075b51;white-space:nowrap}
+.tools button:hover,.phases a:not([aria-current]):hover{box-shadow:0 0 0 1px #059581}
+#breakdown,#experience{gap:4px 22px}.mini{font-size:14px}
+.monthGrid{display:grid;grid-template-columns:52px repeat(12,1fr);gap:5px;align-items:stretch;padding-top:13px;font-size:13px}
+.monthGrid span,.monthGrid button{padding:8px 1px;display:grid;place-items:center;border-radius:5px}
+.monthGrid span{color:var(--grey)}.monthGrid button{border:0;min-height:40px;font-size:13px}
+.monthGrid button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--ink)}
+.monthGrid .empty{color:#95a6ac}
+#monthInfo{padding-top:12px;font-size:14px}
+#monthInfo b{margin-right:10px}
+.touchHint{display:none}
+.inspect summary{display:flex;align-items:center;gap:7px;color:#075b51}
+.inspect summary:before{content:'＋';font-size:15px}
+.inspect[open] summary:before{content:'−'}
+.inspect .daypick{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 4px}
+.daypick label{flex:0 0 163px;min-width:0}
+.daypick button{background:white;border:1px solid #cddbd9;color:#075b51;border-radius:7px;padding:8px 13px;height:44px;min-width:44px}
+.daypick button:disabled{opacity:.4;cursor:default}
+#dayText{color:var(--ink);font-size:14px}
+#dayResult{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px 19px;font-size:14px}
+#dayResult .lineitem{display:grid;gap:4px}
+.head p span{white-space:nowrap}
+@media(max-width:920px){.monthGrid{grid-template-columns:repeat(6,1fr);gap:4px}.monthGrid .year{grid-column:1/-1;justify-content:start;padding:7px 0;font-weight:600}.monthGrid .month{display:none}.monthGrid button{display:flex;flex-direction:column;align-items:center}.monthGrid button:before{content:attr(data-month);font-size:11px;opacity:.85}.monthGrid button{min-height:52px;padding:5px 0;font-size:12px}
+.touchHint{display:inline}.scroll th:first-child,.scroll td:first-child{position:sticky;left:0;background:white;box-shadow:1px 0 #d8e3e1;padding:8px;max-width:128px;white-space:normal;min-width:95px}
+.scroll td:first-child button{min-height:38px}.scroll tr.selected td:first-child{background:var(--light)}.scroll tr.control td:first-child{background:#f4f7f8}}
+@media(max-width:620px){.phasebar{gap:8px;padding-top:14px}.phases{width:100%}.phases a{flex:1;text-align:center;font-size:13px;padding:10px 4px}.phasebar small{font-size:12px}.tools{gap:6px}.tools button{padding:9px 12px}.controls{padding:12px 0}.mini .lineitem b{line-break:anywhere}.metrics .metric b{font-size:clamp(18px,5.2vw,22px)}#breakdown,#experience{gap:7px 12px}.metric span{display:block}.chartarea{margin-left:-5px}.monthGrid{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:360px){.metrics .metric b{font-size:16px}.metric{padding:0 8px}}
+@media(max-width:930px){.big{display:block}.metrics{grid-template-columns:1fr 1fr;row-gap:16px}.metric:nth-child(3){border:0}.head{align-items:flex-start;flex-direction:column}.head p{font-size:13px}}
+@media(max-width:620px){.head,main{padding-left:14px;padding-right:14px}.head{padding-top:20px;padding-bottom:20px;gap:16px}.controls{gap:9px}.controls label{min-width:120px}.controls label:last-child{flex-basis:100%}.panel{padding:16px 13px}.metric{padding:0 12px}.metric span,.hint{font-size:12px}.metric b{font-size:22px}.details{grid-template-columns:1fr 1fr;gap:5px 12px}.lineitem{flex-direction:column;gap:0;font-size:14px}h2{font-size:17px}.legend{gap:7px;font-size:12px}select{padding:7px}table{font-size:13px}}
+@media print{body{background:white}.head{background:white;color:var(--ink)}.head p,#decision div,.kicker{color:var(--grey)}.panel,.metrics{break-inside:avoid}main,.head{padding:10px}.scroll{overflow:visible}table{font-size:10px}th,td{padding:6px}.controls{display:none}.big{display:block}}
+.homeFrame{width:min(100%,1240px);margin:auto;padding:0 32px}.homeTop{background:#112f3c;color:#fff}.homeTop .homeFrame{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:30px;padding-bottom:31px}
+.homeTop p{color:#d2e7e8;font-size:14px}.homeCap{font-size:13px;letter-spacing:2px;color:#93d5c8}
+.homeLinks{padding-top:20px}.home a{text-decoration:none;color:var(--ink)}
+.home a:focus-visible{outline:3px solid #d88632;outline-offset:3px;border-radius:5px}
+.liveBox{text-align:center}.liveBox small{color:#d2e7e8;display:block;margin-top:7px}
+.liveBox a{display:flex;align-items:center;justify-content:space-between;gap:32px;border-radius:9px;padding:12px 21px;background:#9ce3d3;min-width:230px;font-size:17px;font-weight:650;color:#0b3b36}
+.liveBox a:hover{background:#c0f2e7}.liveBox span{font-size:20px;line-height:1}
+.home .sessionPlan{display:flex;align-items:center;gap:18px;color:#173c4a;background:#ecf4fb;border:1px solid #c6dce8;padding:13px 18px;border-radius:10px;margin-bottom:12px;font-size:15px}
+.home .sessionPlan span{color:#41616e;font-size:13px}.home .sessionPlan strong{margin-left:auto}
+.home .sessionPlan:hover{background:#dfedf8}.home .sessionPlan:focus-visible{outline:3px solid #d88632;outline-offset:3px}
+@media(max-width:660px){.home .sessionPlan{gap:6px;padding:11px 13px}.home .sessionPlan span{display:none}}
+.strategyGuide{border:1px solid #c8ded9;border-radius:10px;background:#f8fcfb;margin-bottom:14px;scroll-margin-top:14px}
+.strategyGuide summary{padding:12px 18px;color:#07594e;cursor:pointer;line-height:1.6}
+.strategyGuide summary:focus-visible{outline:3px solid #d88632;outline-offset:3px;border-radius:9px}
+.strategyGuide summary span{margin-left:18px;color:var(--grey);font-size:13px}
+.strategyGuide[open] summary{border-bottom:1px solid var(--line);background:#e4f4ef;border-radius:10px 10px 0 0}
+.guideBody{padding:15px 20px 18px;font-size:14px;color:#34545d}
+.guideCases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:17px 0;gap:18px}
+.guideCases>div{display:flex;flex-direction:column;border-left:3px solid #79beae;padding-left:13px}
+.guideCases h3{margin:0 0 3px;color:var(--ink);font-size:16px}.guideCases p{flex:1}
+.guideCases small{margin-top:8px;color:#006b5b;font-weight:600;font-size:13px}
+.guideExample{background:#eef4f3;border-radius:6px;padding:10px 13px}
+.guideBody dl{display:grid;grid-template-columns:max-content 1fr;gap:7px 20px;margin:16px 0 0}.guideBody dt{font-weight:600;color:var(--ink)}.guideBody dd{margin:0}
+@media(max-width:760px){.strategyGuide summary{padding:11px 13px}.strategyGuide summary span{display:none}.guideBody{padding:12px}.guideCases{grid-template-columns:1fr;gap:15px}.guideBody dl{display:block}.guideBody dt{margin-top:9px}}
+.homeGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.homeGrid section{border:1px solid var(--line);border-radius:12px;background:#fff;padding:17px 19px 12px}
+.homeGrid h2{font-size:18px;margin-bottom:10px;font-weight:650}
+.homeGrid a{display:block;padding:6px 0;font-size:14px;color:#375463}
+.homeGrid a.homeMain{display:flex;align-items:center;justify-content:space-between;gap:6px;font-weight:600;padding:8px 10px;background:#e9f6f2;color:#006b5b;border-radius:6px;margin:0 -3px 4px}
+.homeGrid a:not(.homeMain):hover{color:#006b5b;text-decoration:underline;text-underline-offset:4px}.homeGrid .homeMain:hover{background:#d5f0e8}
+.homeHint{font-size:13px;color:var(--grey);margin-top:13px;padding-bottom:18px;border-bottom:1px solid #cbdcdb}
+.home+header{background:transparent;color:var(--ink)}.home+header .head{padding-top:22px;padding-bottom:0}.home+header .head p{color:var(--grey)}
+.home+header .kicker{color:var(--teal)}.home+header h2{font-size:23px;margin:2px 0}.home+header #decision{min-width:0;font-size:13px;color:#714913;padding-left:13px}
+.home+header #decision b{font-size:16px}.home+header #decision div{color:#805523}
+@media(max-width:1000px){.homeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.homeGrid a{padding:8px 0}}
+@media(max-width:620px){.homeFrame{padding-left:14px;padding-right:14px}.homeTop .homeFrame{padding-top:21px;padding-bottom:18px;display:block}.liveBox{margin-top:14px}.liveBox a{padding:10px 16px}.homeGrid{gap:10px}.homeGrid section{padding:12px}.homeGrid h2{font-size:16px;margin-bottom:7px}.homeGrid a{font-size:13px}.homeGrid a.homeMain{padding:7px 5px}.homeGrid a.homeMain span{display:none}.homeLinks{padding-top:12px}.home+header h2{font-size:19px}.homeTop p{font-size:13px}.homeCap{font-size:12px}}
+@media(max-width:359px){.homeGrid section{padding:10px 8px}.homeGrid a{font-size:12px}.homeGrid h2{font-size:14px}}
+@media print{.home{display:none}}
+</style>
+</head>
+<body>
+<!--HOME-->
+<header><div class="head">
+<div><div class="kicker">A 股 / 历史模拟研究</div><h1>沪深 300 周度策略检验</h1><p id="range"></p></div>
+<div id="decision" role="status"><b id="message"></b><div id="status"></div></div>
+</div></header>
+<main>
+<div class="phasebar"><nav class="phases" aria-label="研究阶段"><a id="devLink" href="research.html">开发期 · 2021–2024</a><a id="holdLink" href="reserved.html">保留期 · 2025–2026</a><!--GROWTH--></nav><small>两次模拟各从 100 万元开始，收益分别计算</small></div>
+<div class="controls">
+<label>研究区间<select id="period"></select></label>
+<label>观察组合<select id="name"></select></label>
+<label>成本与资金<select id="scenario"></select></label>
+</div>
+<div class="metrics" id="cards" aria-live="polite"></div>
+<section class="panel">
+<div class="between"><h2 id="curveTitle">累计收益与回撤</h2><div class="legend" id="keys"></div></div>
+<div class="chartarea" id="plot"><svg id="curve" role="img" aria-label="净值与回撤随时间变化的折线图"></svg><div id="tooltip"></div></div>
+<div class="tools"><div class="hint" id="chartNote"></div><button type="button" id="csv">导出每日净值 CSV</button></div>
+<details class="note inspect" id="dayPanel"><summary>逐日查账</summary>
+<div class="daypick"><button type="button" aria-label="上一个交易日" id="prevDay">←</button><label><select aria-label="交易日" id="pickDay"></select></label><button type="button" aria-label="下一个交易日" id="nextDay">→</button><span id="dayText"></span></div>
+<div id="dayResult" class="details" aria-live="polite"></div>
+</details>
+</section>
+<div class="big">
+<section class="panel mini"><h2>盈亏拆解</h2><div class="details" id="breakdown"></div><div id="proxy" class="note"></div></section>
+<section class="panel mini"><h2>持有期间的风险</h2><div class="details" id="experience"></div><div class="note" id="lossNote"></div></section>
+</div>
+<section class="panel"><div class="between"><h2>每月盈亏</h2><small>选择月份可对照基准。首尾月按有效交易日计算。</small></div><div id="months" class="monthGrid"></div><div role="status" id="monthInfo"></div></section>
+<section class="panel">
+<div class="between"><h2>策略与基准</h2><small>选择组合名称可切换图表。指数未扣交易费。<span class="touchHint">表格可左右滑动。</span></small></div>
+<div class="scroll"><table><thead><tr><th>组合</th><th>累计收益</th><th>年化收益</th><th>年化超额¹</th><th>最大回撤</th><th>夏普</th><th>年换手</th><th>平均仓位</th></tr></thead><tbody id="rows"></tbody></table></div>
+<div class="hint">¹ 相对沪深 300 全收益指数的年化收益率之差，单位为百分点。年换手按买卖额之和的一半计算。</div>
+</section>
+<div class="big">
+<section class="panel"><h2 id="detailTitle"></h2><div class="details" id="detail"></div><div class="note" id="extra"></div></section>
+<section class="panel"><h2>能否进入下一步</h2><p id="description"></p><div id="verdict"></div><p class="note" id="policy"></p></section>
+</div>
+<section class="panel">
+<h2>换个假设，结果会怎样</h2>
+<div class="scroll"><table><thead><tr><th>组合</th><th>标准累计收益</th><th>交易成本翻倍</th><th>只用已有现金</th><th>未通过项目数²</th></tr></thead><tbody id="stress"></tbody></table></div>
+<p class="hint">² 资格判定始终按完整阶段进行。标准情形按开盘先卖后买估算，预留现金情形只用开盘前余额，按最高委托价预留买入款，不利用同一开盘释放的资金。</p>
+</section>
+<section class="panel">
+<div id="etfDetail"></div>
+<h2>数据与核对</h2><div id="quality" class="details"></div>
+<p class="note" id="fundCheck"></p>
+<p class="note" id="lastObs" hidden></p>
+<details class="note"><summary>查看计算方法与限制</summary>
+<p>每周最后一个交易日收盘后计算，上海时间 20:00 截止。下一交易日以未复权开盘价近似成交。100 万元初始本金，目标仓位上限 98%，除等权对照外，目标 20 只、每行业最多 4 只，实际持仓会受到未成交和整手限制。</p>
+<p>策略估值包含现金分红与送转，按 20% 预留现金股利和送股面值的税款，不模拟个人长期持有退还。放弃配股，未给现金计息，期末持仓按收盘价估值。日线无法还原开盘队列和实际冲击。</p>
+<p>佣金单边万分之三、每笔至少 5 元，滑点单边万分之五，印花税和过户费分历史阶段计算。交易成本在成交价外扣除。整手买不起的目标不计入成交率分母。</p>
+<p id="training"></p><p>数据按公告和交易日重建，属于事后取回的历史样本，无法证明每份记录在当晚已经到达。按连续八周分块重抽样 2,000 次，反映相对基准收益的样本波动，未校正多次比较。</p>
+</details>
+</section>
+<footer id="foot"></footer>
+</main>
+<script>
+const archive=/*DATA*/null;
+const combined=!!archive.dev;
+const D=combined?(location.hash==='#dev'||!archive.reserved?archive.dev:archive.reserved):archive;
+if(combined)window.addEventListener('hashchange',()=>location.reload());
+const el=id=>document.getElementById(id),fmt=x=>Number(x).toLocaleString('zh-CN',{maximumFractionDigits:2,minimumFractionDigits:2}),money=x=>fmt(x)+' 元';
+const pct=x=>x==null?'—':(100*x).toFixed(2)+'%',pp=x=>(x>0?'+':'')+(100*x).toFixed(2),fixed=x=>x==null?'—':x.toFixed(2),cls=x=>x>1e-8?'plus':x< -1e-8?'minus':'';
+const opts=(id,entries,init)=>{for(let [value,text] of entries){let opt=document.createElement('option');opt.value=value;opt.textContent=text;el(id).append(opt)}el(id).value=init;el(id).onchange=refresh};
+const nam=Object.keys(D.results).sort((a,b)=>(b===D.primary)-(a===D.primary)), T=D.titles;
+const held=D.phase==='reserved';
+if(el('strategy')&&location.hash==='#strategy')el('strategy').open=true;
+document.title=el('home')&&(!location.hash||location.hash==='#strategy')?'A 股量化系统':(held?'保留期':'开发期')+' · 沪深 300 周度策略检验';
+if(combined){el('devLink').href='#dev';el('holdLink').href='#reserved'}
+el(held?'holdLink':'devLink').setAttribute('aria-current','page');
+if(!D.connected)el('holdLink').remove();
+const activeDates=D.results[D.primary].standard[D.main];
+el('training').textContent=held?'本阶段只对锁定的低波动与趋势规则和等权对照进行回放。前期价格仅用于计算信号，账户从现金开始。未重新训练或筛选其他模型。':'机器学习模型每周只训练已到期的五个开盘间隔收益标签。2023 年承接上年末持仓，开发期结果包含策略筛选的影响。';
+opts('period',Object.keys(D.periods).sort((a,b)=>a===D.main?-1:b===D.main?1:0).map(k=>[k,D.stages[k]||k+' 年']),D.main);
+opts('name',nam.map(k=>[k,T[k]]),D.primary);
+opts('scenario',Object.entries(D.scenarios),'standard');
+el('range').innerHTML='<span>'+activeDates.first+' 至 '+activeDates.last+'</span>　<span>'+activeDates.days+' 个交易日</span>　<span>'+D.weeks+' 次周度信号</span>';
+el('message').textContent=D.message;el('status').textContent=D.status;
+const line=(name,value)=>'<div class="lineitem"><span>'+name+'</span><b>'+value+'</b></div>';
+const card=(name,value,note,c='')=>'<div class="metric"><span>'+name+'</span><b class="'+c+'">'+value+'</b><span>'+note+'</span></div>';
+const check=D.checks;
+if(D.cross)el('fundCheck').textContent='两阶段共核对 '+D.cross.dates.length+' 份沪深 300 ETF 定期报告，覆盖 '+D.cross.unique_stocks+' 只证券。单列 4 笔限售股份后，'+D.cross.exact.toLocaleString('zh-CN')+' 项期末估值一致。仅核对期末估值，不能证明开盘一定能成交。';
+if(D.retrained)el('fundCheck').textContent+=' 开发期从头训练 '+D.retrained.weekly_models+' 个周模型，预测和 '+D.retrained.comparable_tables+' 张账表均与原结果一致。';
+if(D.observed){
+ const o=D.observed,both=o.sources.official.state==='current'&&o.sources.vendor.state==='current';
+ el('lastObs').hidden=false;
+ el('lastObs').textContent='独立数据抽查 · 上海时间 '+o.observed.slice(0,16).replace('T',' ')+'。'+(both?'新名单调入、调出各 '+o.changed+' 只，官方和供应商名单均与公告回放结果一致。':'该日期的名单仍需核实。')+'当日日线已取得 '+o.received+' / '+o.requested+' 条。此次抽查未计入回测，也未生成交易信号。';
+}
+if(D.etf){
+ const records=[['early','2015–2020'],['comparison','2021–2024']];
+ el('etfDetail').innerHTML='<h2>只调整指数仓位，结果会怎样</h2><p class="hint">补充诊断仅用 2024 年底以前的行情，两段各从现金开始。固定比较 510300 买入后分红再投资，以及按原 120 日均线调整仓位。</p><div class="scroll"><table><thead><tr><th>开发诊断</th><th>买入持有</th><th>调整仓位</th><th>持有最大回撤</th><th>调仓最大回撤</th></tr></thead><tbody>'+records.map(([id,title])=>{let u=D.etf[id];return '<tr><td>'+title+'</td>'+[u.hold1.total,u.timing1.total,u.hold1.drawdown,u.timing1.drawdown].map(x=>'<td>'+pct(x)+'</td>').join('')+'</tr>'}).join('')+'</tbody></table></div><div class="hint" style="margin:8px 0 22px">这项比较在保留期检验结束后提出，表内均为标准成本下的历史模拟，不参与选拔。</div>';
+}
+el('quality').innerHTML=line('历史证券',check.symbols+' 只')+line('日线记录',check.rows.toLocaleString('zh-CN')+' 条')+line('样本期间缺失',check.member_gaps+' 条')+line('日线特征',D.feature_count+' 个')+line('公司行动核对',check.distributions.reviewed+' 条专项检查')+line('余额复核',D.ledger_count+' 本账 · 差额 0 分');
+el('foot').textContent='仅供个人研究，未连接券商。历史表现不代表未来收益。数据快照 '+D.snapshot.slice(0,16)+'　·　'+D.clock.slice(0,10);
+function refresh(){
+ let stage=el('period').value,n=el('name').value,sc=el('scenario').value;
+ let val=k=>D.results[k]?D.results[k][sc][stage]:D.benchmark[k][stage],s=val(n);
+ let a=D.breakdown[n][sc][stage];
+ el('cards').innerHTML=card('区间累计收益',pct(s.total),'全收益基准 '+pct(s.benchmark_total),cls(s.total))+card('净损益（元）',fmt(a.profit),'期末 '+fmt(s.end_equity/10000)+' 万元',cls(a.profit))+card('与基准相差（百分点）',pp(s.total_excess),'年化相差 '+pp(s.annual_excess),cls(s.total_excess))+card('最大回撤',pct(s.drawdown),'低点 '+s.trough,'minus');
+ el('breakdown').innerHTML=line('股价变化',money(a.price))+line('分红扣除预留税款',money(a.distribution))+line('交易成本',money(-a.cost))+line('净损益',money(a.profit))+line('加回成本后收益',pct(a.before_cost))+line('同仓位指数估算',pct(a.proxy));
+ el('proxy').textContent='加回成本时保持成交数量不变。同仓位估算按前一天收盘的股票仓位持有沪深 300 全收益指数，忽略交易费和开盘限制，仅用于分析。';
+ el('experience').innerHTML=line('盈利月份',a.positive+' / '+a.months)+line('最差月 '+a.worst_month,pct(a.worst_return))+line('最长未回前高',a.streak+' 个交易日')+line('最差 242 个交易日',pct(a.worst_242));
+ el('lossNote').textContent='从区间起点开始计算回撤。'+(a.worst_242===null?'本区间不足 242 个交易日。':'滚动收益按相邻 242 个交易日计算。');
+ monthGrid(n,sc,s);
+ dayPicker(n,sc,s);
+ el('csv').onclick=()=>exportNav(n,sc,stage,s);
+ el('curveTitle').textContent=T[n]+' · '+(D.stages[stage]||stage+' 年')+' · '+D.scenarios[sc];
+ el('keys').innerHTML=[[T[n],'#007565'],['沪深 300 全收益','#425b86'],['等权全收益','#b67d33']].map(a=>'<span><i style="background:'+a[1]+'"></i>'+a[0]+'</span>').join('');
+ el('chartNote').textContent='最大回撤从 '+s.peak+' 至 '+s.trough+'，'+(s.recovery?'于 '+s.recovery+' 收复':'区间结束时尚未收复')+'。各区间以起点前一交易日权益为基数。';
+ el('rows').innerHTML=[...nam,'H00300','H00984','000300'].map(k=>{let r=val(k);return '<tr class="'+(k===n?'selected':D.results[k]?'':'control')+'"><td>'+(D.results[k]?'<button data-code="'+k+'">'+T[k]+'</button>':T[k])+'</td><td class="'+cls(r.total)+'">'+pct(r.total)+'</td><td>'+pct(r.cagr)+'</td><td class="'+cls(r.annual_excess)+'">'+pp(r.annual_excess)+'</td><td>'+pct(r.drawdown)+'</td><td>'+fixed(r.sharpe)+'</td><td>'+(r.annual_turnover!=null?fixed(r.annual_turnover)+' 倍':'—')+'</td><td>'+pct(r.mean_stock_weight)+'</td></tr>'}).join('');
+ document.querySelectorAll('button[data-code]').forEach(b=>b.onclick=()=>{el('name').value=b.dataset.code;refresh()});
+ el('detailTitle').textContent=T[n]+' · 账户明细';
+ el('detail').innerHTML=line('期初权益',money(s.start_equity))+line('期末权益',money(s.end_equity))+line('佣金',money(s.charges.commission))+line('滑点',money(s.charges.impact))+line('印花税',money(s.charges.stamp))+line('过户费',money(s.charges.transfer))+line('税前分红',money(s.gross_dividends))+line('红利税预留',money(s.tax_reserve))+line('平均持股',fixed(s.mean_names)+' 只')+line('订单成交率',pct(s.fill_rate))+line('单股最高仓位',pct(s.max_name))+line('行业最高仓位',pct(s.max_industry));
+ el('extra').textContent='提交 '+s.orders+' 笔，成交 '+s.fills+' 笔，低于最小买入量 '+s.below_lot+' 次。'+(s.relative_interval?'相对全收益基准的年化复合收益比率变动，95% 重抽样区间为 '+s.relative_interval.map(pct).join(' 至 ')+'。':'');
+ el('description').textContent=D.config.strategies[n]+'。';
+ el('verdict').textContent=D.errors[n]?(held?'保留期判定　':'开发期判定　')+D.errors[n]:'对照账户只用于比较，不参与选拔。';
+ el('verdict').className=D.errors[n]==='通过'?'pass':'';
+ el('policy').textContent=(held?'按完整保留期判定。':'验证期和开发测试期分别判断。')+'要求累计盈利并跑赢沪深 300 全收益，最大回撤不超过 25%，两种压力测试均盈利，至少 95% 的调仓周形成完整 20 只目标。切换展示年份或成本假设不会改变判定。';
+ el('stress').innerHTML=nam.map(k=>'<tr class="'+(n===k?'selected':'')+'"><td>'+T[k]+'</td>'+Object.keys(D.scenarios).map(c=>{let r=D.results[k][c][stage].total;return '<td class="'+cls(r)+'">'+pct(r)+'</td>'}).join('')+'<td>'+(D.failures[k]?D.failures[k].length:'—')+'</td></tr>').join('');
+ chart(n,sc,s);
+}
+function dayPicker(n,sc,s){
+ const a=D.dates.indexOf(s.first),b=D.dates.indexOf(s.last);
+ const key=n+'_'+sc,values=D.curves[key],sel=el('pickDay');
+ const last=Number(sel.value),firstDay=last>=a&&last<=b?last:b;
+ if(sel.dataset.range!==a+'-'+b){
+   sel.innerHTML=D.dates.slice(a,b+1).map((day,i)=>'<option value="'+(i+a)+'">'+day+'</option>').join('');
+   sel.dataset.range=a+'-'+b;
+ }
+ function show(i){
+   i=Math.max(a,Math.min(i,b));
+   const [cash,owed,count]=D.balances[key][i-1],market=Math.round(values[i]*100)-cash-owed;
+   const gain=values[i]-values[i-1];
+   sel.value=String(i);el('prevDay').disabled=i===a;el('nextDay').disabled=i===b;
+   el('dayText').textContent='当日盈亏 '+money(gain)+'　当日收益 '+pct(gain/values[i-1]);
+   el('dayResult').innerHTML=line('收盘权益',money(values[i]))+line('股票市值',money(market/100))+line('现金',money(cash/100))+line('未到款分红',money(owed/100))+line('持仓',count+' 只 · '+pct(market/100/values[i]));
+ }
+ sel.onchange=()=>show(Number(sel.value));
+ el('prevDay').onclick=()=>show(Number(sel.value)-1);
+ el('nextDay').onclick=()=>show(Number(sel.value)+1);
+ el('plot').onclick=e=>{
+   const svg=el('curve'),bounds=svg.getBoundingClientRect(),pos=(e.clientX-bounds.left-50)/(bounds.width-62);
+   el('dayPanel').open=true;
+   show(Math.round(a-1+pos*(b-a+1)));
+ };
+ show(firstDay);
+}
+function monthGrid(n,sc,s){
+ const first=D.dates.indexOf(s.first),last=D.dates.indexOf(s.last);
+ const values=D.curves[n+'_'+sc],idx=D.curves.H00300;
+ const rows=new Map(),years=new Set();
+ for(let i=first;i<=last;i++){
+   const key=D.dates[i].slice(0,7);
+   years.add(key.slice(0,4));
+   if(!rows.has(key))rows.set(key,{a:i-1,b:i});
+   rows.get(key).b=i;
+ }
+ let cells='<span class="month"></span>';
+ for(let i=1;i<=12;i++)cells+='<span class="month">'+i+' 月</span>';
+ let worst=1,chosen='';
+ for(const year of years){
+   cells+='<span class="year">'+year+'</span>';
+   for(let i=1;i<=12;i++){
+     const key=year+'-'+String(i).padStart(2,'0'),entry=rows.get(key);
+     if(!entry){cells+='<span class="empty" aria-label="区间外">—</span>';continue}
+     let x=values[entry.b]/values[entry.a]-1;
+     if(x<worst){worst=x;chosen=key}
+     let col=x===0?'210,220,220':x>0?'15,147,116':'205,78,68';
+     cells+='<button type="button" data-key="'+key+'" data-month="'+i+' 月" aria-label="'+key+' 收益 '+pct(x)+'" style="background:rgba('+col+','+(.07+Math.min(.29,Math.abs(x)*3.0))+')">'+(x>0?'+':'')+pct(x)+'</button>';
+   }
+ }
+ el('months').innerHTML=cells;
+ function focusMonth(k){
+   const {a,b}=rows.get(k);
+   const r=values[b]/values[a]-1,ref=idx[b]/idx[a]-1;
+   for(const c of el('months').querySelectorAll('button'))c.setAttribute('aria-pressed',String(c.dataset.key===k));
+   el('monthInfo').innerHTML='<b>'+k+'</b>'+T[n]+' '+pct(r)+'　沪深 300 全收益 '+pct(ref)+'　相差 '+pp(r-ref)+' 个百分点　净损益 '+money(values[b]-values[a]);
+ }
+ for(const c of el('months').querySelectorAll('button'))c.onclick=()=>focusMonth(c.dataset.key);
+ focusMonth(chosen);
+}
+function exportNav(n,sc,stage,s){
+ const start=D.dates.indexOf(s.first),end=D.dates.indexOf(s.last);
+ const values=D.curves[n+'_'+sc],idx=D.curves.H00300;
+ let peak=values[start-1];
+ let rows=[['交易日','组合','情景','收盘权益元','当日盈亏元','当日收益率','累计收益率','回撤','沪深300全收益累计收益率','现金元','应收分红元','股票市值元','持股数']];
+ for(let i=start;i<=end;i++){
+   peak=Math.max(peak,values[i]);
+   const [cash,owed,count]=D.balances[n+'_'+sc][i-1];
+   rows.push([D.dates[i],T[n],D.scenarios[sc],values[i].toFixed(2),(values[i]-values[i-1]).toFixed(2),
+              (values[i]/values[i-1]-1).toFixed(10),(values[i]/values[start-1]-1).toFixed(10),
+              (values[i]/peak-1).toFixed(10),(idx[i]/idx[start-1]-1).toFixed(10),(cash/100).toFixed(2),
+              (owed/100).toFixed(2),(values[i]-(cash+owed)/100).toFixed(2),count]);
+ }
+ const blob=new Blob(['\uFEFF'+rows.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='simulation-'+stage+'-'+n+'-'+sc+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function chart(n,sc,s){
+ let area=el('plot'),svg=el('curve'),tip=el('tooltip'),w=Math.max(265,area.clientWidth),h=335,l=50,right=w-12,top=14,bot=181,dtop=222,dbot=298;
+ let a=D.dates.indexOf(s.first)-1,b=D.dates.indexOf(s.last), dates=D.dates.slice(a,b+1);
+ let series=[n+'_'+sc,'H00300','H00984'].map(k=>D.curves[k].slice(a,b+1).map(x=>x/D.curves[k][a]-1));
+ let high=0,dd=series[0].map(x=>{high=Math.max(high,x);return (1+x)/(1+high)-1});
+ let highV=Math.max(.01,...series.flat()),lowV=Math.min(-.01,...series.flat());
+ let step=[.01,.02,.05,.1,.15,.2,.25,.3,.4,.5,1,2].find(k=>Math.ceil(highV/k)-Math.floor(lowV/k)<=6)||5;
+ let hi=Math.ceil(highV/step)*step,lo=Math.floor(lowV/step)*step,low=Math.floor(Math.min(...dd,-.01)*20)/20;
+ let X=i=>l+i*(right-l)/(dates.length-1),Y=v=>bot-(v-lo)/(hi-lo)*(bot-top),Z=v=>dtop+v/low*(dbot-dtop);
+ let g='',text=(x,y,s,anc='end')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anc+'">'+s+'</text>',grid=(y,v)=>'<line x1="'+l+'" y1="'+y+'" x2="'+right+'" y2="'+y+'" stroke="'+(Math.abs(v)<1e-10?'#91aaa9':'#e3e9e9')+'"/>'+text(l-8,y+4,Math.round(100*v)+'%');
+ for(let i=0;i<=Math.round((hi-lo)/step);i++){let v=lo+i*step;g+=grid(Y(v),v)}
+ g+=text(l,209,'组合回撤','start')+grid(dtop,0)+grid(dbot,low);
+ let linepath=(arr,y)=>arr.map((v,i)=>(i?'L':'M')+X(i).toFixed(2)+' '+y(v).toFixed(2)).join('');
+ let colors=['#007565','#425b86','#b67d33'];
+ for(let i of [2,1,0])g+='<path d="'+linepath(series[i],Y)+'" stroke="'+colors[i]+'" stroke-width="'+(i?1.5:2.4)+'" fill="none" stroke-linejoin="round"/>';
+ g+='<path d="'+linepath(dd,Z)+'L'+right+' '+dtop+'L'+l+' '+dtop+'Z" fill="#f4dfd9"/><path d="'+linepath(dd,Z)+'" fill="none" stroke="#aa5340" stroke-width="1.5"/>';
+ let ticks=w<520?3:Math.min(9,Math.floor(w/112));
+ for(let i=0;i<ticks;i++){let j=Math.round(i*(dates.length-1)/(ticks-1));g+=text(X(j),324,i===0?'期初':dates[j].slice(0,7),i===0?'start':i===ticks-1?'end':'middle')}
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('width',w);svg.setAttribute('height',h);
+ svg.innerHTML=g+'<line id="cursor" x1="0" x2="0" y1="'+top+'" y2="'+dbot+'" stroke="#264354" visibility="hidden" stroke-dasharray="3 4"/>';
+ tip.style.display='none';
+ area.onpointermove=e=>{let i=Math.max(0,Math.min(dates.length-1,Math.round((e.clientX-svg.getBoundingClientRect().left-l)/(right-l)*(dates.length-1))));
+ let cur=el('cursor');cur.setAttribute('visibility','visible');cur.setAttribute('x1',X(i));cur.setAttribute('x2',X(i));
+ tip.innerHTML='<b>'+dates[i]+'</b>'+[T[n],'沪深 300 全收益','等权全收益','组合回撤'].map((k,j)=>'<div><span>'+k+'</span><span>'+pct(j===3?dd[i]:series[j][i])+'</span></div>').join('');
+ tip.style.display='block';tip.style.top='16px';tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,X(i)+(i>dates.length/2?-tip.offsetWidth-13:13)))+'px'};
+ area.onpointerleave=()=>{tip.style.display='none';el('cursor').setAttribute('visibility','hidden')};
+}
+refresh();window.addEventListener('resize',refresh);
+</script>
+</body></html>

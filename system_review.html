@@ -1,0 +1,298 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>交易系统体检 · 首个模拟日</title><style>
+:root{--ink:#152f3e;--slate:#4e6874;--pale:#f2f6f6;--line:#d6e3e4;--mint:#087664;--sand:#f9eddd;--gold:#995414;--dark:#113543;--warn:#a04423;--steel:#8aaeb9}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--pale);font:15px/1.64 -apple-system,"PingFang SC","Microsoft Yahei",sans-serif;font-variant-numeric:tabular-nums}
+main,.inner{width:min(1180px,94%);margin:auto}header{background:var(--dark);color:white}.inner{padding:27px 0 25px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.3vw,38px);line-height:1.32;font-weight:650;margin:8px 0}h2{font-size:21px;line-height:1.4}h3{font-size:16px}header p,header small{color:#cde6e3}
+.kicker{font-size:12px;color:#85ddcb;letter-spacing:1.9px}
+.flex,nav,.head,.tabs,.m,.keys,.line{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.head,.m,.line{justify-content:space-between}.line{margin:6px 0}nav{gap:8px 23px;margin-top:17px}a{color:var(--mint);text-decoration-thickness:1px;text-underline-offset:4px}nav a{color:#ddf8f2;text-decoration:none}
+a:hover{text-decoration:underline}a:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #cb8328;outline-offset:3px}
+main{padding-bottom:38px}section{border-radius:14px;border:1px solid var(--line);background:white;margin:18px 0;padding:23px;scroll-margin-top:14px}
+.grid,.controls,.kpis,.road{display:grid;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.controls{padding:15px 17px;margin:15px 0;background:#f1f7f6;border-radius:11px;gap:22px;align-items:center}
+.card{border:1px solid var(--line);border-radius:11px;padding:17px;min-width:0}.eyebrow,small,.sub,.line,footer{font-size:13px;color:var(--slate)}
+.sub{margin-top:6px}.intro{margin:0 auto;font-weight:500}.advice{background:#fdf6eb;border-left:4px solid #ca843a;padding:11px 15px;border-radius:4px;font-size:14px;margin-top:16px}.focus{border-color:#d8ab79;background:#fffbf5}
+select,button{font:inherit;color:var(--ink);background:white;border:1px solid #adbfbe;cursor:pointer;padding:7px 12px;border-radius:8px;min-height:39px}select{width:100%;margin-top:4px}.tabs{gap:7px}.tabs button[aria-pressed=true]{background:#086c60;border-color:#086c60;color:white}.tabs button:disabled{cursor:default;opacity:.55}input[type=range]{accent-color:var(--mint);width:100%;display:block;margin:10px 0 2px;height:22px}label{display:block;font-size:14px}
+output{font-weight:700;float:right;color:var(--mint)}.tag,.num{font-size:12px;color:var(--mint);background:#e5f5ef;border-radius:5px;display:inline-block;padding:2px 8px;font-weight:650}
+.tag.warn{background:var(--sand);color:var(--gold)}.large{font-weight:650;font-size:clamp(24px,2.2vw,31px);line-height:1.36;letter-spacing:-.5px;margin:4px 0}.loss{color:var(--warn)}
+.meter{margin:13px 0 11px;display:flex;border-radius:5px;background:#edf1f2;height:10px;overflow:hidden}.meter i{display:block}.chosen{background:#c47b2e}.rest{background:var(--steel)}.keys{font-size:13px;gap:7px 18px;color:var(--slate)}.keys span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--cl)}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}summary{font-weight:550;color:var(--mint);cursor:pointer}summary+p{margin-top:8px}.line b{color:var(--ink)}.line b,.m b{white-space:nowrap}
+.kpis{grid-template-columns:repeat(4,minmax(0,1fr));margin:14px 0}.smallcard{padding:12px 15px;background:#f3f7f8;border-radius:9px}.smallcard b{display:block;font-size:21px;line-height:1.46}.band{display:grid;grid-template-columns:repeat(180,1fr);margin:15px auto 1px;gap:1px}.band b{height:26px;min-width:0}.hi{background:#087664}.mid{background:#70a7c5}.lo{background:#d7a146}.miss{background:#b34232}.wait{background:#e4ebed}.time{display:flex;justify-content:space-between;font-size:12px;color:var(--slate);margin-bottom:12px}
+.road{margin-top:15px;grid-template-columns:repeat(2,minmax(0,1fr))}.road h3{margin:6px 0}.road p{font-size:14px}.road a{font-size:13px;display:inline-block;margin:10px 0 0}.road p+p{margin-top:7px}.note{margin-top:12px;font-size:14px}footer{line-height:1.95;overflow-wrap:anywhere}.sp{margin-top:15px}
+@media(max-width:845px){.grid,.controls,.road{grid-template-columns:1fr}.controls{gap:10px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:15px}.band{gap:0}section{padding:17px}.head{gap:10px}.tabs button{font-size:14px}nav{gap:8px 17px}}
+@media(max-width:480px){section{padding:13px}.inner{padding:20px 3px}.card,.smallcard{padding:11px}.kpis{gap:7px}.smallcard b{font-size:18px}.large{font-size:25px}.tabs{gap:5px}.tabs button{padding:6px 9px}.keys{font-size:12px}.time{font-size:11px}.line{gap:5px}.m{gap:5px}h2{font-size:19px}}
+@media print{header,section{color:var(--ink);background:white}header p,header small,.kicker{color:var(--slate)}nav,.tabs{display:none}.card,.controls,.kpis{break-inside:avoid}.grid{grid-template-columns:repeat(3,1fr)}*{print-color-adjust:exact}}
+.entryTools{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:16px 0 10px}
+.entryTools input{font:inherit;color:var(--ink);max-width:100%;width:244px;padding:8px 12px;border:1px solid #9cb8b9;border-radius:8px;background:#fff}
+#entriesList{max-height:530px;overflow:auto;overscroll-behavior:auto;scrollbar-gutter:stable}
+#entriesList[data-short="yes"]{max-height:none;overflow:visible}#entriesList details{padding:0;margin:0}
+#entriesList summary{list-style:none;color:var(--ink);font-weight:400}
+#entriesList summary::-webkit-details-marker{display:none}
+#entriesList summary:hover,#entriesList details[open]>summary{background:#f0f7f5}
+#entriesList summary:focus-visible{outline-offset:-3px}
+.entryGrid,.entryBatch{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr 1fr 1fr .75fr;align-items:center;gap:6px;padding:11px 9px}
+.entryGrid small{display:block;font-size:12px}.entryGrid .more{color:var(--mint);font-weight:550}
+#entriesList[data-short="yes"] .entryHeader{position:static}.entryHeader{background:#edf3f4;position:sticky;top:0;z-index:1;color:var(--slate);font-size:13px}
+.entryBatch{grid-template-columns:repeat(5,1fr);font-size:14px;padding:10px 17px;border-top:1px dashed var(--line)}
+.entryBatch small{display:block}.entryBatch b{font-weight:600}
+.entryGrid strong{color:var(--mint)}#entriesList details[open] .more:after{content:' ▴'}#entriesList details:not([open]) .more:after{content:' ▾'}
+#entryStatus{margin:8px 0 13px;color:var(--slate);font-size:14px}
+.emptyEntries{padding:16px 0;color:var(--slate)}
+@media(max-width:850px){.entryGrid{font-size:14px;grid-template-columns:1fr 1fr 1fr;gap:8px}.entryGrid .category{grid-column:1}.entryHeader{display:none}.entryGrid .mobileLabel{display:block}.entryGrid .more{grid-column:1/-1}.entryBatch{grid-template-columns:repeat(2,1fr);padding:10px}.entryTools input{width:100%}#entriesList{max-height:570px;scrollbar-gutter:auto}}
+@media(min-width:851px){.entryGrid .mobileLabel{display:none}}
+@media print{#entriesList{max-height:none;overflow:visible}.entryTools{display:none}.entryGrid{break-inside:avoid}}
+</style></head><body>
+<header><div class="inner">
+<div class="head"><div class="kicker">A 股量化研究　 /　 首个模拟日</div><small id="stamp"></small></div>
+<h1>交易系统体检</h1>
+<p class="intro">三组各用 100 万元虚拟资金。先检查可能亏多少、行情有没有漏、成交花了多少钱，再判断选股是否有效。</p>
+<nav><a href="#entries">按股票查买入时间</a><a href="#risk">仓位与压力测试</a><a href="#controls">减仓对照</a><a href="#window">开盘覆盖</a><a href="#cost">模拟成交</a><a href="#road">改进顺序</a><a href="market_cycle.html#industry">牛熊与行业 ↗</a><a href="paper_compare.html">模拟对照 ↗</a></nav>
+</div></header>
+<main>
+<noscript>请开启浏览器 JavaScript 查看本地数据，或下载同目录下的 system_review.json。</noscript>
+<section id="risk">
+<div class="head"><h2>如果一个行业一起跌，会损失多少？</h2>
+<div class="tabs" role="group" aria-label="持仓口径"><button id="plan" aria-pressed="true">计划仓位</button><button id="live" aria-pressed="false">模拟持仓</button><button id="reset">重置假设</button></div></div>
+<p class="sub" id="basis"></p>
+<div class="controls">
+<label>观察行业<select id="industry"></select></label>
+<label for="shock"><output id="shockLabel" for="shock"></output>选中行业下跌<input id="shock" type="range" min="0" max="40" value="10" step="1"></label>
+<label for="other"><output id="otherLabel" for="other"></output>其他股票下跌<input id="other" type="range" min="0" max="40" value="0" step="1"></label>
+</div>
+<div class="head"><div class="keys"><span style="--cl:#c47b2e" id="picked">金融</span><span style="--cl:#8aaeb9">其他股票</span><span style="--cl:#e6edef">现金</span></div><span class="sub">下方金额为假设损失，权重以各自账户权益计算</span></div>
+<div class="grid sp" id="losses" aria-live="polite"></div>
+<div class="advice" id="insight"></div>
+<p class="sub">情景只改股价，现金不变，未另计调仓费用。多个交易日也可能出现这种变化。它只展示敏感度，无法预测跌幅、概率或最大亏损。行业按封存计划代码首字母归并，制造业包含多个细分行业，与牛熊看板的中证分类不同。</p>
+<details id="overlap"><summary id="overTitle"></summary><div id="overBody"></div></details>
+</section>
+<section id="controls">
+<div class="head"><h2>少买金融股，还是整体少买？</h2><div class="tabs" role="group" aria-label="选择风险对照的账户" id="selectBook"></div></div>
+<p class="sub" id="lock"></p>
+<div class="advice" id="base"></div>
+<div class="grid sp" id="alts" aria-live="polite"></div>
+<p id="delta" class="note"></p>
+<details><summary>这些对照怎样算？</summary>
+<p>以 12 月 25 日封存计划为起点。只减金融股时，按比例缩减代码 J 的计划股数，其他股保持不变。等预算组按相近的计划总金额同比例缩小所有计划。压力组按 40% 的本金预算缩小全部计划。先按整手向下取整，有余款时按余数尝试补一手，不超过原有数量。比例以计划参考价计算，成交价和成交后的市值可能超出参考比例。</p>
+<p>三种对照仅在内存中重放原始报价和暂停事件，按照原有流动性和分笔费用规则各自撮合。不会向模拟账户写入新订单。原组与各对照都完成收盘核验后，才显示扣费盈亏差。显示的最大回撤限于有完整估值的采样时点。缺测期间不补行情。仅一天的差异不能说明哪套策略更好。</p>
+</details></section>
+<section id="window">
+<div class="head"><h2>开盘半小时，有多久真正看到了行情？</h2><span class="tag" id="phase"></span></div>
+<p id="windowSub" class="sub"></p><div id="tiles" class="kpis"></div>
+<div class="band" id="band" role="img" aria-label="每格代表 10 秒的行情状态"></div>
+<div class="time"><span>09:30</span><span>09:35</span><span>09:40</span><span>09:45</span><span>09:50</span><span>09:55</span><span>10:00</span></div>
+<div class="keys"><span style="--cl:#087664">指数更新且持仓齐备</span><span style="--cl:#70a7c5">指数更新，持仓待核</span><span style="--cl:#d7a146">有采样记录，指数未更新</span><span style="--cl:#b34232">缺采样</span><span style="--cl:#e4ebed">时段未结束</span></div>
+<p class="note" id="observed"></p><p class="advice" id="validGap"></p>
+<p class="sub">每 10 秒算一格，已结束的格子才进分母。同一格多次采样取最完整的一次。时间覆盖统计所有记录，包含请求失败的记录。完整估值要求同一轮有新指数，三组已有持仓可估值，空仓自动满足。间隔计算包括首尾，当前开盘窗口最多量到 10:00。区间内未采到的价格波动无法还原。</p>
+<details><summary>整个交易日的连续竞价采样</summary><div id="periods" class="road"></div><p class="sub">上午包含开盘前半小时。午休、收盘集合竞价不计入两个时段的间隔。最终收盘核对单列。</p></details>
+</section>
+<section id="entries">
+<div class="head"><h2>每只股票是什么时候买的？</h2><a href="position_entries.csv" download>导出全部买入时间表</a></div>
+<p class="sub" id="entryCaption"></p>
+<div class="entryTools"><div class="tabs" role="group" aria-label="按模拟账户筛选" id="entryBooks"></div>
+<input id="entryFind" type="search" aria-label="股票名称或代码" placeholder="搜索股票名称或代码" autocomplete="off"></div>
+<div class="tabs"><button id="splitFilter" aria-pressed="false">只看分批买入</button><button id="clearEntries">清除筛选</button></div>
+<p id="entryStatus" role="status"></p>
+<div id="entriesList" aria-label="买入时间明细" role="region" tabindex="0"></div>
+<p class="sub">点击股票行展开每笔成交。时间为本机模拟成交记账时间，均价按股数加权且不含费用。行情时间来自数据源，持仓估值时间会随价格更新。</p>
+</section>
+<section id="cost"><div class="head"><h2>同一份计划，模拟成交和开盘价差多少？</h2><a href="forward.html">查看模拟快照 ↗</a></div>
+<p class="sub" id="costSub"></p><p class="advice" id="lockRule"></p><p class="sub" id="receipt"></p><div id="trades" class="grid sp"></div>
+<details hidden id="together"><summary id="sharedTitle"></summary><p id="verification" class="sub"></p><p class="note" id="sharedNote"></p><div class="grid sp" id="sharedRows"></div></details>
+<details><summary>怎样读懂成交差额和费用？</summary>
+<p>委托完成率按前收价加权。成交相对开盘的差额只看已买入股份，正数表示多付。相对前收的差额包含隔夜跳空。相对开盘的买价差分为两部分。第一项是交易时的最新成交价减开盘价，第二项是模拟买入价减该笔报价中的最新成交价。两项均乘实际成交股数后逐笔相加。它们反映成交差异，不能直接归为网络延迟或系统故障。分笔额外费用按同一股票合并成交金额后重算，包含最低佣金及取整影响，已经计入总费用。另有模拟滑点，不代表券商收费。</p>
+<p>只有开盘窗口中至少两个不同报价时间给出一致开盘价、前收一致且报价有效，才采用该参考价。日结确认且全部订单有开盘和收盘参考、资金够用时，按原股数逐股在开盘价假设一次买足，扣相同规则的费用，与真实采样产生的模拟账比较。两者净收益之差等于已成买价差、未成交股数的开收盘损益、费用差三项之和。假设成交不考虑排队和流动性，不能当作可实现收益。</p></details>
+</section>
+<section id="road"><div class="head"><h2>接下来先做哪件事？</h2><span class="tag warn">两年翻倍、回撤不超过 25% · 尚未验证</span></div>
+<p class="sub">以下是改进建议。首日三组继续使用 12 月 25 日封存的原规则。任何新规则都先做独立对照。</p>
+<div class="road">
+<article class="card"><span class="tag warn">优先 1 · 风控</span><h3>还没触线时就试着减仓</h3>
+<p>现有规则对细分行业限制 4 只，但银行、证券和保险分开计算。达到 25% 回撤时会停买，已有持仓要等下一轮计划处理，仍可能继续下跌。</p>
+<p><b>怎样验收</b>　比较原方案、行业总额限制、分级减仓及恢复。回放周中急跌、当日买入不能卖、次日跌停，逐笔列出能卖和卖不掉的金额、回撤与恢复时间。</p>
+<a href="../FORWARD.md">现行模拟规则 ↗</a></article>
+<article class="card"><span class="tag warn">优先 2 · 账本与运行</span><h3>把成交和跨日账目算清楚</h3>
+<p>采样完整和报价有效要分开看。除权日的行情前收可能已调整，现有模拟账遇到差异会隔离，仍要核实分红、送转、配股、停复牌和退市。</p>
+<p><b>怎样验收</b>　演练断网、休眠和重启。用已核公告复算股数、现金、成本和权益，重复导入不重复记账，未核清就暂缓发布完整收益。建议先做四周运行核对。</p>
+<a href="https://www.sse.com.cn/lawandrules/sselawsrules2025/trade/universal/c/c_20260424_10816492.shtml" rel="noreferrer">上交所交易规则 4.3 ↗</a></article>
+<article class="card"><span class="tag">优先 3 · 数据与因子</span><h3>先查新因子到底用上了几次</h3>
+<p>第二轮 27 项仅 1 项按标准费用在两段都跑赢原价量，前段累计 +4.58%，费用加倍后为 −6.38%。第三轮的两个行业版本因覆盖不足全程未启用。</p>
+<p><b>怎样验收</b>　保留原始数据到达时间和修订记录，按交易所复查分钟与日线量额差异。每周列出实际启用和退回基准的比例。比较相同换手和仓位下，新增信号带来的扣费增量。</p>
+<a href="p0.html">资金量价复核 ↗</a>　<a href="p0lab.html">成本对照 ↗</a></article>
+<article class="card"><span class="tag">优先 4 · 行情适应</span><h3>区分选股能力和少持仓的效果</h3>
+<p>只切换选股风格在 2025 年初至 2026 年 12 月 11 日累计 +18.59%，固定等权 +6.33%。在 2017–2024 年，前者年化 8.27%，后者 9.58%。</p>
+<p><b>怎样验收</b>　使用未参与开发的新交易日，分开比较换风格、调仓位和两者结合。统一成交约束、费用和起始资金，按牛、熊、震荡分别报告次数、净收益和回撤。</p>
+<a href="adapt.html">打开跨期对照 ↗</a></article>
+<article class="card"><span class="tag">优先 5 · 公告 AI</span><h3>让大模型先核公告，再验证投资作用</h3>
+<p>历史上加 AI 筛选后累计净收益 −0.42%，平均仓位由 24.69% 降到 7.83%。回撤缩小也可能来自少买。</p>
+<p><b>怎样验收</b>　保存公告原文和真实答卷时间，按同一天、同仓位比较有无 AI 的扣费收益，并核对错读、漏读、推理开销与延迟。</p>
+<a href="quality.html">公告策略账户 ↗</a></article>
+<article class="card"><span class="tag">优先 6 · 外部对照</span><h3>保留本机基准，再核同花顺</h3>
+<p>先做离线对账，不登录或控制外部账户。即使本机模拟买入，也不能推断外部能以同价成交。</p>
+<p><b>怎样验收</b>　分别列出两边独有、部分成交、价格、费用和数量差异，保存解释。对账过程不能回写三组原账。四周运行良好也只能说明运行质量。</p>
+<a href="paper_compare.html">查看两条接入路线 ↗</a></article>
+</div></section>
+<footer><div id="proof"></div>
+本地只读快照，金额为人民币元。历史回测、首日模拟和假设情景分开计算。多个重叠区间共享行情，一天的表现无法证明稳定盈利。
+<a href="system_review.json" download>下载本次数据（金额单位分）</a>　<a href="../SYSTEM_REVIEW.md">指标和复查方法</a>　<a href="index.html">研究首页 ↗</a></footer>
+</main>
+<script>
+"use strict"
+const d=/*REVIEW_DATA*/
+const el=id=>document.getElementById(id), pct=n=>n==null?'—':(100*n).toFixed(2)+'%'
+const money=f=>f==null?'—':(f/100).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})
+const sign=f=>f==null?'—':(f>0?'+':'')+money(f)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const line=(k,v)=>'<div class="line"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>'
+const label=(k,warn=false)=>'<span class="tag'+(warn?' warn':'')+'">'+esc(k)+'</span>'
+const name=k=>esc(d.books[k].name)
+let mode=d.ready && d.audit.fills?'live':'plan'
+const asof=d.asof?d.asof.slice(0,19).replace('T',' '):'尚未采样'
+const settlement=d.settlement
+const evidence=settlement?(settlement.source==='quotes'?'盘后报价日结':'BaoStock 日线补核')+'于 '+settlement.received.slice(11,19)+' 确认。':''
+el('stamp').textContent='快照生成于 '+d.generated.slice(0,19).replace('T',' ')+' 北京时间'
+el('proof').textContent='已核对 '+d.frozen+' 份封存资料，重放 '+d.audit.events+' 条事件、'+d.audit.fills+' 笔模拟成交和 '+d.audit.points+' 个账户估值，差额 '+d.audit.max_error_fen+' 分。计划 '+d.key.slice(0,12)+' · 账本 '+d.audit.head.slice(0,12)
+for (const [k,v] of Object.entries(d.sectors))el('industry').add(new Option(v+' · '+k,k))
+el('industry').value='J'
+el('live').disabled=!d.ready
+function risk(){
+ const c=el('industry').value, sector=d.sectors[c], a=Number(el('shock').value), b=Number(el('other').value)
+ el('plan').setAttribute('aria-pressed',String(mode==='plan'));el('live').setAttribute('aria-pressed',String(mode==='live'))
+ el('shockLabel').textContent=a+'%';el('otherLabel').textContent=b+'%';el('picked').textContent=sector
+ el('basis').textContent=mode==='plan'?d.signal+' 收盘参考价 × 计划股数，未扣交易费用。'+(d.ready?'可切换到已模拟成交的持仓。':'等待完整且及时的持仓估值，暂不显示模拟持仓。'):(d.closed?evidence:'按最近一次完整采样估值，采样时间 '+asof+'。')+'费用已计入账户权益。'
+ const groups=d.order.map(k=>{
+  const p=d.books[k][mode], group=p.sectors[c]||{value:0,items:[]}
+  const exposed=group.value, rest=p.invested-exposed, weight=exposed/p.total
+  const loss=Math.round((a*exposed+b*rest)/100)
+  return {k,p,group,exposed,rest,weight,loss,rate:loss/p.total}
+ })
+ const greatest=Math.max(...groups.map(g=>g.rate))
+ el('losses').innerHTML=groups.map(({k,p,group,exposed,rest,weight,loss,rate})=>{
+  const focus=greatest>0&&rate===greatest
+  const items=group.items.slice().sort((x,y)=>y.value-x.value).map(x=>line(x.name+' · '+x.industry.slice(0,3),money(x.value))).join('')
+  return '<article class="card'+(focus?' focus':'')+'"><div class="m"><h3>'+name(k)+'</h3>'+label('仓位 '+pct(p.invested/p.total))+'</div>'+
+  '<div class="large loss">'+(loss?'−':'')+money(loss)+'</div><div class="m"><small>占账户权益 '+pct(rate)+'</small>'+ (rate>=.25?label('情景损失达 25%',true):'')+'</div>'+
+  '<div class="meter"><i class="chosen" style="width:'+pct(weight)+'"></i><i class="rest" style="width:'+pct(rest/p.total)+'"></i></div>'+
+  line(sector+' · '+group.items.length+' 只',money(exposed)+'　'+pct(weight))+
+  line('其他股票',money(rest))+line('现金',money(p.total-p.invested))+
+  (items?'<details><summary>展开'+esc(sector)+'持仓</summary>'+items+'</details>':'')+'</article>'
+ }).join('')
+ const top=groups.filter(g=>g.rate===greatest).map(g=>d.books[g.k].name).join('、')
+ el('insight').textContent=(greatest?sector+'跌 '+a+'%，其余股票跌 '+b+'% 时，'+top+' 的假设损失比例最高，为 '+pct(greatest)+'。':'当前假设下没有股价损失。')+' 25% 是相对历史最高权益的回撤警戒线。触线后停买，无法保证把亏损限制在 25%。'
+ const o=d[mode+'_overlap']
+ el('overTitle').textContent='三组去重后共 '+o.unique+' 只，其中 '+o.repeated+' 只被至少两组选中'
+ el('overBody').innerHTML='<p class="sub">'+(o.all.length?'三组共有 '+esc(o.all.join('、'))+'。':'没有三组共有的股票。')+'各组独立计算，重合股票不能当成互相独立的试验。</p>'+o.pairs.map(r=>'<div class="sp"><b>'+name(r.a)+' 和 '+name(r.b)+' · '+r.n+' 只</b><p class="sub">'+esc(r.names.join('、'))+'　两组分别占用 '+money(r.av)+' 元和 '+money(r.bv)+' 元</p></div>').join('')
+}
+for(const k of ['industry','shock','other'])el(k).oninput=risk
+for(const k of ['plan','live'])el(k).onclick=()=>{mode=k;risk()}
+el('reset').onclick=()=>{el('industry').value='J';el('shock').value=10;el('other').value=0;risk()}
+risk()
+if(!d.controls){el('controls').hidden=true;document.querySelector('a[href="#controls"]').hidden=true}
+else{
+ const v=d.controls, checked=v.closed, titles={finance:'只减金融股',uniform:'相近预算 · 全部缩小',pressure:'压力行情 · 降到四成'}
+ el('lock').textContent='方案于 '+v.created.slice(0,19).replace('T',' ')+' 在本机登记，版本 '+v.digest.slice(0,12)+'。按相同的已采行情单独计算，原三组计划保持不变。'
+ function show(k){
+  const rows=v.books[k],base=rows.original
+  for(const btn of el('selectBook').querySelectorAll('button'))btn.setAttribute('aria-pressed',String(btn.value===k))
+  el('base').textContent='原组计划投入 '+money(base.planned)+' 元，金融股占本金 '+pct(base.sector/d.capital)+'。'+(checked?'收盘净盈亏 '+sign(base.pnl)+' 元，模拟费用 '+money(base.fees)+' 元。':'收盘核实前只看计划和已记录模拟成交。')
+  el('alts').innerHTML=Object.entries(titles).map(([code,title])=>{
+   const r=rows[code],interest=r.planned!==base.planned
+   return '<article class="card"><div class="m"><h3>'+title+'</h3>'+label(interest?r.names+' 只':'同原组')+'</div>'+
+    '<div class="large">'+pct(r.planned/d.capital)+'</div><small>计划股票仓位</small>'+
+    line('计划投入',money(r.planned))+line('金融占本金',pct(r.sector/d.capital))+
+    line('若只金融股跌 10%','−'+money(Math.round(r.sector/10)))+
+    (d.samples?line('成交金额',money(r.paid))+line('费用 · '+r.parts+' 笔',money(r.fees)):'')+
+    (checked?line('收盘净盈亏',sign(r.pnl))+line('比原组多赚',sign(r.pnl-base.pnl))+line('收盘股票市值',money(r.market))+line('其中 · 金融',money(r.fin_market))+line('采样最大回撤',pct(r.dd)):'')+'</article>'
+  }).join('')
+  const gap=rows.finance.planned-rows.uniform.planned
+  el('delta').textContent=rows.finance.planned===base.planned?'这个账户的金融计划仓位原本没有超过 20%，前两项对照沿用原计划。':'前两项的计划总金额只差 '+money(gap)+' 元。'+(checked?'只减金融股相对按比例缩小全部股票，模拟成交金额相差 '+sign(rows.finance.paid-rows.uniform.paid)+' 元，净盈亏相差 '+sign(rows.finance.pnl-rows.uniform.pnl)+' 元。':'待收盘后对比实际模拟成交金额和扣费盈亏。')+'两者仍受整手取整、成交时点和费用差异影响。'
+ }
+ for(const k of d.order){
+  const btn=document.createElement('button');btn.textContent=d.books[k].name;btn.value=k;btn.onclick=()=>show(k);el('selectBook').appendChild(btn)
+ }
+ show('combined')
+}
+const w=d.window,o=d.opening,pc=n=>w.elapsed?pct(n/w.elapsed):'—'
+const stage=d.closed?'已核收盘':d.done?'撮合结束，收盘待核':d.started?'撮合窗口内':'等待开盘'
+el('phase').textContent=stage+(d.paused?' · 暂停':'')+(d.holds?' · '+d.holds+' 只待核':'')
+if(d.paused||d.holds||d.done&&w.sampled<w.total)el('phase').classList.add('warn')
+el('windowSub').textContent=d.session+' 09:30 至 10:00，共 '+w.total+' 格。'+(w.elapsed?'已有 '+w.elapsed+' 格结束。':'尚无完整时段可评估。')+'本页按生成时间记录，不自动刷新。'
+const tile=(k,v,t)=>'<div class="smallcard"><small>'+k+'</small><b>'+v+'</b><small>'+t+'</small></div>'
+el('tiles').innerHTML=tile('时间覆盖率',pc(w.sampled),w.sampled+' / '+w.elapsed+' 已结束时段')+tile('指数更新覆盖率',pc(w.index),w.index+' 格有新指数')+tile('指数与持仓齐备',pc(w.ready),w.ready+' 格同时满足')+tile('最长采样间隔',w.gap==null?'—':w.gap+' 秒',w.gap==null?'尚未开盘':'距末次采样或起点 '+w.tail+' 秒')
+el('band').innerHTML=w.cells.map((n,i)=>{
+ const t=new Date((9*3600+30*60+i*w.seconds)*1000).toISOString().slice(11,19)
+ return '<b class="'+(['miss','lo','mid','hi'][n]||'wait')+'" title="'+t+' · '+(['缺采样','指数未更新','持仓待核','指数与持仓齐备'][n]||'时段未结束')+'"></b>'
+}).join('')
+el('validGap').textContent=w.complete_gap==null?'等待连续竞价后首个估值时段。':'最长完整估值间隔 '+w.complete_gap+' 秒（'+w.gap_start.slice(11,19)+' 到 '+w.gap_end.slice(11,19)+'）。共 '+w.complete_rounds+' 轮同时拿到新指数和完整持仓估值，另有 '+(w.rounds-w.complete_rounds)+' 轮未满足。'
+el('periods').innerHTML=d.periods.map(p=>'<article class="card"><h3>'+p.start.slice(0,5)+' – '+p.end.slice(0,5)+'</h3>'+
+ line('时间覆盖',p.elapsed?p.sampled+' / '+p.elapsed+' 格':'待观察')+
+ line('完整估值覆盖',p.elapsed?p.ready+' / '+p.elapsed+' 格 · '+pct(p.ready/p.elapsed):'待观察')+
+ line('最长采样间隔',p.gap==null?'—':p.gap+' 秒')+
+ line('最长完整估值间隔',p.complete_gap==null?'—':p.complete_gap+' 秒')+
+ (p.complete_gap?'<p class="sub">'+p.gap_start.slice(11,19)+' 到 '+p.gap_end.slice(11,19)+'</p>':'')+'</article>').join('')
+el('observed').textContent=w.rounds?'窗口内采样 '+w.rounds+' 次，已采报价有效率 '+pct(o.ratio)+'。'+(o.p95==null?'有效报价不足。':'95% 的有效报价延迟不超过 '+o.p95+' 秒。')+(o.first_fill?'首笔模拟成交在 '+o.first_fill.slice(11,19)+'。':'未记录模拟成交。')+'采样时处于暂停状态的轮次 '+o.paused+'。':'该窗口暂时无采样记录，无法计算报价有效率。'
+const allEntries=d.order.flatMap(k=>d.books[k].entries.map(e=>({...e,arm:k}))).sort((a,b)=>a.first.localeCompare(b.first)||a.last.localeCompare(b.last)||a.code.localeCompare(b.code))
+let account='all',split=false
+const hm=t=>t.slice(11,19),quantity=v=>v.toLocaleString('zh-CN')
+el('entryCaption').textContent=d.session+' · 北京时间 · '+(allEntries.length?'第一笔 '+hm(allEntries[0].first)+'，最后一笔 '+hm(d.last_fill)+'。同一股票在不同账户分开列出。':'尚无模拟买入。')
+function entryRows(){
+ const key=el('entryFind').value.toLowerCase().trim()
+ const rows=allEntries.filter(r=>(account==='all'||r.arm===account)&&(!split||r.parts.length>1)&&(!key||(r.name+' '+r.code).toLowerCase().includes(key)))
+ for(const b of el('entryBooks').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.value===account))
+ el('splitFilter').setAttribute('aria-pressed',String(split))
+ const times=rows.flatMap(r=>r.parts.map(f=>f.at)).sort()
+ el('entryStatus').textContent=rows.length+' 条持仓 · '+new Set(rows.map(r=>r.code)).size+' 只股票 · '+times.length+' 笔模拟成交'+(times.length?' · '+hm(times[0])+' 至 '+hm(times[times.length-1]):'')
+ const title='<div class="entryGrid entryHeader"><span>股票</span><span>账户</span><span>首次买入</span><span>最后买入</span><span>持有股数</span><span>成交均价</span><span>分笔明细</span></div>'
+ const contents=rows.map(r=>{
+  const f=r.parts.map(p=>'<div class="entryBatch"><span><small>模拟成交</small><b>'+hm(p.at)+'</b></span><span><small>股数</small>'+quantity(p.qty)+'</span><span><small>单价（元）</small>'+money(p.price)+'</span><span><small>费用（元）</small>'+money(p.cost)+'</span><span><small>行情时间</small>'+hm(p.stamp)+'</span></div>').join('')
+  return '<details data-entry="'+esc(r.arm+'-'+r.code)+'"><summary class="entryGrid"><div><b>'+esc(r.name)+'</b><small>'+esc(r.code)+'</small></div>'+
+   '<span><small class="mobileLabel">账户</small>'+name(r.arm)+'</span><strong><small class="mobileLabel">首次买入</small>'+hm(r.first)+'</strong>'+
+   '<span class="category"><small class="mobileLabel">最后买入</small>'+hm(r.last)+'</span><span><small class="mobileLabel">持有股数</small>'+quantity(r.qty)+'</span>'+
+   '<span><small class="mobileLabel">成交均价</small>'+(r.gross/(100*r.qty)).toFixed(4)+'</span><span class="more">'+r.parts.length+' 笔'+(r.full?'':' · 未足')+'</span></summary>'+f+'</details>'
+ }).join('')
+ el('entriesList').innerHTML=rows.length?title+contents:'<p class="emptyEntries">'+(allEntries.length?'没有符合条件的持仓，请更换关键词或清除筛选。':'等待模拟成交。')+'</p>'
+ el('entriesList').dataset.short=rows.length<=4?'yes':'no'
+ el('entriesList').scrollTop=0
+}
+for(const k of ['all',...d.order]){
+ const b=document.createElement('button');b.value=k;b.textContent=k==='all'?'全部账户':d.books[k].name;b.onclick=()=>{account=k;entryRows()};el('entryBooks').appendChild(b)
+}
+el('entryFind').oninput=entryRows
+el('splitFilter').onclick=()=>{split=!split;entryRows()}
+el('clearEntries').onclick=()=>{split=false;account='all';el('entryFind').value='';entryRows()}
+entryRows()
+el('costSub').textContent='最后采样 '+asof+'。'+(d.closed?evidence+'按核准收盘估值，正数盈亏表示盈利。':d.ready?'按有效报价估值，日结前不展示开盘买足对照。':'待有效估值后展示盈亏，未核实的数字留空。')+' 所有成交均为本机模拟。'
+if(d.last_fill)el('costSub').textContent+=' 截至本快照最后一笔模拟成交在 '+d.last_fill.slice(11,19)+'。'
+el('receipt').textContent=d.receipts.map(q=>q.at.slice(11,19)+' '+(q.field==='open'?'开盘参考':'收盘参考（含基准）')+'双源与账本一致 '+q.verified+'/'+q.planned+'，全样本双源吻合 '+q.ok+'/'+q.all+(q.ok===0&&q.issues.missing===q.all?'（未取得完整两路数据）':'')).join('。　')
+if(d.fill_checks){
+ const f=d.fill_checks,l=f.capacity
+ el('together').hidden=false
+ el('sharedTitle').textContent='三个账户如果合并下单，哪些交易可能无法按原价买足？'
+ el('verification').textContent=f.count+' 笔模拟成交均已单独按前后两次行情复算买入量上限、成交金额和费用。成交使用的报价距本机记录为 '+f.quote_age.join(' 至 ')+' 秒。'
+ el('sharedNote').textContent='三组同一时点买同一只股票的情况共 '+l.shared+' 次。如果合并数量，'+l.over+' 次会超出当轮限制，其中 '+l.book+' 次超出可见卖量，'+l.flow+' 次超出本系统的成交参与上限。原三组独立计算，不相互争用盘口。合并前需要按总量重新模拟，以下列出超限情况。'
+ el('sharedRows').innerHTML=l.details.filter(i=>i.over_book||i.over_flow).map(i=>'<article class="card"><div class="m"><h3>'+esc(i.name)+'</h3>'+label(i.at.slice(11,19))+'</div><small>'+i.arms.map(name).join(' · ')+'</small>'+
+  line('若合并买入',i.total+' 股')+line(i.over_book?'可见卖量':'成交参与上限',Math.min(i.ask,i.limit)+' 股')+'</article>').join('')
+}
+el('lockRule').textContent='普通 A 股按 T+1 模拟。'+d.session+' 当天买入的股票当天可卖 0 股。'+(d.books.combined.positions.first_possible?'按本机交易日历，最早 '+d.books.combined.positions.first_possible+' 解除当日买入限制。':'')+'本策略按周调仓，解锁后不保证马上卖出。账面盈亏会随股价变化。'
+function contributions(x){
+ const t=x.contributions
+ if(!t)return ''
+ const lead=t.leaders.map(i=>line(i.name,sign(i.pnl))).join('')
+ return '<details class="contrib"><summary>盈亏来自哪些股票？</summary><p class="sub">扣费后 '+t.positive+' 只盈利，'+t.negative+' 只亏损。按持仓市值减去含费用的买入成本计算。</p>'+
+  (lead?'<p class="sub sp">贡献最大的 '+t.leaders.length+' 只盈利股票</p>'+lead+line('以上合计',sign(t.leader_sum))+line('其余持仓合计',sign(t.other)):'')+
+  '<details><summary>查看全部 '+t.rows.length+' 只</summary>'+t.rows.map(i=>line(i.name+' · '+i.code.slice(-6),sign(i.pnl))).join('')+'</details></details>'
+}
+el('trades').innerHTML=d.order.map(k=>{
+ const b=d.books[k],a=b.costs,x=a.bridge,p=b.live,done=a.fills>0
+ const reasons=Object.entries(b.pending).map(([why,n])=>line(why,n+' 只')).join('')
+ return '<article class="card"><div class="m"><h3>'+name(k)+'</h3>'+label(a.fills+' 笔成交')+'</div><div class="large">'+(p?sign(p.pnl):'—')+'</div><small>'+(d.closed?'收盘净盈亏':'采样净盈亏')+'　'+(p?pct(p.pnl/d.capital):'待估值')+'</small>'+
+ line('持有 / 当天可卖',b.positions.shares.toLocaleString('zh-CN')+' / '+b.positions.sellable.toLocaleString('zh-CN')+' 股')+contributions(b.positions)+
+ line('全部买足 / 原计划',b.completed+' / '+b.plan.count+' 只')+line('仅部分成交',b.partial+' 只')+line('按金额完成',pct(b.completion))+
+ line('成交金额',money(a.paid))+line('模拟总费用',money(a.fees))+line('相对开盘多付',done?sign(a.vs_open):'—')+
+ line('其中 · 开盘至采样价变化',done?sign(a.movement):'—')+line('买入价与采样价差额',done?sign(a.vs_last):'—')+
+ (x?'<div class="advice">'+line('假设开盘买足净盈亏',sign(x.theoretical))+line('买足比模拟多赚',sign(x.difference))+line('其中 · 买入价差',sign(x.entry))+line('未成部分损益',sign(x.unfilled))+line('费用差',sign(x.cost_delta))+'</div>':d.closed?'<p class="sub">'+(a.unfunded?'按开盘价买足会超出现金。':'开盘或收盘参考不足，暂不比较买足结果。')+'</p>':'')+
+ '<details><summary>价格、费用和持仓限制</summary>'+line('相对前收多付',done?sign(a.vs_ref):'—')+line('其中 · 隔夜跳空',done?sign(a.overnight):'—')+
+ line('佣金',money(b.pieces.commission))+line('过户费和印花税',money(b.pieces.transfer+b.pieces.stamp))+line('模拟滑点',money(b.pieces.impact))+line('分笔额外费用',sign(a.split))+line('当日买入锁定市值',p?money(p.locked):'—')+
+ line('已采到的最大回撤',pct(b.max_dd))+line('触发回撤停买',b.breached?'是':'否')+'</details>'+
+ (reasons?'<details><summary>尚未买足的原因</summary>'+reasons+'</details>':'')+'</article>'
+}).join('')
+</script></body></html>

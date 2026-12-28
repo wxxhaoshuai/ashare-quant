@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>行情与策略 · A 股量化研究</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<header><div class="wrap top">
+<a class="brand" href="index.html"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="6" fill="#13584c"/><path d="M6 17V11m6 6V5m6 12V8" stroke="#fff" stroke-width="2.5"/></svg>A 股量化研究</a>
+<nav><a href="regime.html">行情识别</a><a href="p0lab.html">资金研究</a><a href="paper_compare.html">模拟盘对照 ↗</a></nav>
+<span class="flag">本机历史研究</span></div></header>
+<main class="wrap">
+<section class="hero"><div><div class="eyebrow">第八阶段　/　策略适应性</div>
+<h1>行情变了，策略怎么跟？</h1>
+<p>标准费用下，2025 年以来只换风格跑赢固定等权，2017–2024 年则落后。</p></div>
+<div class="heroFacts"><div><strong>0<i> / 5</i></strong><small>通过稳定性检验</small></div><div><strong>182.78<i> 万</i></strong><small>五种方法最好的两年期末 · 标准成本</small></div></div>
+</section>
+<noscript>需要启用浏览器的本地脚本。也可阅读<a href="adapt.md">文字简表</a>。</noscript>
+<div id="tabs" class="tabs" role="group" aria-label="研究内容">
+<button data-tab="returns">收益对照</button><button data-tab="week">每周决策</button>
+<button data-tab="goal">两年目标</button><button data-tab="audit">复核依据</button>
+</div>
+<div class="tools">
+<label class="armField"><span>查看方法</span><select id="arm"></select></label>
+<div class="segments" id="epoch" role="group" aria-label="历史时段"><button data-sample="dev">2017–2024</button><button data-sample="recent">2025–2026.12.11</button></div>
+<label class="costField"><span>执行情形</span><select id="mode"></select></label>
+</div>
+<div id="returns" class="page">
+<section class="mainpanel panel">
+<div class="flex head"><div><h2 id="heading"></h2><div id="headline" class="sub"></div></div><span class="pill" id="stamp"></span></div>
+<div class="stats" id="kpi"></div>
+<div class="middle">
+<div class="path"><div class="flex"><strong>100 万元起步</strong><div class="legend" id="legend"></div></div>
+<div class="plot" id="plot" tabindex="0" role="slider" aria-label="逐日查看账户权益，按回车查看当时的信号" aria-valuemin="0"><svg id="chart" aria-hidden="true"></svg><div class="tooltip" id="tip" hidden></div></div>
+<div class="flex hint"><span>色带为执行时采用的行情分类，点曲线看当期决策。</span><div class="dots" id="dots"></div></div></div>
+<div class="lineup"><h3>换风格和调仓位分别有用吗？</h3><div id="list"></div><div id="delta" class="noteline"></div></div>
+</div>
+</section>
+<section class="panel">
+<div class="head flex"><div><h2>哪些行情贡献了收益？</h2><p class="sub">按当时的判断归类，从调仓开盘前算到下一次调仓开盘前，最后一期算到期末收盘。</p></div></div>
+<div id="states"></div><p class="hint" id="regNote"></p>
+</section>
+<section class="panel">
+<div class="head flex"><div><h2>逐年核对</h2><p class="sub">沿用同一本账，不在年初重置资金和风险预算。2026 年只到 12 月 11 日。</p></div></div>
+<div id="years"></div></section>
+<section class="panel">
+<div class="head flex"><div><h2>全部 12 组</h2><p class="sub">每次只选一个方案查看。各组采用相同的 20 只股票约束，最多每行业 4 只。</p></div><a href="adapt_accounts.csv" download>下载连续账户 ↓</a></div><div id="full"></div></section>
+</div>
+<div id="week" class="page" hidden>
+<section class="panel">
+<div class="head flex"><h2>用当周收盘能看到的信息做决定</h2>
+<div class="dateTools"><button id="prev" aria-label="上一期">‹</button><select id="weekDate" aria-label="信号日"></select><button id="next" aria-label="下一期">›</button><button id="latest">最新快照</button></div></div>
+<div id="weekView"></div></section>
+<section class="panel"><h2>同一周，其他方法会怎么做？</h2><p class="sub">四列加起来为 100%，代表选股分数的来源。股票仓位另按账户风险预算约束。</p><div id="weights"></div></section>
+<section class="panel"><div class="head flex"><div><h2>五种行情怎么区分？</h2><p class="sub">可以切到某种行情最近一次出现的周，看看系统当时掌握了哪些信息。</p></div></div><div id="definitions"></div></section>
+</div>
+<div id="goal" class="page" hidden>
+<section class="panel">
+<div class="head flex"><div><h2>100 万元，两年能否到 200 万元？</h2><p class="sub">期末权益至少翻倍，同时开收盘最大回撤不超过 25%。最近一段数据还不够两年。</p></div><span class="pill">2017–2024 · 每月独立起步</span></div>
+<div id="goalKpi" class="stats"></div>
+<div class="flex"><h3>选一个起始月</h3><div class="dateTools"><button id="best">最好起点</button><button id="worst">最差起点</button></div></div>
+<div id="calendar"></div>
+<div class="flex hint"><div class="dots"><span><i class="swatch loss"></i>亏损</span><span><i class="swatch gain"></i>盈利未达标</span><span><i class="swatch hit"></i>达标</span></div>
+<span>带 ◆ 的四个 1 月为互不重叠的固定起点</span></div>
+<div id="trial" aria-live="polite"></div>
+</section>
+<section class="panel"><h2>四段不重叠的两年</h2><div id="fixed"></div><p class="hint">其余起点之间常共享大部分交易日，不能把达标比例当作未来成功概率。</p></section>
+<section class="panel"><h2>和以前的研究放在一起看</h2><p class="sub">各轮中的最好一次都是事后找出的。起止年份、集中程度和可用样本不同，不能按最高收益直接排出优劣。</p><div id="prior"></div><p class="hint">“每组起点”是每种方法可测的起点数。“中位数”针对出现最好窗口的那一种方法。首轮至第三轮从 2022 年起有完整输入。</p></section>
+</div>
+<div id="audit" class="page" hidden>
+<section class="panel"><div class="head flex"><h2>稳定性和两年目标分开核对</h2><a href="../ADAPT.md">方法说明 ↗</a></div><div id="checks"></div></section>
+<section class="panel"><h2>这次研究的边界</h2><div class="notes" id="notes"></div></section>
+<section class="panel"><h2>带走结果</h2><div id="downloads"></div><p class="hint">CSV 金额字段以分为单位，收益率和占比用小数。打开时可参照<a href="../ADAPT.md">字段说明</a>。</p></section>
+</div>
+</main>
+<footer class="wrap flex"><span>仅作本地历史研究 · 不发送委托 · 不改变模拟账户</span><a href="adapt.md">简表 ↗</a><a href="index.html">研究首页 ↗</a></footer>
+<script>const DATA=/*DATA*/null;
+/*APP*/</script>
+</body></html>

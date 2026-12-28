@@ -1,0 +1,28 @@
+{
+ "id":"alpha-csi300-r1",
+ "research_only":true,
+ "selection_clock":"用当周最后交易日收盘已发布的量价特征，使用点时成分名单和可比股票。融资数据至少落后一个交易日。由下一交易日开盘到第6或第21个交易日开盘形成5日或20日调整收益，起点和终点有一处不可成交便缺失。只保留终点仍在同一段内的标签。",
+ "epochs":{"train":["2017-01-01","2021-12-31"],"validation":["2022-01-01","2024-12-31"],"recent":["2025-01-01","2026-12-11"]},
+ "clock_by":"execute",
+ "scope":"两个验证期是既往研究见过的历史。冻结时间发生在这些样本结束之后。符号搜索只能接触训练期的到期标签。两段验证同一轮完成，不据此调参、择期或加入模拟盘。",
+ "upstream":{
+   "artifacts/flow/completed.json":"e898a750353e737649eb7edd121a7444ed8a0d451207ff4369317ceb6fd5be8c",
+   "artifacts/flow/exchange/complete.json":"fefe2d79ead4bf96bb8b6b2457a0c83df155d2da297b428e67f05433b14d9f40",
+   "data/flow/financing_history/manifest.json":"ca16f976a9d73f8391e7d2165d279df2b492feb3834a3c0bc3e07401a6b79298",
+   "data/forward/daily/2026-12-25/manifest.json":"24d5092fec018f5618bf86ac890654d6ee6fba2b16a7b13dc76563f3dc602f6e"
+ },
+ "base":["turn_20","turn_ratio","CORR20","CORD30","close20","up20","volume_ratio","agreement"],
+ "leaves":["d_efficiency","d_draw_resist","d_down_dry","d_absorb","d_fade","d_churn","d_clv_shift","d_quiet_push","d_recovery","d_night","d_vwap","d_impact","d_lift","d_shock","d_persist","d_follow","d_spread","d_up_share"],
+ "minute_start":"2021-12-31",
+ "micro_signs":{"m_open_ret":1,"m_close_ret":-1,"m_vwap_gap":1,"m_flow":1,"m_tail_flow":1,"m_absorb":1,"m_consistency":1,"m_vol_corr":-1,"m_concentration":-1,"m_downside":-1},
+ "financing_signs":{"f_fraction":1,"f_change":1,"f_steady":1,"f_quiet":1,"f_surge":-1,"f_balance":1,"f_joint":1},
+ "search":{"seed":20261226,"population":112,"generations":6,"keep":6,"max_depth":3,"max_nodes":11,"max_corr":0.80,"min_names":30,"min_coverage":0.80,"folds":4},
+ "evaluation":{"horizons":[5,20],"main":20,"minimum_names":100,"minimum_coverage":0.80,"minimum_weeks":60,"minimum_week_fraction":0.8,"quantile":0.2,"block_weeks":[8,13,26],"replications":5000,"seed":901722,"alpha":0.05},
+ "control":"依周把股票排名在行业内去均值，再剔除原价量评分、20日成交额、20日动量、20日波动率和换手率排名的线性影响，最少3名可比同行。主指标为控制后的20日秩相关。未经调整的秩相关、前20%相对全池均值、前后20%差额、分年及市场状态、5日结果作为解释。",
+ "factor_gate":"两段验证各自至少60个有效周且达到其到期周的80%。每段预设方向的20日控制后秩相关在8、13、26周循环分块中，按同一批因子的最大绝对标准化偏差构造的95%同时区间下界均大于0。每段前后组收益差均为正。缺覆盖只作观察。独立验证期覆盖本轮保留的公式，训练期全量搜索记录另存。未校正所有历史研究尝试。",
+ "mix":{"extra":0.20,"min_factor_fraction":0.60,"minimum_coverage":0.80,"families":{"daily_mix":"daily","genetic_mix":"genetic","micro_mix":"minute","money_mix":"funding"}},
+ "blend":"原量价排名占80%。另20%分别等权混合日线行为、符号公式、分时、融资各组预定方向的当周排名。全组合把20%均分给四组。每个因子当周有效覆盖低于80%则不参与该周混合。股票可用特征不足该组60%，或组有效股票少于80%，对应权重回到原价量排名。分数相同不强行拆分。验证结果不用于筛选组合。对照都从100万元起步。",
+ "account_gate":"两段验证分别在标准和双倍成本下都要正收益且胜过同期原价量。每项最大开收盘回撤和日线保守上界均不得超过25%，并需有实际特征覆盖。披露现金预留、满仓全收益基准和两年期末至少翻倍且开收盘回撤不超过25%的窗口数量。候选不自动启用，不满足条件时保留基线。",
+ "goal":{"months":24,"multiple":2,"max_drawdown":0.25},
+ "trade":false
+}

@@ -1,0 +1,23 @@
+{
+  "version": "weekly-forward-1",
+  "paper_only": true,
+  "capital_cny": 1000000,
+  "profiles": ["price", "combined", "defensive"],
+  "poll_seconds": 10,
+  "max_quote_age": 25,
+  "max_quote_gap": 40,
+  "match_until": "10:00:00",
+  "participation_pct": 10,
+  "goal_multiple": 2,
+  "goal_months": 24,
+  "drawdown_pct": 25,
+  "positions": 20,
+  "keep_rank": 60,
+  "industry_limit": 4,
+  "weight_pct": 98,
+  "band_pct": 1,
+  "adv_bps": 20,
+  "commission_bps": 3,
+  "commission_floor_cny": 5,
+  "slippage_bps": 5
+}

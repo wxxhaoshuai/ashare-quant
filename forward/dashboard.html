@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>模拟盘 · A 股量化研究</title>
+  <link rel="icon" href="data:,">
+  <style>/*THEME*/</style>
+</head>
+<body>
+  <header>
+    <div class="wrap header">
+      <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#103d3d"/><path stroke="#92e0c1" stroke-width="2" d="M11 14v16m9-22v18m9-15v20"/><path stroke="#d3f7e1" stroke-width="5" d="M11 19v7m9-14v9m9-5v10"/></svg><span>A 股量化研究</span><b>模拟盘</b></div>
+      <div class="tools">
+        <span id="conn" class="chip">正在读取</span>
+        <time id="clock"></time>
+        <button type="button" id="switch" class="btn" hidden>暂停撮合</button>
+        <a class="btn primary" id="go" hidden>打开本机服务 ↗</a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="notice" role="status" class="notice" hidden></div>
+    <div id="toast" role="alert" class="notice" hidden></div>
+    <noscript>本页面需要浏览器开启 JavaScript。</noscript>
+    <div id="loading">正在读取本机模拟账本…</div>
+    <div id="ready" hidden>
+      <section class="lead" aria-label="模拟盘状态">
+        <div class="hero">
+          <div class="line eyebrow"><span id="phase"></span><span id="window"></span></div>
+          <h1 id="headline"></h1>
+          <div id="explain"></div>
+          <div class="tape" id="tape"></div>
+        </div>
+        <div class="panel checklist">
+          <div class="line"><h2 id="checkTitle">开盘检查</h2><button class="link" data-nav="health">查看记录 ↗</button></div>
+          <div id="checks"></div>
+        </div>
+      </section>
+      <section aria-label="模拟账户">
+        <div class="line group"><div><h2>账户对照</h2><span class="muted" id="principal"></span></div><span class="muted" id="goal"></span></div>
+        <div id="accounts"></div>
+      </section>
+      <section class="panel desk">
+        <nav id="tabs" aria-label="切换账页">
+          <button data-tab="orders">模拟委托</button>
+          <button data-tab="market">盘中行情</button>
+          <button data-tab="fills">持仓与成交</button>
+          <button data-tab="nav">实测曲线</button>
+          <button data-tab="stocks">资金与评分</button>
+          <button data-tab="health">运行检查</button>
+        </nav>
+        <div class="work">
+          <div class="line toolbar">
+            <h2 id="deskTitle"></h2>
+            <div class="filters">
+              <input type="search" id="search" autocomplete="off" aria-label="按代码、名称或行业搜索" placeholder="代码、名称或行业">
+              <select id="filter" aria-label="筛选记录" hidden></select>
+              <a class="btn" id="download" download>导出 CSV ↓</a>
+            </div>
+          </div>
+          <div id="note" class="note"></div>
+          <div id="data"></div>
+          <div id="footnote" class="muted"></div>
+        </div>
+      </section>
+      <footer><span>仅供本机模拟研究 · 无券商接口 · 北京时间</span><span id="footer"></span></footer>
+    </div>
+  </main>
+  <dialog id="inspector">
+    <div class="line"><h2 id="instrument"></h2><button class="btn" id="close">关闭 ×</button></div>
+    <div id="details"></div>
+  </dialog>
+  <script>/*CLIENT*/</script>
+</body></html>

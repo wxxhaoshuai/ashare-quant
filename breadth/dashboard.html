@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>市场广度 · 盘面与回测</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>__STYLE__
+.bar{display:flex;height:16px;overflow:hidden;border-radius:5px;margin:16px 0 8px;background:#d2dce0}
+.plain{background:#9daeb9}.advance{background:#d05b4c}.decline{background:#148374}
+.spread+div,.note,.scroller,.strip,.controls{margin-top:14px}
+section p{margin-top:7px}.legend span{font-size:13px}.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+#slider{flex:1}.controls{margin-bottom:8px}.legend{gap:16px}
+svg{display:block;width:100%;height:auto}#trend{min-width:540px}.chart{overflow:auto;margin-top:14px}
+td:first-child,th:first-child{position:sticky;left:0;background:white}th:first-child{z-index:3;background:#f4f8f9}
+#change{font-weight:600}#historyText{min-height:46px}
+@media(max-width:680px){.card{padding:15px}#slider{flex-basis:100%}.strip b{font-size:21px}.controls{gap:6px}h2{font-size:18px}}
+</style></head><body>
+<header><div class="wrap"><nav><a class="brand" href="index.html">A 股研究 / 返回总看板</a><div class="line"><a href="regime.html">三期市场环境</a><a href="quxian.html">曲线超哥</a><a href="#compare">查看回测 ↓</a></div></nav>
+<div class="intro"><h1>市场广度</h1><p>指数涨跌之外，有多少股票和行业在参与？收盘快照与开发期回测分开计算，原策略保持不变。</p></div></div></header>
+<main>
+<section class="card"><div class="spread"><div><div class="kicker">沪深市场 · 单日收盘快照</div><h2 id="current"></h2></div><select aria-label="快照日期" id="snapshot"></select></div>
+<div id="live"></div><p class="small">东方财富上证指数与深证综指的涨跌家数相加，包含平盘，未含北交所。创业板单列，不重复累加。快照仅用于当日观察，未补算全市场历史均线。<a href="breadth.json">查看时间与原始计数</a></p></section>
+<section class="card"><div class="spread"><div><div class="kicker">历史回放 · 当日合格沪深 300 成分股</div><h2>上涨是否扩散到多数股票？</h2></div><a href="breadth_daily.csv">逐日指标 CSV</a></div>
+<p class="sub" id="scope"></p>
+<div class="controls"><button id="prev">前一天</button><select aria-label="历史信号日" id="day"></select><button id="next">后一天</button><input type="range" id="slider" min="0" aria-label="历史进度"><button id="find">上一处背离</button></div>
+<div id="historyText" class="note"></div><div class="strip" id="metrics"></div>
+<div class="chart"><svg id="trend" viewBox="0 0 940 200" role="img" aria-label="所选日及之前最多六十个交易日的广度变化"></svg></div>
+<div class="legend"><span><i style="background:#90a9bb"></i>上涨占比</span><span><i style="background:#057465"></i>站上 20 日线</span><span><i style="background:#bc6913"></i>站上 60 日线</span><span>虚线为 40% 试验门槛</span></div>
+<div id="details"></div>
+<details><summary>分母、行业与停牌如何处理</summary><p>按信号日当时名单和原系统可投资性条件筛选，排除停牌、ST、历史不足和流动性不足的股票。涨跌家数按收盘与当日参考前收盘比较，平盘也进分母。涨跌停按原系统历史价格限制估算收盘触及家数。复权收盘严格高于均线才计入，20 日新高、新低与此前 19 日比较，不计平手。</p>
+<p>沿用信号日前最近的行业分类。至少 3 只合格股票的行业才统计，过半站上 20 日线为强势行业。连续 3 日统计三天强势行业的交集。2017 年 2 月 14 至 20 日原名单有缺口，跳过 5 个交易日，连续性从头计算。历史图仅画到所选交易日。</p></details></section>
+<section id="compare" class="card"><div class="spread"><div><div class="kicker">曲线超哥 · 510300 · 2021 至 2024 年</div><h2>加仓前检查广度，有没有改善结果？</h2></div><select id="fee" aria-label="费用"><option value="standard">标准费用</option><option value="double">双倍费用</option></select></div>
+<p>用合格沪深 300 成分股估算。上涨占比或站上 20 日线比例低于 40% 时，暂缓提高目标仓位，减仓照常。次日重新看原目标与广度，没有提高仓位的要求时不补单。40% 是本次研究假设。</p>
+<div id="result"></div><p class="note" id="summary"></p>
+<p class="small">四年连续账户从 100 万元起步。收盘后定量，下一开盘模拟成交，含分红、佣金和滑点。另按月重启 25 个相互重叠的两年账户，达标要求期末至少 200 万元且收盘最大回撤不超过 25%。历史已用于开发，未验证样本外表现。仅供对照，未启用自动调仓。</p>
+</section>
+<footer><a href="breadth_accounts.csv">全部模拟账户 CSV</a><a href="breadth_ledger.csv">逐日信号与成交 CSV</a><a href="index.html">返回量化系统</a></footer>
+</main>
+<script>
+const data=__PAYLOAD__, hist=data.history, $=id=>document.getElementById(id)
+const pct=(x,n=2)=>(x*100).toFixed(n)+'%', pp=x=>(x>0?'+':'')+(100*x).toFixed(2)+' 个百分点'
+const strip=items=>items.map(([name,val])=>'<div><span>'+name+'</span><b>'+val+'</b></div>').join('')
+function table(head,rows){return '<div class="scroller"><table><thead><tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function live(){
+ const r=data.latest[+$('snapshot').value]
+ if(!r){$('current').textContent='尚无收盘快照';$('snapshot').hidden=true;return}
+ const cy=r.markets['399006']
+ $('current').textContent=r.divergence?'创业板指上涨，沪深下跌家数更多':'沪深上涨占比 '+pct(r.ratio)
+ let seg=[['advance','上涨',r.up],['plain','平盘',r.flat],['decline','下跌',r.down]]
+ $('live').innerHTML='<div class="strip">'+strip([['沪深上涨占比',pct(r.ratio)],['净上涨家数',r.net],['创业板指涨跌',pct(cy.change)],['创业板上涨占比',pct(cy.ratio)]])+'</div><div class="bar">'+seg.map(([c,k,n])=>'<div class="'+c+'" style="width:'+pct(n/r.n,5)+'"></div>').join('')+'</div><div class="legend">'+seg.map(([c,k,n])=>'<span><i class="'+c+'"></i>'+k+' '+n+' 家</span>').join('')+'</div>'
+ +table(['范围','指数涨跌','上涨','下跌','平盘','上涨占比'],[['沪市','000001'],['深市','399106'],['其中 · 创业板','399006']].map(([name,c])=>{let v=r.markets[c];return [name,pct(v.change),v.up,v.down,v.flat,pct(v.ratio)]}))
+}
+data.latest.forEach((r,i)=>$('snapshot').add(new Option(r.date,i)))
+$('snapshot').selectedIndex=data.latest.length-1;$('snapshot').onchange=live;live()
+function draw(i){
+ const a=hist.slice(Math.max(0,i-59),i+1),x=k=>45+k*870/Math.max(1,a.length-1),y=v=>12+154*(1-v)
+ let s=[0,.4,.6,1].map(v=>'<path d="M45 '+y(v)+' H915" stroke="'+(v===.4?'#a35f27':'#dce6ea')+'" stroke-dasharray="4 4"/><text x="1" y="'+(y(v)+4)+'">'+pct(v,0)+'</text>').join('')
+ for(let [k,c,w] of [['ratio','#90a9bb',1.7],['ma20','#057465',3],['ma60','#bc6913',2.5]]){
+ s+='<polyline fill="none" stroke="'+c+'" stroke-width="'+w+'" points="'+a.map((r,j)=>x(j)+','+y(r[k])).join(' ')+'"/><circle cx="'+x(a.length-1)+'" cy="'+y(a.at(-1)[k])+'" fill="'+c+'" r="4"/>'
+ }
+ $('trend').innerHTML='<g fill="#536575" font-size="13">'+s+'<text x="45" y="190">'+a[0].date+'</text><text x="915" y="190" text-anchor="end">'+a.at(-1).date+'</text></g>'
+}
+function show(i){
+ const r=hist[i];$('day').value=i;$('slider').value=i;$('prev').disabled=!i;$('next').disabled=i===hist.length-1
+ $('find').disabled=!hist.slice(0,i).some(v=>v.divergence)
+ $('historyText').textContent='沪深 300 涨跌 '+pct(r.change)+'，合格股 '+r.n+' 只，上涨 '+r.up+'，下跌 '+r.down+'，平盘 '+r.flat+'。'+(r.divergence?'指数上涨但跌家多于涨家。':'')+(Math.min(r.ma20,r.ratio)<.4?'若目标提高，试验规则将暂缓加仓。':'广度条件通过，仍须原策略发出信号。')
+ $('metrics').innerHTML=strip([['上涨占比',pct(r.ratio)],['站上 20 日线',pct(r.ma20)],['站上 60 日线',pct(r.ma60)],['净上涨家数',r.net]])
+ $('details').innerHTML=table(['20 日新高 / 新低','收盘涨停 / 跌停估算','强势 / 可比行业','连续 3 日强势行业'],[[r.high20+' / '+r.low20,r.limit_up+' / '+r.limit_down,r.strong+' / '+r.industries,r.persistent??'历史不足']])
+ draw(i)
+}
+$('scope').textContent='2017–2024 年共 '+hist.length+' 个可用交易日。背离指沪深 300 收涨且合格股票中跌家多于涨家，出现 '+hist.filter(x=>x.divergence).length+' 天。'
+hist.forEach((r,i)=>$('day').add(new Option(r.date,i)))
+$('slider').max=hist.length-1;$('slider').oninput=$('day').onchange=e=>show(+e.target.value)
+$('prev').onclick=()=>show(+$('day').value-1);$('next').onclick=()=>show(+$('day').value+1)
+$('find').onclick=()=>show(hist.slice(0,+$('day').value).findLastIndex(x=>x.divergence));show(hist.length-1)
+function render(){
+ const a=data.summary.filter(r=>r.case===$('fee').value)
+ $('result').innerHTML=table(['策略','四年收益','最大回撤','平均仓位','成交笔数','成本（元）','盈利窗口','达标窗口','跑赢原版'],a.map(r=>[(r.rule==='tier'?'分档':'严格确认')+(r.arm==='gate'?' · 广度':' · 原版'),pct(r.total),pct(r.drawdown),pct(r.exposure),r.trades,r.fee.toFixed(2),r.positive+'/25',r.hits+'/25',r.arm==='base'?'—':r.better+'/25']))
+ $('summary').textContent=[0,2].map(i=>(i?'严格确认版':'分档版')+'有 '+a[i+1].lower_days+' 天目标仓位降低，累计收益变化 '+pp(a[i+1].total-a[i].total)+'，最大回撤变化 '+pp(a[i+1].drawdown-a[i].drawdown)+'。').join(' ')
+}
+$('fee').onchange=render;render()
+</script></body></html>

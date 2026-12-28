@@ -1,0 +1,170 @@
+[
+  {
+    "code": "sh.600519",
+    "date": "2025-06-26",
+    "cash": "27.673",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-06-20/1223934491.PDF"
+  },
+  {
+    "code": "sh.600690",
+    "date": "2026-08-21",
+    "cash": "0.89151",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-08-15/1225474603.PDF"
+  },
+  {
+    "code": "sz.300750",
+    "date": "2025-01-24",
+    "cash": "1.23",
+    "reason": "补特别分红",
+    "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-01-17/9d039b93-fbaf-4777-b017-05a28821c285.PDF"
+  },
+  {
+    "code": "sz.300750",
+    "date": "2026-04-22",
+    "cash": "6.957",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-15/a033b72d-34e0-4757-9056-3e415ac30fb9.PDF"
+  },
+  {
+    "code": "sh.601021",
+    "date": "2026-08-03",
+    "cash": "0.53",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-07-28/1225443167.PDF"
+  },
+  {
+    "code": "sh.601318",
+    "date": "2025-06-30",
+    "cash": "1.62",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0619/2025061901148_c.pdf"
+  },
+  {
+    "code": "sh.603259",
+    "date": "2025-05-21",
+    "cash": "1.33169",
+    "reason": "合计含每股0.35元特别分红",
+    "source": "https://officialsite-static.wuxiapptec.com/upload/2024_2025_A_ac4802840e.pdf"
+  },
+  {
+    "code": "sh.603288",
+    "date": "2026-02-06",
+    "cash": "0.30",
+    "reason": "补特别分红",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-01-31/1224960015.PDF"
+  },
+  {
+    "code": "sz.000333",
+    "date": "2025-06-12",
+    "cash": "3.5",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-06-05/1223788029.PDF"
+  },
+  {
+    "code": "sz.000333",
+    "date": "2026-06-29",
+    "cash": "3.8",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-06-23/1225381921.PDF"
+  },
+  {
+    "code": "sz.000333",
+    "date": "2026-11-30",
+    "cash": "0.5",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1123/2026112301326_c.pdf"
+  },
+  {
+    "code": "sz.000538",
+    "date": "2025-09-24",
+    "cash": "1.019",
+    "reason": "补特别分红",
+    "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-09-17/46e6648e-b082-41c9-8d3b-f88865ed52c3.PDF"
+  },
+  {
+    "code": "sz.000538",
+    "date": "2026-09-24",
+    "cash": "1.038",
+    "reason": "补特别分红",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-09-17/1225567703.PDF"
+  },
+  {
+    "code": "sz.000661",
+    "date": "2025-07-04",
+    "cash": "2.6",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-06-27/1223997760.PDF"
+  },
+  {
+    "code": "sz.002001",
+    "date": "2025-01-22",
+    "cash": "0.2",
+    "reason": "补特别分红",
+    "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2025-01-15/cb04d989-134c-41a2-9972-37be1fdc4a85.PDF"
+  },
+  {
+    "code": "sh.600219",
+    "date": "2025-12-12",
+    "cash": "0.2584",
+    "reason": "补特别分红",
+    "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=11667808&stockid=600219"
+  },
+  {
+    "code": "sz.002352",
+    "date": "2026-09-17",
+    "cash": "0.49",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://epaper.cs.com.cn/zgzqb/html/2026-09/09/nw.D110000zgzqb_20260909_5-B024.htm"
+  },
+  {
+    "code": "sh.600930",
+    "date": "2026-02-11",
+    "cash": "0.03",
+    "reason": "按上交所利润分配记录补现金红利",
+    "source": "https://www.sse.com.cn/assortment/stock/list/info/company/index.shtml?COMPANY_CODE=600930&tabActive=1"
+  },
+  {
+    "code": "sh.601799",
+    "date": "2026-05-18",
+    "cash": "1.8",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-05-08/1225281762.PDF"
+  },
+  {
+    "code": "sh.605499",
+    "date": "2026-09-24",
+    "cash": "3.00",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12609595&stockid=605499"
+  },
+  {
+    "code": "sh.688169",
+    "date": "2025-06-24",
+    "cash": "1.06964",
+    "reason": "核对实际股利与价格参考差异",
+    "source": "https://star.sse.com.cn/disclosure/listedinfo/announcement/c/new/2025-06-17/688169_20250617_7PBL.pdf"
+  },
+  {
+    "code": "sz.300760",
+    "date": "2025-05-29",
+    "cash": "1.97",
+    "reason": "年度和中期同时实施，按两笔合计每股红利计一次",
+    "source": "https://static.cninfo.com.cn/finalpage/2025-05-22/1223626414.PDF"
+  },
+  {
+    "code": "sz.300760",
+    "date": "2026-05-28",
+    "cash": "1.56",
+    "reason": "年度和中期同时实施，按两笔合计每股红利计一次",
+    "source": "https://disc.static.szse.cn/disc/disk03/finalpage/2026-05-20/5733b926-0c96-4cc1-8230-e6e99ce2aa75.PDF"
+  },
+  {
+    "code": "sz.301308",
+    "date": "2026-06-02",
+    "cash": "0.9907442",
+    "reason": "年度和中期同时实施，按公告调整后合计每股红利计一次",
+    "source": "https://static.cninfo.com.cn/finalpage/2026-05-26/1225331662.PDF"
+  }
+]

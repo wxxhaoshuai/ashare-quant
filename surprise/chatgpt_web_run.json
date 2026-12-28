@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-15",
+  "channel": "ChatGPT 网页临时对话",
+  "effort_shown": "中",
+  "model_id": null,
+  "api_receipt": null,
+  "input": "reports/surprise_test.txt",
+  "input_sha256": "c26262fda2d47d8371db506dedcc77799e93c2e7edf31c5dcfd747b3fe77098b",
+  "input_bytes": 104860,
+  "prompt": "请完成附件开头规定的30份公告录入任务。只看这份附件，不查网络，不调用其他服务，不用记忆。把每个编号对应的七个字段按题目规定写全，数值用无逗号的字符串。请在同一个 JSON 代码块里给出完整结果，保留试题编号，勿解释。",
+  "delivery": "使用已登录的 Pro 账户，在新的临时对话中一次粘贴全部试题。页面将长文本转换成一个文档附件。只提交公开公告及要求，未提供参考答案、行情或持仓。",
+  "response": "surprise/chatgpt_web_30.json",
+  "response_sha256": "807e744310768dceccd53ef37ea3fb0c5870ccc3d6ee93ef873543aad3370138",
+  "response_fields": [
+    "kind",
+    "code",
+    "period_end",
+    "unit",
+    "low",
+    "high",
+    "reason_quote"
+  ],
+  "response_check": "按试题顺序，把每份编号及七个原始字段组成数组，再对数组列表的紧凑 JSON 按 Unicode 码点计算 FNV-1a 32 位值。网页与本地转录核对相同，未更正字段，只重新排版。",
+  "response_check_value": 3616086949,
+  "limits": "网页显示思考强度，未提供可核验的底层模型版本。临时对话支持个性化，无法证明完全独立。整批提交和本地逐份推理的条件有差异。之前曾在另一段对话用第一份公告单独测试，不计入这次成绩。"
+}
