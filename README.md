@@ -1,224 +1,97 @@
-# A 股量化系统
+# A 股量化研究与模拟交易 · AShare Quant
 
-## 从 GitHub 开始
+用同一组行情比较三种选股方法。从信号日评分、开盘委托到每笔成交和持仓成本，都可以在浏览器里逐步核对。
 
-本项目采用 [MIT 许可证](LICENSE) 开源，包含 A 股因子研究、选股、回测、风险控制、模拟撮合、看板模板、Windows 打包脚本、测试及小型验证样本。第三方依赖和数据各自适用原有的许可或使用条款。
+**[下载完整源码 ZIP](https://github.com/wxxhaoshuai/ashare-quant/archive/refs/heads/main.zip)**　·　[快速开始](#快速开始)　·　[安装研究环境](#安装研究环境)　·　[研究模块](#研究模块)　·　[MIT 许可](LICENSE)
 
-使用 Python 3.12 可以直接运行以下离线测试。测试使用样例报价和临时账本，无需 API 密钥，也不会启动模拟服务。
+![离线策略回放。三组账户的权益、回撤、模拟基准和行业持仓分布](docs/screenshots/overview.png)
+
+> 图中标的、评分、行情和基准均为合成样例。成交与费用由项目的模拟引擎计算。演示曲线不代表真实回测或投资收益。本项目不接入券商下单。
+
+## 快速开始
+
+**下载 ZIP，完整解压，双击 `demo/index.html`。** 看到「离线演示」就可以开始。无需安装 Python、登录、申请 API 密钥或下载行情。
+
+如果想让电脑从样例重新跑一遍选股和撮合，使用解压目录最外层的启动脚本。
+
+| 系统 | 启动演示 | 可选，安装研究依赖并启动 |
+| --- | --- | --- |
+| Windows | 双击 `Start.cmd` | 双击 `Install.cmd` |
+| macOS | 双击 `Start.command` | 双击 `Install.command` |
+| Linux | `sh Start.command` | `sh Install.command` |
+
+启动脚本优先用本机 Python 3.9 或更新版本的标准库重算，完成后用默认浏览器打开 `tmp/demo/index.html`。找不到可用的 Python 时，直接打开随附的回放。演示不启动服务器，不读取本机模拟账本，不需要 GPU。
+
+<details>
+<summary>下载后没打开页面，或者更习惯使用终端</summary>
+
+- 请先完整解压。单独下载一个 HTML 文件会缺少样式、脚本和数据。确认 `demo/` 下的 `index.html`、`style.css`、`view.js` 和 `replay.js` 在一起。
+- 如果系统拦截下载的脚本，直接用近期版本的 Chrome、Edge、Firefox 或 Safari 打开 `demo/index.html`。无需关闭系统的安全保护。
+- 启动脚本需要可写目录才能保存重算结果。没有图形界面时可以使用 `python3 -B -S -m demo --no-open`，然后将生成的 `tmp/demo/` 整个文件夹复制到有浏览器的设备。
+- Windows 终端可把下列 `python3` 换成 `py -3.12`。在仓库根目录执行命令。
 
 ```sh
 git clone https://github.com/wxxhaoshuai/ashare-quant.git
 cd ashare-quant
-python3 -B -S -m unittest -q test_forward_execution test_forward_quotes test_forward_watch
+python3 -B -S -m demo
 ```
 
-完整研究和看板需要另外准备依赖及本地数据。仓库不包含本机的行情库、模型权重、生成报告、账户账本或 Windows 可执行包。请将个人配置和凭据保留在本机。
+</details>
 
-- 维护代码和复核版本可参阅 [版本管理说明](VERSIONING.md)。
-- 仅需运行 Windows 副本时，请用配套的独立运行包，解压后双击 `Start.cmd`。不要用 Git 覆盖运行包内的文件。
-- 下方的 `reports/`、`artifacts/` 和 `data/` 链接仅在具备本地数据的工作目录中可用。文中的收益与持仓均为研究或模拟记录。
+## 从一笔成交开始
 
-## 本机入口
+1. **查看选股依据。** 打开「选股评分」，在 36 只虚构标的中查找 `D016`。切换 AI 多因子、AI 量价和低波动趋势账户，比较分数、排名和入选结果。
+2. **观察分批成交。** 选择 AI 多因子，在「持仓与成交」把进度拖到最左端，切到「委托」。向前走两帧，观察等待、部分成交和完成。点击 `D016` 可以看到两笔模拟买入。
+3. **核对 T+1。** 切回「持仓」。首日刚买入的股份可卖数量为零，拖到次日后再看可卖数量。通过右上角按钮导出当前表格。
+4. **比较风险。** 回到「策略回放」，点「回撤」比较三组账户从各自高点回落的幅度。时间轴按采样顺序排列，支持暂停和倍速播放。
 
-**[总首页](reports/index.html)** · [三组如何选股和买卖](reports/index.html#strategy) · [在 Mac 上双击打开](打开量化系统.command) · [本机实时模拟盘](http://127.0.0.1:8769/)
+| 信号日评分与入选 | 模拟成交与费用 |
+| --- | --- |
+| [![候选池排名与各项分数](docs/screenshots/scores.png)](docs/screenshots/scores.png) | [![单只模拟标的的分批买入记录](docs/screenshots/fills.png)](docs/screenshots/fills.png) |
 
-日常使用从总首页进入。点顶部「打开实时模拟盘」可看服务正在更新的账户。按股票查询首日买入时间、牛熊判断、研究、成交复核等页面使用本地快照。双击首页快捷入口只打开页面，服务已停止时可用[启动模拟盘](启动模拟盘.command)重新打开本地服务。
+[查看手机宽度的回放页面](docs/screenshots/mobile.png)　·　[演示数据、计算规则和修改示例](demo/README.md)
 
-[首日收盘复核](reports/first_session_20261228.md) · **[2026 年 12 月 29 日模拟策略](reports/plan_20261229.html)** · [转弱时的独立对照](reports/plan_20261229.html#trial) · [持仓公告原文](reports/plan_20261229.html#holdings)
+## 演示包含什么
 
-## 交易系统体检
+- **5 个交易日、105 个采样时点、3 个独立账户。** 每组起始资金为 100 万元虚拟资金。默认输入下共 119 笔模拟成交，含分批成交。
+- **真实的代码路径。** 样例输入经过[组合选择](forward/strategy.py)、[模拟撮合](forward/execution.py)、[交易费用](ledger.py)和[临时 SQLite 账本](forward/journal.py)。结束时逐笔重放并清除临时账本。
+- **固定的教学分数。** 演示沿用三个研究账户的名称，使用可检查的合成分数，没有调用 AI、训练模型或读取实时行情。完整的研究代码和实验说明见下方。
 
-[按股票查买入时间](reports/system_review.html#entries) · [下载持仓买入时间表](reports/position_entries.csv) · [查看风险、开盘覆盖与成交](reports/system_review.html) · [优化顺序](reports/system_review.html#road) · [核对方法](SYSTEM_REVIEW.md)
+## 安装研究环境
 
-首日三组各用 100 万元虚拟资金。可以调整行业和跌幅，观察各组可能损失多少。计划、模拟持仓和假设情景分别显示。首日页面是有时间戳的本地快照。
-
-## 首期模拟与同花顺对照
-
-[本机实时模拟盘](http://127.0.0.1:8769/) · [重新读取首日对照](查看模拟盘对照.command) · [已生成的对照快照](reports/paper_compare.html) · [普通模拟与 SuperMind](THS.md) · [开盘前只读检查](周一双源检查.command)
-
-首日运行在这台 Mac，三个模拟账户各 100 万元虚拟资金。同花顺两条路线只做离线核对。未登录外部账户，未上传策略，未发出外部委托。静态报告不会自行更新。
-
-## 牛熊判断与周度行情
-
-[牛熊看板](reports/market_cycle.html) · [77 条行业指数](reports/market_cycle.html#industry) · [5 条市场指数](reports/market_cycle.html#board) · [回看沪深 300 转熊确认日](reports/market_cycle.html#000300/2026-10-22) · [收盘后手动更新](更新牛熊判断.command) · [当日快照](reports/market_cycle_snapshot.csv) · [逐日结果](reports/market_cycle.csv) · [计算规则与复核](CYCLE.md)
-
-每个指数按自己的收盘价单独确认周期。行业板块按中证全指行业指数方案分成四个层级，支持名称或代码搜索、按涨跌排序、对比中证全指、按交易日回放及导出。周度选股环境单列沪深 300 的趋势和市场广度。看板标明两类数据各自的日期，不改变模拟盘或已冻结的策略。
-
-## 第八期 · 行情适应性
-
-[行情与策略对照](reports/adapt.html) · [每周决策](reports/adapt.html#week/route/standard/recent/2026-12-25) · [两年目标](reports/adapt.html#goal/conditional/standard/dev/2019-02) · [方法和复查](ADAPT.md) · [盘中行情观察](盘中行情观察.command) · [冻结名单到期复核](复核行情观察.command)
-
-研究比较 5 种适应方法和 7 种对照。2025 年初至 2026 年 12 月 11 日，只换选股风格累计 +18.59%，四种固定等权 +6.33%。2017–2024 年分别年化 8.27% 和 9.58%。五种适应方法都没有通过稳定性与两年翻倍要求。三组模拟盘沿用封存计划，盘中观察只作提示。
-
-## 第八期第三轮 · 选股与交易成本
-
-[打开交互看板](reports/p0lab.html) · [双击查看](打开选股与成本对照.command) · [方法和复核说明](P0LAB.md) · [独立复核结果](artifacts/p0lab/r3/EXPERIMENT_AUDIT.md) · [当前观察状态](复查成本研究观察.command)
-
-新测 6 个因子，每个各做当期与四期平均两版。标准成本下，3 个版本在两段均盈利，这 3 个版本在后段都落后原价量。0 个版本通过全部稳定性检验，未改模拟策略。
-
-## 第八期第二轮 · 资金行为与量价
-
-[资金研究看板](reports/p0.html) · [完整说明](P0.md) · [双击复查资金因子](复查资金因子.command) · [本地模拟对照](查看模拟盘对照.command) · [同花顺对照方法](THS.md)
-
-本机 Mac 新增 27 个量价、融资、分时、组合及滚动模型候选。标准费用下有 11 项在两段历史都盈利，只有 1 项同时跑赢原价量，0 项通过加强稳定性检验。首期模拟计划保留原方案。独立观察与模拟委托分开。
-
-## 第八期首轮 · Alpha 因子挖掘与验证
-
-[双击打开因子研究](打开因子研究.command) · [复测本机训练](复测因子训练.command) · [交互看板](reports/alpha.html) · [从三个问题开始](ALPHA.md) · [当周信号证据](reports/alpha_observation.md) · [单项增量](reports/alpha_increments.csv) · [搜索记录](reports/alpha_search.csv)
-
-在本机 Mac 上用 2017–2021 年的到期数据搜索 672 条公式。把保留的 6 条公式、18 个日线行为、10 个五分钟量价、7 个融资因子和 8 个原有参照一起核对。先看选股排序，再看和原价量相比，扣费后有没有多赚钱、回撤有没有超过 25%。历史研究和 12 月 25 日独立观察都不会改动第七期的模拟委托。
-
-本轮 41 项新增因子都未通过完整历史筛查，5 个组合也都未通过全部账户条件。按标准成本，四组合并在 2022–2024 年和 2025 年初至 2026 年 12 月 11 日累计净收益分别为 **+5.95%、+10.10%**，原价量为 −2.89%、+7.89%。前一段费用翻倍后，四组合并亏损 4.85%。13 个两年窗口均未达到翻倍且回撤合格的研究目标。历史样本曾用于更早阶段，不能据此判断未来收益。
-
-[查看分年结果](reports/alpha_annual.csv) · [为何继续观察遗传组合 02](ALPHA.md) · [双击复查当周观察](复查因子观察.command)。这台 M3、16 GB 的 Mac 已完成公式搜索、两套 LightGBM 复训与完整研究，未更换周一的模拟模型。
-
-在项目目录运行 `.venv/bin/python -s quant.py alpha status` 查看进度，运行 `.venv/bin/python -s quant.py alpha benchmark` 在本机复测公式搜索。模拟盘健康检查使用 `.venv/bin/python -s quant.py alpha guard`。周一开盘前可双击[开盘前检查](开盘前检查.command)，同时核对本机供电、空闲睡眠设置、计划和服务心跳。
-
-## 第七期 · 本机模拟盘
-
-[打开本机服务](http://127.0.0.1:8769/) · [启动模拟盘](启动模拟盘.command) · [开盘三步与故障处理](FORWARD.md) · [静态快照](reports/forward.html) · [模拟委托](reports/forward_orders.csv)
-
-已按 2026 年 12 月 25 日收盘数据准备 12 月 28 日首轮模拟。量价、多因子和低波趋势各用独立的 100 万元虚拟本金。请在开盘前让 Mac 保持唤醒并联网，保留运行服务的终端。09:30 到 10:00 期间收到足够的有效报价后才模拟成交。错过窗口不补单，不接券商。旧报告仍记录各自历史时点的结果。
-
-## 市场广度
-
-[打开广度看板](reports/breadth.html) · [每日历史指标](reports/breadth_daily.csv) · [ETF 账户](reports/breadth_accounts.csv) · [逐日信号与成交](reports/breadth_ledger.csv) · [收盘快照与对照汇总](reports/breadth.json)
-
-在本目录运行 `.venv/bin/python -s quant.py breadth run` 离线重建，`.venv/bin/python -s quant.py breadth verify` 从缓存重算并校验五个输出。依赖二期行情、相邻的 quxian_study 和原 ETF 账户文件。若未生成原版账户，先运行 `.venv/bin/python -s quant.py quxian run`。
-
-交易日收盘后手动运行 `.venv/bin/python -s quant.py breadth fetch` 读取东方财富公开行情并更新看板。快照按上海时间写入 data/breadth/YYYY-MM-DD.json，拒绝跨日、盘中或缺失数据。同日数值不一致时保留已有版本。公开接口可能延迟或调整字段，请核对页面日期。未设置自动任务。
-
-- 收盘快照使用上证指数和深证综指行情附带的上涨、下跌和平盘家数。上涨占比包含平盘作分母，创业板只作单列参考。首页提示创业板指收涨但沪深下跌家数多于上涨家数的情况。快照不参与回测。
-- 历史回放用当日可投资沪深 300 成分股，行情和名单截至 2024 年末。以沪深 300 收涨且合格股中跌多涨少标记背离。20 日及 60 日均线、20 日新高新低、估算封板和行业扩散仅有这个范围的历史。三期周信号存在时核对 60 日线计数。在每日 CSV 内，ratio、ma20、ma60、change 均为小数，persistent 为空表示连续记录不足。
-- 诊断组只在目标提高时要求当日上涨占比和站上 20 日线占比都至少为 40%，不阻止减仓。分档版和严格确认版均独立按原规则产生目标，再分别检查广度，满足时可以恢复至当时原目标。次日开盘撮合，连续账户账本 pct 为目标百分数，fen 为分，filled 为带方向的份额。标准成本与双倍成本分别核算。未改原策略或开通交易。
-
-[六期资金观察与 AI 多因子选股](reports/flow.html) · [12 月 11 日的 298 只个股](reports/flow_stocks.csv) · [回测对照](reports/flow.html#backtest) · [因子清单](reports/flow.html#factors) · [复现说明](FLOW.md)
-
-**P0 · 能看出持续买入吗？** 2026 年 12 月 11 日收盘，298 只合格股中，40 只量价持续偏强，120 只融资买入占比持续偏高，[同时满足的有 9 只](reports/flow_overlap.csv)。其中 6 只余额核对有差异，2 只持续减少，1 只方向不一。9 只在 11 月 6 日结束、与本期交易日不重叠的窗口中都未同时满足两个条件，无法由此确认持续净买入。[12 月 14 日调样](reports/flow_membership.csv)后，这 9 只仍在指数中，原综合前 20 名里调出 1 只，30 只新调入股不补打历史分。
-
-**P1 · 用这些线索选股，扣费后怎么样？** [综合模型](reports/flow.html#score)用 181 项输入打分。2025 年初至 2026 年 12 月 11 日，标准成本下原价量模拟账户累计 +7.89%，增加 9 项量价资金线索后 +0.82%，综合模型 −12.10%。[两市融资检验](reports/flow.html#exchange)另用 491 个交易日、1,700,342 条股票融资记录。只选融资占比偏高股，综合模型为 −6.54%，24 个月中有 11 个月超过同模型可比池。让模型学习融资权重后为 −12.72%。12 月仅统计至 11 日。近期不足完整两年，历史结果无法证明稳定盈利，未连接券商。[本期报告](reports/flow.md) · [逐月比较](reports/flow_exchange_monthly.csv)
-
-[原 173 个输入和 7 个评分](reports/factor_review.md) · [本期 181 项及使用次数](reports/flow_inputs.csv) · [24 项跨时期复查](reports/flow_followup.csv)
-
-[AI 选股检验](reports/quality.html) · [100 万元模拟账户](reports/quality_accounts.csv) · [查看方法与证据](QUALITY.md)
-
-**第五阶段新增公告经营质量检验。** 统计预期组的 540 份预告中，在线阅读筛出 127 份。20 日平均超额从 +0.42% 变为 +0.23%。AI 账户在标准成本下从 100 万元变为 995,774.47 元，48 个两年起点无一翻倍。基础组在 2024 年 2 月 5 日的盘中回撤至少达到 26.15%。保留阅读和证据核对功能，暂不把这套规则投入实盘。
-
-[五期 AI 业绩超预期](reports/surprise.html) · [ChatGPT 网页实测](reports/surprise.html#online) · [历史公告库](reports/surprise.html#library) · [年报摘要核对](reports/surprise.html#annual) · [前瞻跟踪](reports/surprise.html#watch) · [五期使用说明](PHASE5.md)
-
-**2026 年 12 月 15 日的研究结论**　当时属于沪深 300、且有足够机构预测的 211 份年度预告中，14 份超出预期上界。当年年报摘要也确认了这 14 份。公告后首个交易日收盘起算，20 个交易日平均跑输沪深 300 全收益指数 **0.72 个百分点**。暂未把这项观察加入交易规则。已另存 298 份年度预测，等待新披露验证。
-
-[在线试读](reports/surprise.html#online)使用 ChatGPT Pro 账户在新临时对话里一次读取 30 份公开文件，24 份普通预告的关键字段均与原件一致。5090 上的 8B 和 4B 模型逐份读取，整理上下限后分别为 22 / 24、17 / 24。这批试题只检验读公告，不检验盈利。页面可查看每家公司的引文和原件，下载[答卷对照](reports/surprise_chatgpt.csv)，或点「重放在线答卷」。历史库已保存 9,861 份公告原件。浏览看板、核对答卷和手动更新公告都不调用付费模型。
-
-[四期行业轮动](reports/rotation.html) · [本地 AI 公告阅读](reports/notices.html) · [四期操作说明](PHASE4.md)
-
-**四期已完成研究版，保留原策略。** 2017 至 2024 年，标准成本下强势股年化从 7.14% 升至 8.00%，两年翻倍并控制回撤的起点从 17 个降到 15 个。轮动连续账户仍无法排除盘中回撤超过 25%。最近完整周只显示行业强弱。公告阅读已在本地 RTX 5090 运行，所有输出仅供核对，未接入回测或交易。
-
-[三期市场环境识别](reports/regime.html) · [两年翻倍检验](reports/growth.html) · [一期看板](reports/index.html) · [独立检验](reports/reserved.md) · [开发对比](reports/research.md) · [方法与来源](METHODOLOGY.md) · [核验记录](reports/integrity.json)
-
-**2026 年 12 月 14 日完成二期研究，仍没有足够证据支持两年稳定翻倍并将最大回撤控制在 25% 以内。** [二期研究结果](reports/growth.md)使用截至 2024 年末的历史。一期保留期截至 2026 年 12 月 11 日，已经检验完毕。使用本机与免费历史资料。没有申请账户、购买数据、启用实盘或安排自动任务。
-
-## 三期市场环境识别
-
-**已完成识别和历史对照，目前只作观察。** [三期交互看板](reports/regime.html)可按周查看偏强、震荡、偏弱、急跌或深回撤及其判断依据。可为大模型准备仅含当周事实的解读材料，默认全程离线。页面同时显示当周计划仓位与实际仓位的差别。详见[三期报告](reports/regime.md)和[运行说明](regime/README.md)。
-
-标准成本下，强势股组合的八年年化由 7.14% 降到 2.65%，开收盘最大回撤由 24.46% 降到 24.20%。AI 价量组合的年化由 9.42% 降到 3.47%，开收盘最大回撤由 23.77% 降到 21.98%。两种组合均保留二期开收盘高点减仓，两年账户保留翻倍退出，环境上限是额外的实验条件。没有修改二期选股模型、原有模拟账户或交易权限。
-
-## 一期结果
-
-选择了当时可验证的沪深 300 成分股。用 2015 年起的历史信息训练价量模型，在开发期对比两种机器学习执行方式、60 日动量、低波动与趋势、动态等权对照。只有低波动与趋势满足开发期约定。该组合优先选波动较小且中期涨势较好的股票，持有约 20 只，指数弱于 120 日均线时减半目标仓位。开发期选拔结束后只检验了这条规则和等权对照。
-
-| 模拟阶段 | 低波动与趋势 | 沪深 300 全收益 | 策略最大回撤 | 交易成本翻倍 | 仅用已有现金 |
-|---|---:|---:|---:|---:|---:|
-| 开发期，2021 至 2024 年 | +52.40% | −16.90% | 7.85% | +48.52% | +47.54% |
-| 保留期，2025 年初至 2026-12-11 | −0.83% | +6.58% | 14.28% | −2.17% | +0.96% |
-
-两个阶段分别从 **100 万元模拟现金** 起步，不能把两次收益直接拼起来。保留期标准情形在 2025 年落后约 22.12 个百分点，2026 年截至 12 月 11 日领先约 12.22 个百分点，全期净亏 8,283.61 元。期末权益包含尚未卖出的持仓，未扣假设全部清仓的费用。仅用已有现金的结果来自另一套执行顺序，它不能替换原先指定的标准情形。
-
-保留期不通过的三项是扣费后未盈利、未跑赢全收益基准、双倍成本后未盈利。整组交易成本为 12,350.38 元。即使对同一批成交简单加回交易成本，累计也只有约 +0.41%。预先指定的等权账户是对照组，没有参加选拔。当前研究不支持实盘或收益承诺。
-
-## 二期股票研究 · 两年翻倍检验
-
-[二期交互看板](reports/growth.html) · [完整比较](reports/growth.md) · [两年账户明细](reports/growth_windows.csv) · [连续账户明细](reports/growth_continuous.csv) · [规则登记](growth/plan.json)
-
-100 万元模拟本金在 24 个月末达到 200 万元，折合复合年化约 41.42%，同时从账户最高点到其后低点的最大回撤不得超过 25%。途中触及目标后回落不算期末翻倍。原始统计按收盘权益计算，补充核对开盘估值及盘中风险。回撤从起始现金算起。
-
-在九组主试验中，标准成本下有四组八年开收盘回撤合格，全部两年期末收益均未翻倍。另有两组曾在部分窗口达标，其中纯价量组有 3 次、强势股集中组有 2 次。两者八年含开盘回撤分别为 47.11% 和 55.69%，均不合格。
-
-看过部分结果后，追加六组减仓对照和周度确认翻倍后尝试退出的检验。强势股开收盘减仓版在标准成本下从 2 个增至 17 个起点达标，均已模拟卖完且现金达到目标，35 个起点亏损。全体两年收益中位数为 +1.51%。仅看 2021 年起的 25 个入场月，23 个亏损，中位数为 −12.25%。三种执行情形共同达标的 8 个起点只能选出一段互不重叠的两年。另计八年不退出账户，标准成本下的实际盘中回撤仍无法确认，五分钟复核后的模拟范围为 24.508% 至 25.304%。
-
-在看板上点击“翻倍后退出”，可比较所有 73 个起点，含没有触发退出的账户。展开达标账户的共同区间可看归一化收益曲线。标准成本下强势股开收盘减仓版的 17 个达标起点都经历了 2020 年 6 月 1 日到 11 月 20 日的 117 个交易日。逐户计算，这段时间贡献了两年最终净利润的 57.42%（中位数）。配对后共同股票仓位占账户权益的比例中位数为 81.42%。该分组按结果事后观察，不能用来推算下次翻倍的概率。
-
-[成功退出的例子](reports/growth.html#exit/peaks_leader/standard/2019-01) · [亏损的例子](reports/growth.html#exit/peaks_leader/standard/2021-10) · [共同区间](reports/growth_overlap.json) · [退出前后记录](reports/growth_goal_exit.csv) · [含开盘回撤](reports/growth_open_risk.csv) · [独立重训核对](artifacts/growth/reproduction.json)
-
-- 2017 至 2024 年的历史每月末单独从现金起步，共 73 个完整两年账户。另开一个连续八年账户，回撤全程不重置。每种策略在标准成本、双倍成本及预留现金下各开一套账户，共 9 × 3 × 74 本账。
-- 相邻入场月份共享大部分行情。另列 2017、2019、2021、2023 年 1 月开始的四段不重叠账户。四段全过属于追加的跨期复现检验。达标次数无法直接推算未来成功率。
-- 纯价量模型和增强模型固定相同的 20 股持仓规则，比较新增估值、换手及相对强度信息。强势股集中组和控仓组使用相同选股分数与 10 股约束，比较风险控制。新增模型按周打分，每四个调仓周重新拟合一次，只训练已经到期的标签。
-- 2025 年起的一期保留行情未用于二期选股或评估。已看过的早期数据只能支持开发研究。免费估值字段滞后 20 个交易日使用，仍可能存在事后修订。没有开启交易、杠杆或自动任务。
-
-用 `.venv/bin/python quant.py growth` 从本地快照构建或重读并导出二期看板。追加 `status` 可查看结果，`verify` 会复核所有账本并截断数据重训，`replay` 会在隔离目录内重新拟合所有模型并逐文件比对，`report` 仅从核验过的档案生成报告。详见[二期复现与限制](growth/README.md)。
-
-每日观察资料另存。命令 `.venv/bin/python quant.py observe-values` 离线复查整批到达时间与先前的抽样。2026 年 12 月 14 日 19:59:14 首次尝试，超时后于 20:03:11 重试，20:04:21 收齐 300 只股票。本机在 20:00 前未收齐，无法据此确定供应商实际发布时间。当天独立抽查的 4 只个股与整批相同字段一致。[观察回执](reports/growth_observations.json)未写入二期回测。
-
-## 曲线超哥 ETF 日线验证
-
-[查看单独报告](reports/quxian.html) · [逐窗口账户](artifacts/quxian/accounts.csv) · [连续账户逐日账本](artifacts/quxian/daily.csv)
-
-在本目录用 `.venv/bin/python -s quant.py quxian run` 重建，用 `.venv/bin/python -s quant.py quxian verify` 从本地缓存复算并比对全部输出。依赖相邻目录 `../quxian_study/` 中的策略、六份行情缓存和来源校验文件，以及已登记的二期目标与本项目的 ETF 行情和分红。只计算 2021 至 2024 年的信号，按日执行。25 个滚动窗口中仅有两段互不重叠，独立于二期股票策略的 73 个窗口评比。
-
-## 使用看板
-
-1. 双击 [reports/index.html](reports/index.html) 即可离线查看。默认展示保留期。顶部可切换开发期与保留期，两个账户独立计算。单独打开 [开发期报告](reports/research.html) 和 [保留期报告](reports/reserved.html) 也可以。
-2. 选择区间、组合、成本与资金情形。曲线显示同一起点的累计表现，下面的阴影显示组合离先前高点还有多远。切换年份时计算起点随之变化，策略资格仍按原来的完整区间判定。
-3. 点击曲线或展开“逐日查账”，用日期框和箭头查看股票市值、持仓只数、现金及应收分红。点击月份比较当月表现。使用“导出每日净值 CSV”保存当前筛选结果。金额单位为元，CSV 收益率为小数，回撤用负数表示。
-4. 看板内置的是历史快照，刷新页面不会自动拿到行情。模拟交易待执行和实际账户资金不在此系统内。
-
-## 本机复现
-
-在项目目录使用现有的 Python 3.12 环境。项目复用本机 Python 运行时内的 NumPy、pandas 等固定版本库。主入口会跳过个人用户级包，避免无关环境的依赖冲突。以下命令不需要密钥，也不会向市场发送委托。
+需要修改研究代码时，先准备 **Python 3.12** 和网络，再运行上表的 `Install` 脚本。它会创建独立的 `.venv-research/`，安装 [requirements.txt](requirements.txt)，运行 `pip check`，然后打开演示。重复运行会复用该目录，不会改写已有的 `.venv/`。部分平台还需要系统运行库，详见 [环境说明](demo/README.md#研究环境)。
 
 ```sh
-# 在量化项目的根目录执行
-.venv/bin/python quant.py status
-.venv/bin/python -s -m pip --no-cache-dir check
-.venv/bin/python quant.py test
-.venv/bin/python quant.py verify
-.venv/bin/python quant.py report
+# macOS / Linux，在仓库根目录执行
+.venv-research/bin/python quant.py status
 ```
 
-| 命令参数 | 实际工作 |
-|---|---|
-| `example` | 复核 2021 年端午调仓周的人工例题。例题使用 10 万元，不能当作策略收益 |
-| `paper --signal 2021-06-11 --through 2021-06-18` | 从预留现金账户回放一周，记录信号、执行和每日余额。重复运行校验现有文件，内容冲突即停止 |
-| `verify` | 截断未来行情重新计算特征与一次拟合，检查开发和保留期文件指纹，复算每本账和统计，核对基金报告，复核补充对照并执行测试 |
-| `flow status` | 查看六期资金与多因子各组结果。用 `flow inspect 600016` 查询最新周单股证据 |
-| `flow history` | 用本地两市原件重建并核验历史融资试验，单独复算 21 本账户，更新研究报告。用 `flow audit-history` 核对已收集的交易日 |
-| `flow report` | 从已存档结果生成六期本地看板和 CSV。用 `flow verify` 核验日期、权重和账本，用 `flow replay` 在独立目录重训及重放 |
-| `quality status` | 查看第五阶段四组公告和扣费后模拟账户。使用 `quality verify` 复算，`quality inspect 1215617948` 对照同一公告的两次评级 |
-| `quality forward` | 手动核对新披露与已封存预期，生成公开阅读材料。没有新增则显示等待状态。不会上传、调用 API 或交易 |
-| `research` | 在临时目录重建开发期数据、信号、账户和报告，使用原有周模型缓存。锁定后不改写原开发数据 |
-| `research --retrain` | 在临时目录从头训练 204 个开发期周模型，检查全部预测、回测结果与 90 张表，再进行日常核验 |
-| `report` | 检查已经完成的试验并更新三期在内的离线看板、文字报告和 CSV，不重训或再次提交保留期 |
-| `regime` | 从二期冻结研究建立或重读 408 次市场判断和 1,332 个账户，更新三期看板。可加 `verify` 核对或 `replay` 重新模拟 |
-| `regime inspect` | 显示本地最后完整周的解读材料。可用 `--date 2020-06-05` 查看开发期的一次信号 |
-| `regime observe` | 检查最近一次独立采集。仅显式追加 `--fetch` 时联网更新当日公开数据。未到周末或迟于 20:00 不更新完整周判断 |
-| `crosscheck` | 用六份一期和四份二期沪深 300 ETF 定期报告核对期末持仓及估值 |
-| `observe` | 离线复核最近一次调样名单和六条日线。手动追加 `--fetch` 可在交易日收盘后只读采样当天，独立存档。不会补写过往到达时间或触发交易 |
-| `etf` | 仅在开发数据上比较同一只宽基 ETF 的两种仓位规则 |
+```powershell
+# Windows PowerShell
+.\.venv-research\Scripts\python.exe -X utf8 quant.py status
+```
 
-原始数据、训练模型、审计凭证和模拟账本保存在本机的 `data/`、`artifacts/`，默认不进入版本控制。迁移时需要保留获准使用的本地快照和指纹。仅安装 [依赖](requirements.txt) 无法重建后来会被覆盖的历史文件。网页可单独离线查看。完整复现还需原快照，勿把新下载的同名文件当作原版本。
+刚下载的仓库显示部分数据「未生成」是正常的。行情库、训练权重、历史快照、个人账本、生成的本地报告和 Windows 分发包不随源码提供。安装依赖无法恢复过去时点的数据。完整研究和持续模拟请参阅[本机研究手册](LOCAL_GUIDE.md)及[模拟盘规则](FORWARD.md)。
 
-## 追查一笔账
+## 研究模块
 
-- [信号示例](artifacts/paper/edd887543144f55b/defensive/2021-06-11/signal.json)与[最后一天](artifacts/paper/edd887543144f55b/defensive/2021-06-11/2021-06-18.json)展示历史回放。每笔金额使用整数分。
-- [保留期逐日对账](artifacts/reserved-0b97db869e69d051/audit.json)和[损益拆解](artifacts/reserved-0b97db869e69d051/defensive/standard/diagnostics/summary.json)对应 [保留期主账户](artifacts/reserved-0b97db869e69d051/defensive/standard)。`orders.parquet` 区分申请、成交和拒单，`nav.parquet` 是每日余额，`holdings.parquet` 是逐日持仓，`distributions.parquet` 记录分红和换股。
-- [原始调样问题](reports/csi300-alternative-source-2026-11-28.json)、[历史成分核对](data/checks.json)、[基金估值复核](reports/price-check.json)与[时间截断测试](reports/temporal-audit.json)可独立查看。2021 年 6 月 15 日供应商仍返回旧名单，现用公告生效日和交易日历重建，新名单为 25 进、25 出。[生效公告](https://www.sse.com.cn/market/sseindex/diclosure/c/c_20210528_5476672.shtml)
-- [锁定记录](artifacts/frozen.json)和[保留期提交记录](artifacts/reserved-started.json)保留原始试验。复查优先使用 `quant.py verify`。不能修改配置或源码后再宣称是同一次事前检验。
+| 想研究的问题 | 代码 | 方法与限制 |
+| --- | --- | --- |
+| 资金和量价信息是否有增量价值 | [flow](flow/) · [p0](p0/) · [p0lab](p0lab/) | [资金行为](FLOW.md) · [因子验证](P0.md) · [成本与选股](P0LAB.md) |
+| 怎样验证 Alpha 和样本外表现 | [alpha](alpha/) · [backtest.py](backtest.py) | [Alpha 实验](ALPHA.md) · [回测口径](METHODOLOGY.md) |
+| 不同行情下如何调整仓位和行业 | [regime](regime/) · [rotation](rotation/) · [adapt](adapt/) | [市场周期](CYCLE.md) · [行业轮动](PHASE4.md) · [适应性](ADAPT.md) |
+| 如何处理公告、评测业绩预期 | [disclosures](disclosures/) · [surprise](surprise/) · [quality](quality/) | [公告分析](PHASE5.md) · [质量验证](QUALITY.md) |
+| 如何检查模拟委托和持仓 | [forward](forward/) · [ledger.py](ledger.py) | [模拟盘](FORWARD.md) · [系统复核](SYSTEM_REVIEW.md) |
 
-## 下一步研究
+## 验证与贡献
 
-2026 年 12 月 14 日 18 时 57 分（上海时间）完成了第一次独立收盘后采样。沪深 300 最新调入和调出各 30 只，中证与 BaoStock 两份 300 股名单均和公告回放结果一致，六条日线样本全部到达。该观察不进入回测。一次通过无法证明更新长期稳定。[调样原件](https://oss-ch.csindex.com.cn/notice/20261127153013-附件：部分指数样本调整名单.pdf) · [当天抽查](reports/freshness.json) · [开发期完整重训凭证](reports/replay-clean.json)
+建议用 Python 3.12。下列检查仅使用标准库、样例数据和临时目录。
 
-保留第一轮失败记录。已在 2024 年底以前的数据上比较 [ETF 仓位规则](reports/etf.md)。两段中回撤都下降，但收益优势不稳定。二期加入估值、换手及相对强度等信息后，相同 20 股约束下标准成本的两年净收益中位数从 +22.63% 降到 +9.84%，73 个起点中只有 9 个提高收益。进一步研究可优先核实上市公司公告的首次公开时间、修订及可获取时间，缺失时不发信号。已有保留期只可作历史诊断。新规则应单独编号并在新数据到来前登记，再用真正未观察的交易日做前瞻模拟。
+```sh
+python3 -B -S -m demo --check
+python3 -B -S -m unittest -q test_demo test_forward_execution test_forward_quotes test_forward_watch
+```
 
-目前保留期已使用。实时源的到达延迟、券商权限、开盘排队、个人税负和实际市场冲击仍未验证，消息或大模型增强尚未启用。
+欢迎通过 [Issues](https://github.com/wxxhaoshuai/ashare-quant/issues) 反馈问题。请附上系统版本、复现步骤和脱敏后的报错信息。提交策略修改时，请说明数据日期、交易成本和验证区间。不要上传密钥、个人账本或无权分发的数据。
+
+[版本管理](VERSIONING.md)　·　[MIT License](LICENSE)　·　第三方依赖和数据各自适用原有的许可或使用条款。

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' file:; style-src 'self' file: 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>策略回放 · A 股量化研究</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="replay.js"></script>
+    <script defer src="view.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true">
+            <rect width="36" height="36" fill="#16b59b" rx="10" />
+            <path stroke="#fff" stroke-width="1.4" d="M10 14v14m8-21v19m8-16v13" />
+            <path stroke="white" stroke-width="4.5" d="M10 17v8m8-14v10m8-8v7" />
+          </svg>
+          A 股量化研究
+        </div>
+        <nav aria-label="功能">
+          <button data-view="overview" aria-current="page">策略回放</button>
+          <button data-view="ledger">持仓与成交</button>
+          <button data-view="scores">选股评分</button>
+        </nav>
+        <span class="offline"><i></i>离线演示</span>
+        <button id="help" class="icon" aria-label="演示说明" title="演示说明">?</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="error" role="alert">
+        正在读取演示数据… 如果页面停在这里，请完整解压源码，保留 demo 目录内的全部文件，并启用
+        JavaScript。
+      </div>
+      <div id="app" hidden>
+        <div class="heading">
+          <div>
+            <h1 id="title">策略回放</h1>
+            <p id="subtitle"></p>
+          </div>
+          <button id="export" class="outline">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4" /></svg
+            >导出 <span id="exportLabel">净值</span> CSV
+          </button>
+        </div>
+        <div id="accounts" role="group" aria-label="选择账户"></div>
+        <section class="transport" aria-label="回放控制">
+          <button class="play" id="play">重新播放</button>
+          <button class="step" id="prev" aria-label="上一帧">‹</button>
+          <time id="stamp"></time>
+          <input id="timeline" type="range" min="0" aria-label="选择回放时间" />
+          <button class="step" id="next" aria-label="下一帧">›</button>
+          <select id="speed" aria-label="播放速度">
+            <option value="1">1×</option>
+            <option value="2" selected>2×</option>
+            <option value="4">4×</option>
+          </select>
+          <button class="tail" id="end">到收盘</button>
+        </section>
+        <section id="summary" class="grid">
+          <article class="panel trend">
+            <div class="row">
+              <h2>累计收益率</h2>
+              <div class="pills">
+                <button data-mode="return" aria-pressed="true">收益</button
+                ><button data-mode="dd" aria-pressed="false">回撤</button>
+              </div>
+            </div>
+            <div id="legend"></div>
+            <div id="plot">
+              <svg id="chart" role="img" aria-label="三组账户和模拟基准按采样顺序对比"></svg>
+              <div id="tip" hidden></div>
+            </div>
+          </article>
+          <article class="panel exposure">
+            <div class="row">
+              <h2>持仓分布</h2>
+              <span class="caption" id="bookName"></span>
+            </div>
+            <div class="allocation">
+              <div id="donut">
+                <div><small>总仓位</small><strong id="weight"></strong></div>
+              </div>
+              <div id="industries"></div>
+            </div>
+            <div class="pair" id="money"></div>
+          </article>
+        </section>
+        <section id="detail" hidden>
+          <div class="panel" id="stats"></div>
+        </section>
+        <section id="records" class="panel">
+          <div class="row tablehead">
+            <h2 id="label"></h2>
+            <div class="pills" id="tabs">
+              <button data-table="holdings">持仓</button><button data-table="trades">成交</button
+              ><button data-table="orders">委托</button>
+            </div>
+            <span class="caption" id="count"></span>
+            <input
+              type="search"
+              aria-label="检索标的"
+              placeholder="搜索名称、编号或行业"
+              id="search"
+              autocomplete="off"
+            />
+          </div>
+          <p class="hint" id="note"></p>
+          <div class="scroll" tabindex="0">
+            <table>
+              <thead id="thead"></thead>
+              <tbody id="body"></tbody>
+            </table>
+          </div>
+        </section>
+        <footer>
+          全部标的、行情、因子分数及基准均为合成样例。仅用于体验系统，不代表历史业绩或收益预期。<button
+            class="link"
+            id="info"
+          >
+            数据与规则
+          </button>
+        </footer>
+      </div>
+    </main>
+    <dialog id="modal" aria-labelledby="dialogTitle">
+      <div class="row">
+        <h2 id="dialogTitle"></h2>
+        <button class="step" id="close" aria-label="关闭">×</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>

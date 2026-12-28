@@ -11,6 +11,8 @@
 | `regime/`、`rotation/`、`market_cycle/` | 周度环境、行业轮动、指数看板 | Git |
 | `disclosures/`、`surprise/`、`quality/` | 公告处理、评测规则及小型标注样本 | Git |
 | `windows_runtime/` | Windows 运行包的构建和启动代码 | Git |
+| `demo/`、`docs/screenshots/` | 离线演示、合成输入、回放及界面截图 | Git |
+| `tmp/demo/`、`.venv-research/` | 本机重新计算的页面及可选研究环境 | 各机器独立保存 |
 | `data/forward/paper.sqlite3` | 本机正在更新的模拟账本 | 各机器独立保存 |
 | `data/`、`artifacts/`、`reports/`、`tmp/` | 行情、模型、归档、生成的看板与临时文件 | 各机器独立保存 |
 | `.env`、密钥、安装环境、可执行分发包 | 本机配置、认证或运行文件 | 不提交 |
@@ -22,7 +24,8 @@
 ```sh
 git clone https://github.com/wxxhaoshuai/ashare-quant.git
 cd ashare-quant
-python3 -B -S -m unittest -q test_forward_execution test_forward_quotes test_forward_watch
+python3 -B -S -m demo --check
+python3 -B -S -m unittest -q test_demo test_forward_execution test_forward_quotes test_forward_watch
 ```
 
 完整研究需要项目依赖和单独保存的历史数据。新克隆的目录中不会有实时账户、训练好的模型或历史看板。Windows 免安装运行包自带所需的运行时和模拟快照，普通运行无需克隆仓库。

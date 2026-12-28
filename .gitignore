@@ -87,3 +87,6 @@ id_ed25519*
 *.token
 *.crt
 *.kdbx
+
+# Optional research installer
+.venv-research/
